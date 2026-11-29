@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-11-28 20:05+0100\n"
+"POT-Creation-Date: 2026-11-29 14:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,58 +16,58 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/SKIF.cpp:1522
-#: src/SKIF.cpp:1690
+#: src/SKIF.cpp:1526
+#: src/SKIF.cpp:1694
 #: src/tabs/settings.cpp:42
 msgid "Start Service"
 msgstr ""
 
-#: src/SKIF.cpp:1523
-#: src/SKIF.cpp:1709
+#: src/SKIF.cpp:1527
+#: src/SKIF.cpp:1713
 msgid "Start Service (manual stop)"
 msgstr ""
 
-#: src/SKIF.cpp:1524
-#: src/SKIF.cpp:1727
+#: src/SKIF.cpp:1528
+#: src/SKIF.cpp:1731
 msgid "Stop Service"
 msgstr ""
 
-#: src/SKIF.cpp:1526
+#: src/SKIF.cpp:1530
 #: src/tabs/settings.cpp:794
 msgid "Check for updates"
 msgstr ""
 
-#: src/SKIF.cpp:1531
-#: src/SKIF.cpp:1793
+#: src/SKIF.cpp:1535
+#: src/SKIF.cpp:1797
 msgid "Exit"
 msgstr ""
 
-#: src/SKIF.cpp:1688
+#: src/SKIF.cpp:1692
 msgid ""
 "Starts the injection service and\n"
 "stops it after injection."
 msgstr ""
 
-#: src/SKIF.cpp:1707
+#: src/SKIF.cpp:1711
 msgid ""
 "Starts the injection service but\n"
 "does not stop it after injection."
 msgstr ""
 
-#: src/SKIF.cpp:1726
+#: src/SKIF.cpp:1730
 msgid "Stops the injection service"
 msgstr ""
 
-#: src/SKIF.cpp:1758
+#: src/SKIF.cpp:1762
 msgid "Checks for any available updates"
 msgstr ""
 
-#: src/SKIF.cpp:1759
+#: src/SKIF.cpp:1763
 msgid "Check for Updates"
 msgstr ""
 
 #. TRANSLATORS: Controlled Folder Access is a feature of Windows (use the name Windows uses in your language)
-#: src/SKIF.cpp:2420
+#: src/SKIF.cpp:2424
 msgid ""
 "Controlled Folder Access is enabled in Windows and may prevent Special K and even some games from working properly. It is recommended to either disable the feature or add exclusions for games where Special K is used as well as SKIF (this application).\n"
 "\n"
@@ -76,148 +76,148 @@ msgid ""
 "Microsoft's support page with more information will open when you select any of the options below."
 msgstr ""
 
-#: src/SKIF.cpp:2426
+#: src/SKIF.cpp:2430
 msgid "Warning about Controlled Folder Access"
-msgstr ""
-
-#: src/SKIF.cpp:3604
-msgctxt "tab"
-msgid "Library"
-msgstr ""
-
-#: src/SKIF.cpp:3605
-msgctxt "tab"
-msgid "Hardware"
-msgstr ""
-
-#: src/SKIF.cpp:3606
-msgctxt "tab"
-msgid "Monitor"
-msgstr ""
-
-#: src/SKIF.cpp:3607
-msgctxt "tab"
-msgid "Settings"
 msgstr ""
 
 #: src/SKIF.cpp:3608
 msgctxt "tab"
+msgid "Library"
+msgstr ""
+
+#: src/SKIF.cpp:3609
+msgctxt "tab"
+msgid "Hardware"
+msgstr ""
+
+#: src/SKIF.cpp:3610
+msgctxt "tab"
+msgid "Monitor"
+msgstr ""
+
+#: src/SKIF.cpp:3611
+msgctxt "tab"
+msgid "Settings"
+msgstr ""
+
+#: src/SKIF.cpp:3612
+msgctxt "tab"
 msgid "About"
 msgstr ""
 
-#: src/SKIF.cpp:3864
+#: src/SKIF.cpp:3868
 #: src/utility/injection.cpp:959
 msgid "Starting..."
 msgstr ""
 
-#: src/SKIF.cpp:3865
+#: src/SKIF.cpp:3869
 #: src/utility/injection.cpp:958
 msgid "Stopping..."
 msgstr ""
 
-#: src/SKIF.cpp:3866
+#: src/SKIF.cpp:3870
 #: src/utility/injection.cpp:884
 #: src/utility/injection.cpp:1386
 msgid "Waiting for game..."
 msgstr ""
 
-#: src/SKIF.cpp:3867
+#: src/SKIF.cpp:3871
 #: src/utility/injection.cpp:896
 #: src/utility/injection.cpp:1387
 msgid "Running"
 msgstr ""
 
-#: src/SKIF.cpp:3868
+#: src/SKIF.cpp:3872
 #: src/utility/injection.cpp:899
 msgid "Stopped"
 msgstr ""
 
-#: src/SKIF.cpp:3870
+#: src/SKIF.cpp:3874
 #: src/utility/injection.cpp:1401
 msgid "Click to stop the service"
 msgstr ""
 
-#: src/SKIF.cpp:3871
+#: src/SKIF.cpp:3875
 #: src/utility/injection.cpp:1402
 msgid "Click to start the service"
 msgstr ""
 
-#: src/SKIF.cpp:3888
+#: src/SKIF.cpp:3892
 #: src/stores/SKIF/custom_library.cpp:310
 #: src/stores/SKIF/custom_library.cpp:379
 #: src/stores/SKIF/custom_library.cpp:517
 msgid "Add Game"
 msgstr ""
 
-#: src/SKIF.cpp:3901
+#: src/SKIF.cpp:3905
 msgid "Local Manager"
 msgstr ""
 
-#: src/SKIF.cpp:4047
-#: src/SKIF.cpp:4177
+#: src/SKIF.cpp:4051
+#: src/SKIF.cpp:4181
 msgid "Toggle horizontal mode"
 msgstr ""
 
-#: src/SKIF.cpp:4055
-#: src/SKIF.cpp:4185
+#: src/SKIF.cpp:4059
+#: src/SKIF.cpp:4189
 msgid "Toggle mini mode"
 msgstr ""
 
-#: src/SKIF.cpp:4097
+#: src/SKIF.cpp:4101
 msgid "This app will close to the notification area."
 msgstr ""
 
-#: src/SKIF.cpp:4099
+#: src/SKIF.cpp:4103
 #: src/utility/injection.cpp:1007
 msgid "Service continues running after this app is closed."
 msgstr ""
 
-#: src/SKIF.cpp:4164
+#: src/SKIF.cpp:4168
 msgid "Restore"
 msgstr ""
 
-#: src/SKIF.cpp:4168
+#: src/SKIF.cpp:4172
 msgid "Maximize"
 msgstr ""
 
-#: src/SKIF.cpp:4172
+#: src/SKIF.cpp:4176
 msgid "Minimize"
 msgstr ""
 
-#: src/SKIF.cpp:4190
+#: src/SKIF.cpp:4194
 #: src/tabs/ini_editor.cpp:534
-#: src/tabs/library/library_properties.cpp:2249
-#: src/tabs/library/library_properties.cpp:2336
+#: src/tabs/library/library_properties.cpp:2289
+#: src/tabs/library/library_properties.cpp:2376
 #: src/tabs/local.cpp:855
 #: src/utility/updater.cpp:1405
 #: src/utility/updater.cpp:1411
 msgid "Close"
 msgstr ""
 
-#: src/SKIF.cpp:5837
+#: src/SKIF.cpp:5841
 msgid "Blink and you'll miss it ;)"
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5839
+#: src/SKIF.cpp:5843
 msgid "An update is being installed..."
 msgstr ""
 
-#: src/SKIF.cpp:5865
+#: src/SKIF.cpp:5869
 msgid "Open the app to continue."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5867
+#: src/SKIF.cpp:5871
 msgid "An update to Special K is available!"
 msgstr ""
 
-#: src/SKIF.cpp:5879
+#: src/SKIF.cpp:5883
 msgid "The update will be retried later."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5881
+#: src/SKIF.cpp:5885
 msgid "Update failed :("
 msgstr ""
 
@@ -232,8 +232,8 @@ msgstr ""
 #: src/stores/SKIF/custom_library.cpp:392
 #: src/stores/SKIF/custom_library.cpp:722
 #: src/stores/SKIF/custom_library.cpp:730
-#: src/tabs/library/library_properties.cpp:1678
-#: src/tabs/library/library_properties.cpp:1693
+#: src/tabs/library/library_properties.cpp:1683
+#: src/tabs/library/library_properties.cpp:1698
 msgid "Browse..."
 msgstr ""
 
@@ -241,14 +241,14 @@ msgstr ""
 #: src/stores/SKIF/custom_library.cpp:438
 #: src/stores/SKIF/custom_library.cpp:723
 #: src/stores/SKIF/custom_library.cpp:761
-#: src/tabs/library/library_properties.cpp:1734
-#: src/tabs/library/library_properties.cpp:1750
+#: src/tabs/library/library_properties.cpp:1739
+#: src/tabs/library/library_properties.cpp:1755
 msgid "Change..."
 msgstr ""
 
 #: src/stores/SKIF/custom_library.cpp:380
 #: src/stores/SKIF/custom_library.cpp:559
-#: src/tabs/library/library_launch.cpp:294
+#: src/tabs/library/library_launch.cpp:299
 #: src/tabs/library/library_popups.cpp:351
 #: src/tabs/library/library_popups.cpp:435
 #: src/tabs/library/library_popups.cpp:463
@@ -302,7 +302,7 @@ msgstr ""
 
 #: src/stores/SKIF/custom_library.cpp:495
 #: src/stores/SKIF/custom_library.cpp:772
-#: src/tabs/library/library_properties.cpp:1779
+#: src/tabs/library/library_properties.cpp:1784
 msgid "Leave empty if unsure"
 msgstr ""
 
@@ -319,19 +319,19 @@ msgid "No changes will be made to the game files."
 msgstr ""
 
 #: src/stores/SKIF/custom_library.cpp:726
-#: src/tabs/library/library_properties.cpp:1676
-#: src/tabs/library/library_properties.cpp:1835
+#: src/tabs/library/library_properties.cpp:1681
+#: src/tabs/library/library_properties.cpp:1840
 msgid "Executable"
 msgstr ""
 
 #: src/stores/SKIF/custom_library.cpp:757
-#: src/tabs/library/library_properties.cpp:1732
-#: src/tabs/library/library_properties.cpp:1838
+#: src/tabs/library/library_properties.cpp:1737
+#: src/tabs/library/library_properties.cpp:1843
 msgid "Working directory"
 msgstr ""
 
 #: src/stores/SKIF/custom_library.cpp:770
-#: src/tabs/library/library_properties.cpp:2178
+#: src/tabs/library/library_properties.cpp:2218
 msgid "Launch options"
 msgstr ""
 
@@ -339,17 +339,17 @@ msgstr ""
 msgid "Select the executable and the working directory of the game."
 msgstr ""
 
-#: src/stores/Steam/app_record.cpp:805
+#: src/stores/Steam/app_record.cpp:833
 #: src/stores/Steam/steam_library.cpp:2612
 msgid "Conflicting configuration"
 msgstr ""
 
-#: src/stores/Steam/app_record.cpp:806
+#: src/stores/Steam/app_record.cpp:834
 #: src/stores/Steam/steam_library.cpp:2613
 msgid "Could not launch game due to conflicting launch options in Steam:"
 msgstr ""
 
-#: src/stores/Steam/app_record.cpp:810
+#: src/stores/Steam/app_record.cpp:838
 #: src/stores/Steam/steam_library.cpp:2617
 msgid "Please change the launch options in Steam before trying again."
 msgstr ""
@@ -1051,7 +1051,7 @@ msgid "{0} - Editor"
 msgstr ""
 
 #: src/tabs/ini_editor.cpp:90
-#: src/tabs/library/library_properties.cpp:2367
+#: src/tabs/library/library_properties.cpp:2407
 msgid "Save Changes?"
 msgstr ""
 
@@ -1174,7 +1174,7 @@ msgstr ""
 
 #. TRANSLATORS: {0} is the name of a file (or of a game)
 #: src/tabs/ini_editor.cpp:944
-#: src/tabs/library/library_properties.cpp:2369
+#: src/tabs/library/library_properties.cpp:2409
 msgid "Do you want to save changes to {0}?"
 msgstr ""
 
@@ -1216,72 +1216,72 @@ msgstr ""
 msgid "Show icons"
 msgstr ""
 
-#: src/tabs/library.cpp:1159
+#: src/tabs/library.cpp:1169
 msgid "Cover changed"
 msgstr ""
 
-#: src/tabs/library.cpp:1161
+#: src/tabs/library.cpp:1171
 msgid "Could not change the cover"
 msgstr ""
 
-#: src/tabs/library.cpp:1810
+#: src/tabs/library.cpp:1820
 #: src/tabs/library/library_details.cpp:424
 msgid "Loading..."
 msgstr ""
 
-#: src/tabs/library.cpp:1824
+#: src/tabs/library.cpp:1834
 msgid "Cover"
 msgstr ""
 
-#: src/tabs/library.cpp:1837
+#: src/tabs/library.cpp:1847
 #: src/tabs/library/library_menus.cpp:1699
 #: src/tabs/library/library_menus.cpp:1857
 msgid "Open SteamGridDB"
 msgstr ""
 
-#: src/tabs/library.cpp:2025
+#: src/tabs/library.cpp:2035
 msgid "New 32-bit DLL Installed"
 msgstr ""
 
-#: src/tabs/library.cpp:2026
+#: src/tabs/library.cpp:2036
 msgid "New 64-bit DLL Installed"
 msgstr ""
 
-#: src/tabs/library.cpp:2157
-#: src/tabs/library.cpp:2265
+#: src/tabs/library.cpp:2167
+#: src/tabs/library.cpp:2275
 msgid "Missing Files"
 msgstr ""
 
-#: src/tabs/library.cpp:2158
-#: src/tabs/library.cpp:2266
+#: src/tabs/library.cpp:2168
+#: src/tabs/library.cpp:2276
 msgid "Unable to extract Special K DLL files from the provided {0} file."
 msgstr ""
 
-#: src/tabs/library.cpp:2304
+#: src/tabs/library.cpp:2314
 msgid "Unsupported Feature"
 msgstr ""
 
-#: src/tabs/library.cpp:2305
+#: src/tabs/library.cpp:2315
 msgid "SKIF cannot perform a drag-n-drop update because Special K {0} or newer is required."
 msgstr ""
 
-#: src/tabs/library.cpp:2316
+#: src/tabs/library.cpp:2326
 msgid "Nothing was changed"
 msgstr ""
 
-#: src/tabs/library.cpp:2317
+#: src/tabs/library.cpp:2327
 msgid "Drop the image on a game to change its cover: on its cover, its tile, or its row in the list."
 msgstr ""
 
-#: src/tabs/library.cpp:2334
+#: src/tabs/library.cpp:2344
 msgid "Unsupported file format"
 msgstr ""
 
-#: src/tabs/library.cpp:2336
+#: src/tabs/library.cpp:2346
 msgid "Add a game to the library:"
 msgstr ""
 
-#: src/tabs/library.cpp:2342
+#: src/tabs/library.cpp:2352
 msgid "Change the cover of a game (drop the image on it):"
 msgstr ""
 
@@ -1324,7 +1324,7 @@ msgstr ""
 
 #: src/tabs/library/library_details.cpp:365
 #: src/tabs/library/library_menus.cpp:1222
-#: src/tabs/library/library_properties.cpp:1873
+#: src/tabs/library/library_properties.cpp:1878
 msgid "Play"
 msgstr ""
 
@@ -1385,7 +1385,7 @@ msgid "Configuration"
 msgstr ""
 
 #: src/tabs/library/library_details.cpp:859
-#: src/tabs/library/library_properties.cpp:1269
+#: src/tabs/library/library_properties.cpp:1274
 #: src/utility/injection.cpp:1083
 msgid "Special K is unavailable due to missing files."
 msgstr ""
@@ -1404,7 +1404,7 @@ msgid "Special K will be used as the blacklist is being ignored."
 msgstr ""
 
 #: src/tabs/library/library_details.cpp:896
-#: src/tabs/library/library_properties.cpp:1292
+#: src/tabs/library/library_properties.cpp:1297
 msgid "Special K is disabled through a blacklist pattern in the Settings tab."
 msgstr ""
 
@@ -1435,15 +1435,15 @@ msgid ""
 "including steps such as cloud saves synchronization."
 msgstr ""
 
-#: src/tabs/library/library_details.cpp:1495
+#: src/tabs/library/library_details.cpp:1511
 msgid "Centralized"
 msgstr ""
 
-#: src/tabs/library/library_details.cpp:1497
+#: src/tabs/library/library_details.cpp:1513
 msgid "Localized"
 msgstr ""
 
-#: src/tabs/library/library_details.cpp:1499
+#: src/tabs/library/library_details.cpp:1515
 msgid "Unknown"
 msgstr ""
 
@@ -1460,15 +1460,15 @@ msgstr ""
 msgid "Could not launch game due to missing executable:"
 msgstr ""
 
-#: src/tabs/library/library_launch.cpp:279
+#: src/tabs/library/library_launch.cpp:284
 msgid "Scanning game folder..."
 msgstr ""
 
-#: src/tabs/library/library_launch.cpp:289
+#: src/tabs/library/library_launch.cpp:294
 msgid "Checking the game for anti-cheat before it is launched."
 msgstr ""
 
-#: src/tabs/library/library_launch.cpp:290
+#: src/tabs/library/library_launch.cpp:295
 msgid "Scanning the game's files"
 msgstr ""
 
@@ -1494,7 +1494,7 @@ msgstr ""
 #: src/tabs/library/library_menus.cpp:796
 #: src/tabs/library/library_menus.cpp:915
 #: src/tabs/library/library_menus.cpp:2213
-#: src/tabs/library/library_properties.cpp:928
+#: src/tabs/library/library_properties.cpp:929
 #: src/tabs/monitor.cpp:2087
 #: src/tabs/monitor.cpp:2095
 msgid "Remove"
@@ -2048,14 +2048,14 @@ msgid "Checks the game's files again, for instance after it was updated."
 msgstr ""
 
 #: src/tabs/library/library_properties.cpp:632
-#: src/tabs/library/library_properties.cpp:897
+#: src/tabs/library/library_properties.cpp:898
 msgid "This game has no launch options."
 msgstr ""
 
 #: src/tabs/library/library_properties.cpp:650
 #: src/tabs/library/library_properties.cpp:675
-#: src/tabs/library/library_properties.cpp:1035
-#: src/tabs/library/library_properties.cpp:1101
+#: src/tabs/library/library_properties.cpp:1036
+#: src/tabs/library/library_properties.cpp:1102
 msgid "<no description>"
 msgstr ""
 
@@ -2081,138 +2081,138 @@ msgstr ""
 msgid "The executable of this launch option is outside of the game's install folder."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:910
+#: src/tabs/library/library_properties.cpp:911
 msgid "Add"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:913
+#: src/tabs/library/library_properties.cpp:914
 msgid "Adds a new launch option of your own (lc_user.json)."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:920
+#: src/tabs/library/library_properties.cpp:921
 msgid "Duplicate"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:923
+#: src/tabs/library/library_properties.cpp:924
 msgid "Creates an editable copy of the selected launch option."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:931
+#: src/tabs/library/library_properties.cpp:932
 msgid "Removes the selected launch option."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:931
+#: src/tabs/library/library_properties.cpp:932
 msgid "Launch options of the platform and Special K can't be removed."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:949
+#: src/tabs/library/library_properties.cpp:950
 msgid "Moves the launch option up among your own."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:957
+#: src/tabs/library/library_properties.cpp:958
 msgid "Moves the launch option down among your own."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:965
-#: src/tabs/library/library_properties.cpp:979
+#: src/tabs/library/library_properties.cpp:966
+#: src/tabs/library/library_properties.cpp:980
 msgid "Import..."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:965
-#: src/tabs/library/library_properties.cpp:987
+#: src/tabs/library/library_properties.cpp:966
+#: src/tabs/library/library_properties.cpp:988
 msgid "Export..."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:965
-#: src/tabs/library/library_properties.cpp:996
+#: src/tabs/library/library_properties.cpp:966
+#: src/tabs/library/library_properties.cpp:997
 msgid "Export All..."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:982
+#: src/tabs/library/library_properties.cpp:983
 msgid ""
 "Adds launch options from the clipboard to your own,\n"
 "as copied by Export / Export All."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:990
+#: src/tabs/library/library_properties.cpp:991
 msgid "Copies the selected launch option to the clipboard."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:991
+#: src/tabs/library/library_properties.cpp:992
 msgid "Only your own launch options can be exported."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:999
+#: src/tabs/library/library_properties.cpp:1000
 msgid "Copies all of your own launch options to the clipboard."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1044
+#: src/tabs/library/library_properties.cpp:1045
 msgid "Used by the Play button (General > Play)."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1082
+#: src/tabs/library/library_properties.cpp:1083
 msgid "lc_user.json could not be read, so your own launch options can't be changed here. Fix or remove the file to edit them."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1099
+#: src/tabs/library/library_properties.cpp:1100
 msgid "More than one launch option is called \"{0}\"."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1104
+#: src/tabs/library/library_properties.cpp:1105
 msgid "Every launch option of your own needs a description."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1107
+#: src/tabs/library/library_properties.cpp:1108
 msgid "\"{0}\" has no executable."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1110
+#: src/tabs/library/library_properties.cpp:1111
 msgid "The executable of \"{0}\" must be inside the install folder of the game."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1113
+#: src/tabs/library/library_properties.cpp:1114
 msgid "The executable of \"{0}\" was not found."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1116
+#: src/tabs/library/library_properties.cpp:1117
 msgid "The working directory of \"{0}\" must be inside the install folder of the game."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1120
+#: src/tabs/library/library_properties.cpp:1121
 msgid "The environment variables of \"{0}\" need to be fixed."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1150
+#: src/tabs/library/library_properties.cpp:1151
 msgid "Your launch options could not be saved to lc_user.json. See the log for details."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1263
+#: src/tabs/library/library_properties.cpp:1268
 msgid "Special K"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1263
+#: src/tabs/library/library_properties.cpp:1268
 msgid "Applies to the executable, so to every launch option that starts it."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1278
+#: src/tabs/library/library_properties.cpp:1283
 msgid "Apply first to change these for this executable."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1287
+#: src/tabs/library/library_properties.cpp:1292
 msgid "Disable Special K"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1295
+#: src/tabs/library/library_properties.cpp:1300
 msgid ""
 "Special K is disabled by default as the game uses anti-cheat (see Technology).\n"
 "Uncheck this to use Special K with the game anyway."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1306
+#: src/tabs/library/library_properties.cpp:1311
 msgid "Ignore blacklist"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1309
+#: src/tabs/library/library_properties.cpp:1314
 msgid ""
 "Starts the injection service even if Special K is disabled for this executable,\n"
 "here or through a blacklist pattern in the Settings tab.\n"
@@ -2223,123 +2223,123 @@ msgid ""
 "This also applies when SKIF is used as a launcher, e.g. SKIF %COMMAND%."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1324
+#: src/tabs/library/library_properties.cpp:1329
 msgid "Elevated service"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1329
+#: src/tabs/library/library_properties.cpp:1334
 msgid "Special K is disabled for this executable, so the service is not used."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1489
+#: src/tabs/library/library_properties.cpp:1494
 msgid "New launch option"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1539
+#: src/tabs/library/library_properties.cpp:1544
 msgid "Launch option"
 msgstr ""
 
 #. TRANSLATORS: {0} is the name of the launch option that was copied
-#: src/tabs/library/library_properties.cpp:1542
+#: src/tabs/library/library_properties.cpp:1547
 msgid "{0} (copy)"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1573
+#: src/tabs/library/library_properties.cpp:1578
 msgid "The launch options could not be exported."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1580
+#: src/tabs/library/library_properties.cpp:1585
 msgid "Copied \"{0}\" to the clipboard."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1581
+#: src/tabs/library/library_properties.cpp:1586
 msgid "Copied {0} launch option to the clipboard."
 msgid_plural "Copied {0} launch options to the clipboard."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/tabs/library/library_properties.cpp:1593
+#: src/tabs/library/library_properties.cpp:1598
 msgid "The clipboard does not contain any launch options."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1604
+#: src/tabs/library/library_properties.cpp:1609
 msgid "Imported launch option"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1615
+#: src/tabs/library/library_properties.cpp:1620
 msgid "Imported \"{0}\" from the clipboard. Apply to keep it."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1616
+#: src/tabs/library/library_properties.cpp:1621
 msgid "Imported {0} launch option from the clipboard. Apply to keep it."
 msgid_plural "Imported {0} launch options from the clipboard. Apply to keep them."
 msgstr[0] ""
 msgstr[1] ""
 
 #. TRANSLATORS: {0} is the name of the other launch option
-#: src/tabs/library/library_properties.cpp:1667
+#: src/tabs/library/library_properties.cpp:1672
 msgid "Identical to \"{0}\" (same executable, arguments, working directory and environment variables). It is hidden from the menus and can't be the default launch option until it is changed."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1672
-#: src/tabs/library/library_properties.cpp:1832
+#: src/tabs/library/library_properties.cpp:1677
+#: src/tabs/library/library_properties.cpp:1837
 msgid "Description"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1673
+#: src/tabs/library/library_properties.cpp:1678
 msgid "Shown in the menus"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1676
+#: src/tabs/library/library_properties.cpp:1681
 msgid "Relative to the install folder of the game."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1686
+#: src/tabs/library/library_properties.cpp:1691
 msgid "Select an executable"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1705
+#: src/tabs/library/library_properties.cpp:1710
 msgid "Please select an executable (.exe or .bat), or a shortcut to one."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1708
+#: src/tabs/library/library_properties.cpp:1713
 msgid "The executable must be inside the install folder of the game."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1732
+#: src/tabs/library/library_properties.cpp:1737
 msgid ""
 "Relative to the install folder of the game.\n"
 "Leave it as the executable's folder if unsure."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1741
+#: src/tabs/library/library_properties.cpp:1746
 msgid "(install folder)"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1743
-#: src/tabs/library/library_properties.cpp:1839
+#: src/tabs/library/library_properties.cpp:1748
+#: src/tabs/library/library_properties.cpp:1844
 msgid "(executable folder)"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1765
+#: src/tabs/library/library_properties.cpp:1770
 msgid "The working directory must be inside the install folder of the game."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1773
+#: src/tabs/library/library_properties.cpp:1778
 msgid "Use the folder of the executable."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1778
-#: src/tabs/library/library_properties.cpp:1841
+#: src/tabs/library/library_properties.cpp:1783
+#: src/tabs/library/library_properties.cpp:1846
 msgid "Arguments"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1782
-#: src/tabs/library/library_properties.cpp:1852
+#: src/tabs/library/library_properties.cpp:1787
+#: src/tabs/library/library_properties.cpp:1857
 msgid "Environment"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1782
+#: src/tabs/library/library_properties.cpp:1787
 msgid ""
 "Environment variables set when SKIF starts this launch option.\n"
 "A variable with an empty value is removed instead.\n"
@@ -2348,86 +2348,86 @@ msgid ""
 "For mods and overlays, Special K's EnvironmentVars (INI editor) applies however the game is started."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1807
+#: src/tabs/library/library_properties.cpp:1812
 msgid "Starts:"
 msgstr ""
 
 #. TRANSLATORS: {0} is the platform (e.g. Steam), {1} its launch options for the game
-#: src/tabs/library/library_properties.cpp:1817
+#: src/tabs/library/library_properties.cpp:1822
 msgid "The launch options set in {0} ({1}) are not used by this launch option."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1829
+#: src/tabs/library/library_properties.cpp:1834
 msgid "Provided by Special K (lc.json). Duplicate it to make changes."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1830
+#: src/tabs/library/library_properties.cpp:1835
 msgid "Provided by the platform. Duplicate it to make changes."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1852
+#: src/tabs/library/library_properties.cpp:1857
 msgid "Environment variables set when SKIF starts this launch option."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1861
+#: src/tabs/library/library_properties.cpp:1866
 msgid "Client options"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1861
+#: src/tabs/library/library_properties.cpp:1866
 msgid "Set in the platform client. SKIF does not change these."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1873
+#: src/tabs/library/library_properties.cpp:1878
 msgid ""
 "The launch option the Play button uses.\n"
 "Any launch option can also be started through Play with in the right click menu."
 msgstr ""
 
 #. TRANSLATORS: How the game is started; {0} is the platform (e.g. Steam)
-#: src/tabs/library/library_properties.cpp:1881
+#: src/tabs/library/library_properties.cpp:1886
 msgid "Through {0}"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1882
+#: src/tabs/library/library_properties.cpp:1887
 msgid "Directly (Instant Play)"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1884
+#: src/tabs/library/library_properties.cpp:1889
 msgid "Start"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1884
+#: src/tabs/library/library_properties.cpp:1889
 msgid ""
 "How the Play button starts the launch option: through the platform client, or directly.\n"
 "Only the primary launch option can be started through the platform client."
 msgstr ""
 
 #. TRANSLATORS: How the game is started, when the platform client can't start the launch option
-#: src/tabs/library/library_properties.cpp:1891
+#: src/tabs/library/library_properties.cpp:1896
 msgid "Directly (Instant Play, required)"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1892
+#: src/tabs/library/library_properties.cpp:1897
 msgid "The platform client can't start this launch option itself, so it always uses Instant Play."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1896
+#: src/tabs/library/library_properties.cpp:1901
 msgid "Default ({0})"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1901
+#: src/tabs/library/library_properties.cpp:1906
 msgid "The game will use the default behavior configured in the Settings tab."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1904
+#: src/tabs/library/library_properties.cpp:1909
 msgid "The game is started through the platform client, as usual."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1907
+#: src/tabs/library/library_properties.cpp:1912
 msgid "The game is started directly, without the platform client."
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:1910
+#: src/tabs/library/library_properties.cpp:1915
 #: src/tabs/settings.cpp:1074
 msgid ""
 "Warning: This skips the regular platform launch process for the game,\n"
@@ -2435,25 +2435,25 @@ msgid ""
 msgstr ""
 
 #. TRANSLATORS: Title of the Properties window; {0} is the name of the game
-#: src/tabs/library/library_properties.cpp:2086
+#: src/tabs/library/library_properties.cpp:2126
 msgid "{0} - Properties"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:2180
+#: src/tabs/library/library_properties.cpp:2220
 msgid "Technology"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:2248
-#: src/tabs/library/library_properties.cpp:2328
+#: src/tabs/library/library_properties.cpp:2288
+#: src/tabs/library/library_properties.cpp:2368
 msgid "Apply"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:2266
-#: src/tabs/library/library_properties.cpp:2319
+#: src/tabs/library/library_properties.cpp:2306
+#: src/tabs/library/library_properties.cpp:2359
 msgid "Could not save"
 msgstr ""
 
-#: src/tabs/library/library_properties.cpp:2285
+#: src/tabs/library/library_properties.cpp:2325
 msgid "Some of the changes could not be saved."
 msgstr ""
 
@@ -4042,14 +4042,14 @@ msgstr ""
 
 #. TRANSLATORS: {0} is the file name of a program (e.g. Game.exe)
 #: src/utility/injection.cpp:256
-#: src/utility/injection.cpp:2368
+#: src/utility/injection.cpp:2482
 msgid "{0} was added to the whitelist."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
 #: src/utility/injection.cpp:258
 #: src/utility/injection.cpp:263
-#: src/utility/injection.cpp:2370
+#: src/utility/injection.cpp:2484
 msgid "Special K is ready to be injected into your game!"
 msgstr ""
 
@@ -4068,7 +4068,7 @@ msgstr ""
 
 #. TRANSLATORS: {0} is the keybinding of Special K's control panel (e.g. Ctrl+Shift+Backspace; set in Special K)
 #: src/utility/injection.cpp:289
-#: src/utility/injection.cpp:2291
+#: src/utility/injection.cpp:2399
 msgid "Press {0} while in-game."
 msgstr ""
 
@@ -4183,7 +4183,7 @@ msgid "Injection service is running."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/utility/injection.cpp:2293
+#: src/utility/injection.cpp:2401
 msgid "Special K is already injected into your game!"
 msgstr ""
 
