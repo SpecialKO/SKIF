@@ -1026,6 +1026,10 @@ SKIF_Startup_LaunchGamePreparation (LPWSTR lpCmdLine)
       if (! decision.isBlacklisted ( ))
         _inject.WhitelistPath (SK_WideCharToUTF8(path));
 
+      // Special K itself does not read the launch behaviors: make sure it stays inactive, also without a SpecialK.deny file
+      else if (decision.isLocalBlacklisted)
+        _inject.BlacklistExecutable (path);
+
       _Signal._ElevatedService = decision.elevated;
     }
 

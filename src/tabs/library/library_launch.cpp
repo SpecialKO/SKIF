@@ -172,6 +172,11 @@ LaunchGame (app_record_s* pApp)
         if (! isBlacklisted)
           pApp->WhitelistForInjection (launchConfig);
 
+        // Ignore Blacklist only starts the service: make sure Special K stays inactive in the executable itself, also
+        //   without a SpecialK.deny file (e.g. it is disabled by default as the game uses anti-cheat)
+        else if (isLocalBlacklisted)
+          _inject.BlacklistExecutable (launchConfig->getExecutableFullPath ( ));
+
         // Disable the first service notification
         if (_registry.bMinimizeOnGameLaunch)
           _registry._SuppressServiceNotification = true;

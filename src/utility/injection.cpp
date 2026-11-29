@@ -1891,6 +1891,119 @@ bool SKIF_InjectionContext::BlacklistPath (std::string fullPath)
     : false;
 }
 
+// The file next to an executable that Special K remains disabled for
+static std::wstring
+SKIF_GetDenyFile (const std::wstring& path)
+{
+  return SK_FormatStringW (L"%s\\SpecialK.deny.%ws",
+                            std::filesystem::path(path).parent_path().wstring().c_str(),                 // full path to parent folder
+                            std::filesystem::path(path).filename().replace_extension().wstring().c_str() // filename without extension
+  );
+}
+
+// The blacklist pattern of a single executable: its name, with up to three parent folders (as many as fit in the MAX_PATH
+//   that Special K reads of each pattern: it must not be cut off). Empty if there is none (e.g. a launch config without an executable)
+static std::string
+SKIF_GetExecutablePattern (const std::wstring& path)
+{
+  if (path.empty ( ) || path.find (L"InvalidPath") != std::wstring::npos || path.find (L"://") != std::wstring::npos)
+    return "";
+
+  const std::filesystem::path full =
+    std::filesystem::path (path).lexically_normal ( );
+
+  if (! full.is_absolute ( ) || ! full.has_filename ( ))
+    return "";
+
+  auto _Escape = [](const std::wstring& name) -> std::wstring
+  {
+    std::wstring ret;
+
+    for (const wchar_t ch : name)
+    {
+      if (wcschr (LR"(\^[]${}*()+|?.)", ch) != nullptr)
+        ret += L'\\';
+
+      ret += ch;
+    }
+
+    return ret;
+  };
+
+  std::wstring          pattern = LR"(\\)" + _Escape (full.filename ( ).wstring ( )) + L"$";
+  std::filesystem::path parent  = full.parent_path ( );
+
+  if (pattern.length ( ) >= MAX_PATH)
+    return "";
+
+  for (int i = 0; i < 3 && parent.has_filename ( ); i++)
+  {
+    const std::wstring longer = LR"(\\)" + _Escape (parent.filename ( ).wstring ( )) + pattern;
+
+    if (longer.length ( ) >= MAX_PATH)
+      break;
+
+    pattern = longer;
+    parent  = parent.parent_path ( );
+  }
+
+  return SK_WideCharToUTF8 (pattern);
+}
+
+bool SKIF_InjectionContext::BlacklistExecutable (const std::wstring& path)
+{
+  const std::string pattern = SKIF_GetExecutablePattern (path);
+
+  if (pattern.empty ( ))
+    return false;
+
+  // Special K already stays inactive because of the file
+  if (PathFileExistsW (SKIF_GetDenyFile (path).c_str ( )))
+    return true;
+
+  // Not the built-in patterns, as Special K itself does not use those
+  if (! GetUserListMatches (SK_WideCharToUTF8 (path).c_str ( ), false).empty ( ))
+    return true;
+
+  const bool ret = AddUserListPattern (pattern, false) && SaveUserList (false);
+
+  PLOG_INFO_IF  (  ret) << "Added the executable to the blacklist: " << pattern;
+  PLOG_ERROR_IF (! ret) << "Could not add the executable to the blacklist: " << pattern;
+
+  return ret;
+}
+
+bool SKIF_InjectionContext::UnblacklistExecutable (const std::wstring& path)
+{
+  const std::string              pattern = SKIF_GetExecutablePattern (path);
+  const std::vector<std::string> matches = GetUserListMatches (SK_WideCharToUTF8 (path).c_str ( ), false);
+
+  if (pattern.empty ( ) || std::find (matches.begin ( ), matches.end ( ), pattern) == matches.end ( ))
+    return true;
+
+  const bool ret = RemoveUserListPatterns ({ pattern }, false);
+
+  PLOG_INFO_IF  (  ret) << "Removed the executable from the blacklist: " << pattern;
+  PLOG_ERROR_IF (! ret) << "Could not remove the executable from the blacklist: " << pattern;
+
+  return ret;
+}
+
+bool SKIF_InjectionContext::IsBlacklistedByOther (const std::wstring& path)
+{
+  const std::string pathUTF8 = SK_WideCharToUTF8 (path),
+                    pattern  = SKIF_GetExecutablePattern (path);
+
+  if (GetBuiltInListMatch (pathUTF8.c_str ( ), false) != nullptr)
+    return true;
+
+  for (const auto& match : GetUserListMatches (pathUTF8.c_str ( ), false))
+    if (match != pattern)
+      return true;
+
+  return false;
+}
+
 bool SKIF_InjectionContext::WhitelistPattern (std::string pattern)
 {
   return (pattern.find("InvalidPath") == std::string::npos)
@@ -1953,12 +2066,7 @@ SKIF_InjectionContext::ResolveServiceFor (const std::wstring& path, const std::w
   //     The library migrates these files to the registry when it reads them.
   if (behaviors.service == Service::Inherit)
   {
-    std::wstring blacklistFile = SK_FormatStringW (L"%s\\SpecialK.deny.%ws",
-                                                    std::filesystem::path(path).parent_path().wstring().c_str(),                 // full path to parent folder
-                                                    std::filesystem::path(path).filename().replace_extension().wstring().c_str() // filename without extension
-    );
-
-    if (PathFileExistsW (blacklistFile.c_str()))
+    if (PathFileExistsW (SKIF_GetDenyFile (path).c_str ( )))
       behaviors.service = Service::Blocked;
   }
 
@@ -2304,7 +2412,13 @@ SKIF_InjectionContext::StartServiceForForeground (void)
   //   The service is started anyway as the user requested it.
   //     A blacklisted foreground process is most likely a launcher of the game that is about to be played.
   if (decision.isBlacklisted ( ))
+  {
     PLOG_INFO << "The executable has already been blacklisted but the service will be started anyway since the user requested it.";
+
+    // Special K itself does not read the launch behaviors: make sure it stays inactive, also without a SpecialK.deny file
+    if (decision.isLocalBlacklisted)
+      BlacklistExecutable (path);
+  }
 
   else if (! _TestUserList (pathUTF8.c_str ( ), true))
   {

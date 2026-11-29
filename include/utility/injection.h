@@ -148,6 +148,14 @@ struct SKIF_InjectionContext {
 
   bool    WhitelistPath           (std::string fullPath);
   bool    BlacklistPath           (std::string fullPath);
+
+  // The blacklist pattern of a single executable: keeps Special K inactive in an executable it is disabled for that has no
+  //   SpecialK.deny file (the file could not be created, or it is disabled by default or through a folder). Unlike the
+  //     pattern of BlacklistPath ( ), it does not match other executables in the folder, such as the game started by a blocked launcher
+  bool    BlacklistExecutable     (const std::wstring& path); // Adds it, unless there is such a file or a pattern of the user's blacklist already matches
+  bool    UnblacklistExecutable   (const std::wstring& path); // Removes it
+  bool    IsBlacklistedByOther    (const std::wstring& path); // Another pattern (or a built-in one) matches the executable
+
   bool    WhitelistPattern        (std::string pattern);
   bool    BlacklistPattern        (std::string pattern);
   bool    SaveWhitelist           (const char* szList = nullptr); // Saves and commits szList, or re-saves the current list if nullptr

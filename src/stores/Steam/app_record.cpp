@@ -310,7 +310,13 @@ _HasAntiCheat (const app_launch_config_s& config)
 bool
 app_launch_config_s::setBlacklisted (bool blacklist)
 {
+  static SKIF_InjectionContext& _inject = SKIF_InjectionContext::GetInstance ( );
+
   using Service = SKIF_LaunchBehaviors::Service;
+
+  // The pattern that may have been added in place of the SpecialK.deny file
+  if (! blacklist)
+    _inject.UnblacklistExecutable (getExecutableFullPath ( ));
 
   if (blacklist == isBlacklisted ( ))
     return blacklist;
@@ -335,6 +341,12 @@ app_launch_config_s::setBlacklisted (bool blacklist)
       fputws (L"This file tells Special K to remain disabled for the executable.", fBlacklist);
       fclose (           fBlacklist);
     }
+
+    else
+      PLOG_WARNING << "Could not create " << blacklist_path;
+
+    // The file could not be created (e.g. a protected folder): a blacklist pattern is used instead
+    _inject.BlacklistExecutable (getExecutableFullPath ( ));
   }
 
   else

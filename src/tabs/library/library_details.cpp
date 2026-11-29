@@ -892,7 +892,7 @@ DrawGameDetails_LaunchBar (app_record_s* pApp)
 
         if (defaultLaunchConfig->isIgnoringBlacklist ( ))
           SKIF_ImGui_SetHoverTip (_("Special K will be used as the blacklist is being ignored."));
-        else if (blacklistedPattern)
+        else if (blacklistedPattern && ! blacklisted) // Disable Special K may have added a pattern
           SKIF_ImGui_SetHoverTip (_("Special K is disabled through a blacklist pattern in the Settings tab."));
         else if (defaultLaunchConfig->isDisabledForAntiCheat ( ))
           SKIF_ImGui_SetHoverTip (_("Special K is disabled by default as the game uses anti-cheat.\n"

@@ -800,10 +800,12 @@ public:
 
         service_s svc;
         svc.path           = lc.getExecutableFullPath ( );
-        svc.blocked        = svc.blockedOrig  = lc.isBlacklisted ( );
+        svc.blockedPattern = _inject.IsBlacklistedByOther (svc.path);
+        // The executable's own pattern (if any) belongs to the setting (setBlacklisted ( ))
+        svc.blocked        = svc.blockedOrig  = (lc.isBlacklisted ( ) ||
+                              (! svc.blockedPattern && _inject._TestUserList (lc.getExecutableFullPathUTF8 ( ).c_str ( ), false)));
         svc.elevated       = svc.elevatedOrig = lc.isElevated    ( );
         svc.ignorePattern  = svc.ignorePatternOrig = lc.isIgnoringBlacklist ( );
-        svc.blockedPattern = _inject._TestUserList (lc.getExecutableFullPathUTF8 ( ).c_str ( ), false);
         svc.antiCheat      = lc.isDisabledForAntiCheat ( );
 
         services.push_back (svc);
@@ -1168,6 +1170,10 @@ public:
 
       if (svc.ignorePattern != svc.ignorePatternOrig)
         lc.setIgnoreBlacklist (svc.ignorePattern);
+
+      // Special K stays disabled for the executable itself, also without a SpecialK.deny file (e.g. disabled by default, for anti-cheat)
+      if (svc.blocked && svc.ignorePattern)
+        SKIF_InjectionContext::GetInstance ( ).BlacklistExecutable (svc.path);
 
       // Its own setting (also for a blocked executable, should Ignore Blacklist be set)
       if (svc.elevated != svc.elevatedOrig)
@@ -1936,16 +1942,16 @@ struct properties_window_s {
   //   e.g. after new launch options were saved, so they are loaded again from it (see _SKIF_Properties_DrawWindow ( ))
   uint32_t                                         loadedSwap   = 0;
 
+  // The launch configs the sections were last loaded from: they may arrive or change later (Steam's appinfo.vdf, or the
+  //   game worker, e.g. once a game that was being installed has its executable)
+  std::wstring                                     loadedConfigs;
+
   // Scrolls the content to the start of a page (SKIF_Properties_RequestPage ( )). Repeated for a few frames, as the content
   //   of a new window is not laid out (nor its scrolling range known) on its first frame
   PropertiesPage                                   scrollPage   = PropertiesPage::General;
   int                                              scrollFrames = 0;
 
   bool IsDirty (void) const
-  // The launch configs the sections were last loaded from: they may arrive or change later (Steam's appinfo.vdf, or the
-  //   game worker, e.g. once a game that was being installed has its executable)
-  std::wstring                                     loadedConfigs;
-
   {
     for (auto& section : sections)
       if (section->IsDirty ( ))
@@ -1966,12 +1972,6 @@ SKIF_Properties_RequestPage (PropertiesPage page)
   s_requestedPage = static_cast <int> (page);
 }
 
-static std::unique_ptr <properties_window_s>
-_SKIF_Properties_Create (app_record_s* pApp)
-{
-  static int nextId = 0;
-
-  auto wnd = std::make_unique <properties_window_s> ( );
 // Identifies the launch configs of a game, as far as they matter to the sections
 static std::wstring
 _SKIF_Properties_GetConfigsKey (const app_record_s& app)
@@ -2009,6 +2009,12 @@ _SKIF_Properties_Load (properties_window_s& wnd, app_record_s* pApp)
   wnd.loadedConfigs = _SKIF_Properties_GetConfigsKey (*pApp);
 }
 
+static std::unique_ptr <properties_window_s>
+_SKIF_Properties_Create (app_record_s* pApp)
+{
+  static int nextId = 0;
+
+  auto wnd = std::make_unique <properties_window_s> ( );
 
   auto launchBehavior = std::make_unique <PropertiesSection_LaunchBehavior> ( );
   auto launchOptions  = std::make_unique <PropertiesSection_LaunchOptions>  ( );
