@@ -33,7 +33,7 @@
 struct pending_launch_s {
   bool         active      = false;
   app_key_s    game        = { };
-  int          configId    = -1;    // app_record_s::launch_configs key, as the record may be replaced meanwhile
+  int          configId    = -1;    // launch_config_s::id (the map key may change, see UpdateInjectionStrategy ( )), as the record may be replaced meanwhile
   bool         viaPlatform = false; // launchViaPlatform
   bool         instant     = false; // launchInstant
   std::wstring folder;
@@ -338,7 +338,8 @@ DrawLaunchScanPopup (void)
   if (pApp == nullptr)
     return;
 
-  auto it = pApp->launch_configs.find (pending.configId);
+  auto it = std::find_if (pApp->launch_configs.begin ( ), pApp->launch_configs.end ( ),
+    [&](const auto& cfg) { return cfg.second.id == pending.configId; });
 
   if (it == pApp->launch_configs.end ( ))
     return;

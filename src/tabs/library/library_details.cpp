@@ -1077,6 +1077,22 @@ UpdateInjectionStrategy (app_record_s* pApp, std::set <std::string> apptickets)
     RegCloseKey (hKey);
   }
 
+  // Executables that were missing the last time are looked for again (e.g. the game was still being installed)
+  for (auto& launch_cfg : pApp->launch_configs)
+    launch_cfg.second.recheckExecutablePath ( );
+
+  // Restore the original order (the ids), which the swap below may have changed the last time
+  {
+    std::map <int, app_record_s::launch_config_s> ordered;
+
+    for (const auto& launch_cfg : pApp->launch_configs)
+      if (launch_cfg.second.id >= 0)
+        ordered.emplace (launch_cfg.second.id, launch_cfg.second);
+
+    if (ordered.size ( ) == pApp->launch_configs.size ( ))
+      pApp->launch_configs = std::move (ordered);
+  }
+
   int firstValidFound = -1;
 
   // Whether the cached bitness (db.json "CPU") can be used instead of reading the executables. Decided once, before

@@ -1060,6 +1060,16 @@ SKIF_UI_Tab_DrawLibrary (void)
     }
   }
 
+  // The record of the selected game was kept, but its store details could not be read before (Steam: appinfo.vdf was not
+  //   available yet, or did not have the game as it was just added): the refresh may have read newer ones
+  if (frameLibraryRefreshed == ImGui::GetFrameCount ( ) && ! earlyLibrary)
+  {
+    const app_record_s* pSelected = _games.Find (selection.game);
+
+    if (pSelected != nullptr && pSelected->HasPendingStoreDetails ( ))
+      update = true;
+  }
+
   if (applyLibrary)
   {
     std::scoped_lock app_lock (_games.GetMutex());

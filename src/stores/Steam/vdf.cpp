@@ -532,6 +532,11 @@ skValveDataFile::getAppInfo ( uint32_t appid, app_list_t *apps )
   else if (pAppRecord->processed)
     return false;
 
+  // Selected before appinfo.vdf had the game (e.g. it was just added): only has the empty launch config that
+  //   UpdateInjectionStrategy ( ) adds if there are none, which would keep the actual ones from being read below
+  else
+    pAppRecord->launch_configs.clear ( );
+
   static DWORD dwSingleThread  = GetCurrentThreadId ();
   assert      (dwSingleThread == GetCurrentThreadId ());
 

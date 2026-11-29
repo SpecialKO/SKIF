@@ -293,6 +293,7 @@ struct app_record_s {
     std::wstring getExecutableFullPath      (void) const;
     std:: string getExecutableFullPathUTF8  (void);
     bool          isExecutableFullPathValid (void);
+    void          recheckExecutablePath     (void); // Has a missing executable looked for again (e.g. a game that was still being installed)
 
     std::wstring getDescription             (void);
     std:: string getDescriptionUTF8         (void);
@@ -316,6 +317,7 @@ struct app_record_s {
     std::wstring executable_path;
     std:: string executable_path_utf8;
     int          executable_path_valid = -1;
+    bool         executable_missing    = false; // Only invalid as the executable was not found, so it may become valid later
 
     std::wstring install_dir;
     std:: string Xbox_ApplicationId; // e.g. HaloMCCShipping or HaloMCCShippingNoEAC

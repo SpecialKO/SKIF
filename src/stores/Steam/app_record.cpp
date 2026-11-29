@@ -112,9 +112,25 @@ app_launch_config_s::isExecutableFullPathValid (void)
                      full_path.find (L"InvalidPath") == std::wstring::npos &&
     PathFileExistsW (full_path.c_str()) == TRUE);
 
+  // Not if the launch config is invalid for another reason (e.g. it requires another beta branch)
+  executable_missing = (executable_path_valid == 0 && valid != 0);
+
   valid = executable_path_valid;
 
   return executable_path_valid;
+}
+
+// The result above is kept, so a launch config whose executable was missing the first time it was checked (e.g. the game
+//   was still being installed) would otherwise remain invalid for as long as its record is kept
+void
+app_launch_config_s::recheckExecutablePath (void)
+{
+  if (! executable_missing)
+    return;
+
+  executable_missing    = false;
+  executable_path_valid = -1;
+  valid                 =  1;
 }
 
 std::wstring

@@ -777,7 +777,7 @@ public:
         else if (app_record_s::GetPathRelativeTo (installDir, lc.getExecutableFullPath ( )).empty ( ))
           row.duplicateBlocker = _("The executable of this launch option is outside of the game's install folder.");
 
-        if (lc.id == primaryId && source == LaunchSource::Platform)
+        if (it.first == primaryId && source == LaunchSource::Platform)
           primaryRow = static_cast <int> (rows.size ( ));
 
         rows.push_back (row);
@@ -799,7 +799,6 @@ public:
           continue;
 
         service_s svc;
-        svc.configId       = lc.id;
         svc.path           = lc.getExecutableFullPath ( );
         svc.blocked        = svc.blockedOrig  = lc.isBlacklisted ( );
         svc.elevated       = svc.elevatedOrig = lc.isElevated    ( );
@@ -1155,10 +1154,11 @@ public:
     // Special K per executable, through one of the launch configs starting it (also maintains Special K's own files)
     for (auto& svc : services)
     {
-      auto it = app.launch_configs.find (svc.configId);
+      // By the path, as the launch configs may have been rebuilt or reordered meanwhile
+      auto it = std::find_if (app.launch_configs.begin ( ), app.launch_configs.end ( ),
+        [&](const auto& cfg) { return (app.IsLaunchConfigAvailable (cfg.second) && cfg.second.getExecutableFullPath ( ) == svc.path); });
 
-      // Only if it is still the same launch config (the library may have been refreshed meanwhile)
-      if (it == app.launch_configs.end ( ) || it->second.getExecutableFullPath ( ) != svc.path)
+      if (it == app.launch_configs.end ( ))
         continue;
 
       app_record_s::launch_config_s& lc = it->second;
@@ -1219,7 +1219,6 @@ private:
 
   // Special K settings of an executable (as in the details panel), applied through a launch config that starts it
   struct service_s {
-    int          configId       = -1;
     std::wstring path;
     bool         blocked        = false,
                  blockedOrig    = false;
@@ -1943,6 +1942,10 @@ struct properties_window_s {
   int                                              scrollFrames = 0;
 
   bool IsDirty (void) const
+  // The launch configs the sections were last loaded from: they may arrive or change later (Steam's appinfo.vdf, or the
+  //   game worker, e.g. once a game that was being installed has its executable)
+  std::wstring                                     loadedConfigs;
+
   {
     for (auto& section : sections)
       if (section->IsDirty ( ))
@@ -1969,6 +1972,43 @@ _SKIF_Properties_Create (app_record_s* pApp)
   static int nextId = 0;
 
   auto wnd = std::make_unique <properties_window_s> ( );
+// Identifies the launch configs of a game, as far as they matter to the sections
+static std::wstring
+_SKIF_Properties_GetConfigsKey (const app_record_s& app)
+{
+  std::wstring key;
+
+  for (const auto& it : app.launch_configs)
+  {
+    const app_record_s::launch_config_s& lc = it.second;
+
+    key += std::to_wstring (it.first) + ((app.IsLaunchConfigAvailable (lc)) ? L"|1|" : L"|0|")
+         + lc.executable_path + L"|" + lc.launch_options + L"|" + lc.working_dir + L"|" + lc.description + L"\n";
+  }
+
+  return key;
+}
+
+static void
+_SKIF_Properties_Load (properties_window_s& wnd, app_record_s* pApp)
+{
+  static SKIF_GamingCollection& _games      = SKIF_GamingCollection::Get ( );
+
+  // Only the selected game has its store details read by the library tab, and the record may have been replaced
+  if (pApp->HasPendingStoreDetails ( ))
+  {
+    // This rebuilds the launch configs of the game, which SKIF_LibRefreshWorker reads under the same lock
+    std::scoped_lock app_lock (_games.GetMutex ( ));
+    pApp->LoadStoreDetails ( );
+  }
+
+  for (auto& section : wnd.sections)
+    section->Load (*pApp);
+
+  wnd.loadedSwap    = _games.GetSwapCount ( );
+  wnd.loadedConfigs = _SKIF_Properties_GetConfigsKey (*pApp);
+}
+
 
   auto launchBehavior = std::make_unique <PropertiesSection_LaunchBehavior> ( );
   auto launchOptions  = std::make_unique <PropertiesSection_LaunchOptions>  ( );
@@ -1993,10 +2033,7 @@ _SKIF_Properties_Create (app_record_s* pApp)
       return (a->GetOrder ( ) < b->GetOrder ( ));
     });
 
-  for (auto& section : wnd->sections)
-    section->Load (*pApp);
-
-  wnd->loadedSwap = SKIF_GamingCollection::Get ( ).GetSwapCount ( );
+  _SKIF_Properties_Load (*wnd, pApp);
 
   wnd->id   = nextId++;
   wnd->game = pApp->GetKey ( );
@@ -2017,13 +2054,10 @@ _SKIF_Properties_DrawWindow (properties_window_s& wnd, app_record_s* pApp)
   // The library was refreshed since the sections were loaded (e.g. after Apply saved new launch options, which only then
   //   get their per-executable settings): load them again from the current record. Not while there are unsaved changes,
   //     which would be lost; that waits until they are saved or discarded
-  if (wnd.loadedSwap != _games.GetSwapCount ( ) && ! wnd.IsDirty ( ))
-  {
-    for (auto& section : wnd.sections)
-      section->Load (*pApp);
-
-    wnd.loadedSwap = _games.GetSwapCount ( );
-  }
+  //     The same goes for launch configs that arrived or changed since
+  if ((wnd.loadedSwap    != _games.GetSwapCount ( ) ||
+       wnd.loadedConfigs != _SKIF_Properties_GetConfigsKey (*pApp)) && ! wnd.IsDirty ( ))
+    _SKIF_Properties_Load (wnd, pApp);
 
   for (auto& section : wnd.sections)
     section->Validate (*pApp, issues);
