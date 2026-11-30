@@ -784,17 +784,13 @@ msgstr "Unknown waters"
 
 #. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
 #: src/tabs/hardware.cpp:266
-msgid "Supports {0} plane containing RGB data. [RGB]"
-msgid_plural "Supports {0} planes containing RGB data. [RGB]"
-msgstr[0] "Supports {0} plane holdin' RGB data. [RGB]"
-msgstr[1] "Supports {0} planes holdin' RGB data. [RGB]"
+msgid "Supports planes containing RGB data. [RGB]"
+msgstr "Supports planes holdin' RGB data. [RGB]"
 
 #. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
 #: src/tabs/hardware.cpp:270
-msgid "Supports {0} plane containing YUV data. [YUV]"
-msgid_plural "Supports {0} planes containing YUV data. [YUV]"
-msgstr[0] "Supports {0} plane holdin' YUV data. [YUV]"
-msgstr[1] "Supports {0} planes holdin' YUV data. [YUV]"
+msgid "Supports planes containing YUV data. [YUV]"
+msgstr "Supports planes holdin' YUV data. [YUV]"
 
 #. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
 #: src/tabs/hardware.cpp:274

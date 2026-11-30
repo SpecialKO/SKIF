@@ -214,7 +214,7 @@ GetMPOSupport (void)
                    << "\n| Source Name      | " <<  sourceName.viewGdiDeviceName
                    << "\n+------------------+-------------------------------------+"
                    << "\n| MPO MaxPlanes    | " << caps.MaxPlanes
-                   << "\n| MPO MaxRGBPlanes | " << caps.MaxRGBPlanes // MaxRGBPlanes seems to be the number that best corresponds to dxdiag's reporting? Or is it?
+                   << "\n| MPO MaxRGBPlanes | " << caps.MaxRGBPlanes // dxdiag only reports MaxPlanes
                    << "\n| MPO MaxYUVPlanes:| " << caps.MaxYUVPlanes
                    << "\n| MPO Stretch:     | " << caps.MaxStretchFactor << "x - " << caps.MaxShrinkFactor << "x"
                    << "\n+------------------+-------------------------------------+";
@@ -238,7 +238,7 @@ GetMPOSupport (void)
         // 2026-09-13 Update: Disabled the stretch requirement as a Discord user had functioning non-stretched MPOs still,
         //  in a scenario where having an Valve Index connected on their AMD card resulted in 3 MPO planes w/o stretching.
         if (//monitor.MaxStretchFactor != monitor.MaxShrinkFactor &&
-            monitor.MaxPlanes  > 1    && (monitor.MaxRGBPlanes > 1 || monitor.MaxYUVPlanes > 1))
+            monitor.MaxPlanes  > 1) // The RGB/YUV counts can be 1 despite working MPOs, see below
           monitor.Supported = true;
 
         /*
@@ -256,18 +256,18 @@ GetMPOSupport (void)
               UINT Version3DDISupport              : 1;    // Driver supports the 2.2 MPO DDIs
         */
 
-        // "RGB" and "YUV" capabilities seems inferred from the MaxRGBPlanes and MaxYUVPlanes variables
-        // The uppercase titles is how the capability seems to be reported through dxdiag.exe / dxdiagn.dll (educated guess)
+        // The uppercase titles are those of dxdiag, which uses the same thresholds (from DXGI) for the RGB and YUV capabilities. The counts are not shown,
+        //  as NVIDIA reports the overlays of all displays of the GPU combined (without desktop planes) for both, which can exceed the planes of a display.
 
         // See https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/dxgiddi/ne-dxgiddi-dxgi_ddi_multiplane_overlay_feature_caps
 
-        if (monitor.MaxRGBPlanes > 1) // Dxdiag doesn't seem to report this if there's only 1 plane supported
+        if (monitor.MaxRGBPlanes > 1)
           // TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
-          monitor.OverlayCapsAsString += FP_("Supports {0} plane containing RGB data. [RGB]", "Supports {0} planes containing RGB data. [RGB]", monitor.MaxRGBPlanes) + "\n";
+          monitor.OverlayCapsAsString += std::string (_("Supports planes containing RGB data. [RGB]")) + "\n";
 
-        if (monitor.MaxYUVPlanes > 1) // Dxdiag doesn't seem to report this if there's only 1 plane supported
+        if (monitor.MaxYUVPlanes > 0)
           // TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
-          monitor.OverlayCapsAsString += FP_("Supports {0} plane containing YUV data. [YUV]", "Supports {0} planes containing YUV data. [YUV]", monitor.MaxYUVPlanes) + "\n";
+          monitor.OverlayCapsAsString += std::string (_("Supports planes containing YUV data. [YUV]")) + "\n";
 
         // TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
         if (monitor.OverlayCaps.Rotation)
@@ -282,10 +282,10 @@ GetMPOSupport (void)
         if (monitor.OverlayCaps.HorizontalFlip)
           monitor.OverlayCapsAsString += std::string (_("Supports flipping the data horizontally. [HORIZONTAL_FLIP]")) + "\n";
 
-        if (monitor.OverlayCaps.StretchRGB && monitor.MaxRGBPlanes > 1) // Dxdiag doesn't seem to report this if there's only 1 plane supported
+        if (monitor.OverlayCaps.StretchRGB && monitor.MaxRGBPlanes > 1)
           monitor.OverlayCapsAsString += std::string (_("Supports stretching any plane containing RGB data. [STRETCH_RGB]")) + "\n";
 
-        if (monitor.OverlayCaps.StretchYUV && monitor.MaxYUVPlanes > 1) // Dxdiag doesn't seem to report this if there's only 1 plane supported
+        if (monitor.OverlayCaps.StretchYUV && monitor.MaxYUVPlanes > 0)
           monitor.OverlayCapsAsString += std::string (_("Supports stretching any plane containing YUV data. [STRETCH_YUV]")) + "\n";
 
         if (monitor.OverlayCaps.BilinearFilter)
