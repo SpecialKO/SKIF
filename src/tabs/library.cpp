@@ -641,6 +641,16 @@ library_search_selection_s search_selection; // library_ui.h
 
 Trie labelsFiltered;
 
+// Whether the search filter hides a game
+static bool
+IsFilteredOut (const app_entry_t& app)
+{
+  return (charFilter[0] != '\0' &&
+          SKIF_Util_StrStrI (app.first.c_str ( ),                 charFilter) == NULL && // Name
+          SKIF_Util_StrStrI (app.second->names.alias.c_str ( ),   charFilter) == NULL && // Alias
+          SKIF_Util_StrStrI (app.second->skif.category.c_str ( ), charFilter) == NULL);  // Category
+}
+
 static void
 SearchAppsList (void)
 {
@@ -720,8 +730,12 @@ SearchAppsList (void)
     // Acquire lock before iterating the global apps list
     std::scoped_lock app_lock (_games.GetMutex());
 
+    bool found = false;
+
     // Prioritize trie search first
-    if (searchLabels->search (test_))
+    const bool inTrie = searchLabels->search (test_);
+
+    if (inTrie)
     {
       for (const auto& app : _games.GetApps())
       {
@@ -745,13 +759,41 @@ SearchAppsList (void)
           if (app.second->names.all_upper.find (test_) != 0)
             result.len++;
 
+          found = true;
+
+          break;
+        }
+      }
+    }
+
+    // Then the aliases
+    if (! found)
+    {
+      for (const auto& app : _games.GetApps())
+      {
+        // Skip invalid/hidden and filtered ones
+        if (app.second->id == 0 || app.second->filtered)
+          continue;
+
+        if (app.second->names.alias.find (test_) == 0)
+        {
+          // The alias is shown after the name
+          result.text     = app.second->names.normal + " (" + app.second->names.alias + ")";
+          result.store    = app.second->store;
+          result.app_id   = app.second->id;
+          result.category = GetEffectiveCategory (app.second.get ( ));
+          result.pos      = app.second->names.normal.length ( ) + 2;
+          result.len      = strlen (test_);
+
+          found = true;
+
           break;
         }
       }
     }
 
     // Fall back to using free text search when the trie fails us
-    else
+    if (! found && ! inTrie)
     {
       for (auto& app : _games.GetApps())
       {
@@ -1111,8 +1153,7 @@ SKIF_UI_Tab_DrawLibrary (void)
       }
 
       // Apply the current filter
-      app.second->filtered = (charFilter[0] != '\0' && (SKIF_Util_StrStrI (app.first.c_str(), charFilter) == NULL &&                // Name
-                                                       SKIF_Util_StrStrI (app.second->skif.category.c_str(), charFilter) == NULL)); // Category
+      app.second->filtered = IsFilteredOut (app);
     }
 
     // The keyboard hint search of the games shown
@@ -1607,8 +1648,7 @@ SKIF_UI_Tab_DrawLibrary (void)
       if (app.second->id == 0)
         continue;
 
-      app.second->filtered = (charFilter[0] != '\0' && (SKIF_Util_StrStrI (app.first.c_str(), charFilter) == NULL &&                // Name
-                                                       SKIF_Util_StrStrI (app.second->skif.category.c_str(), charFilter) == NULL)); // Category
+      app.second->filtered = IsFilteredOut (app);
 
       if (app.second->filtered)
         continue;

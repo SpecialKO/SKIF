@@ -70,6 +70,7 @@ SKIF_SKIV_AddTo (app_list_t& apps)
   record.names.normal      = SKIF_SKIV_NAME;
   record.names.clean       = SKIF_SKIV_NAME;
   record.names.original    = SKIF_SKIV_NAME;
+  record.names.alias       = SKIF_SKIV_ALIAS;
   record.install_dir       = _path_cache.specialk_install;
   record._status.installed = true;
 

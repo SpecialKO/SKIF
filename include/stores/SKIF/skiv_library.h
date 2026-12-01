@@ -5,6 +5,7 @@
 // Special K Image Viewer (SKIV): its entry in the library, shown if SKIV.exe is in the same folder as SKIF's executable
 
 constexpr const char* SKIF_SKIV_NAME   = "Special K Image Viewer";
+constexpr const char* SKIF_SKIV_ALIAS  = "SKIV";
 constexpr int         SKIF_SKIV_PINNED = 98; // Favorited by default, right after Special K (99)
 
 bool SKIF_SKIV_IsAvailable (void);             // Whether SKIV.exe is in the same folder as SKIF's executable

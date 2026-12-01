@@ -113,6 +113,7 @@ struct app_record_s {
     std::string original;  // Holds the original name
     std::string clean;     // Holds a cleaned copy of the original name
     std::string normal;    // Name used in SKIF, and any custom name applied
+    std::string alias;     // Another name (uppercase) the search and filter of the library also find it by, if any
     size_t      pre_stripped = 0;
   } names;
 

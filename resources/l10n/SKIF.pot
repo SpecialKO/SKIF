@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-12-01 19:17+0100\n"
+"POT-Creation-Date: 2026-12-01 20:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1227,72 +1227,72 @@ msgstr ""
 msgid "Show icons"
 msgstr ""
 
-#: src/tabs/library.cpp:1169
+#: src/tabs/library.cpp:1210
 msgid "Cover changed"
 msgstr ""
 
-#: src/tabs/library.cpp:1171
+#: src/tabs/library.cpp:1212
 msgid "Could not change the cover"
 msgstr ""
 
-#: src/tabs/library.cpp:1821
+#: src/tabs/library.cpp:1861
 #: src/tabs/library/library_details.cpp:426
 msgid "Loading..."
 msgstr ""
 
-#: src/tabs/library.cpp:1837
+#: src/tabs/library.cpp:1877
 msgid "Cover"
 msgstr ""
 
-#: src/tabs/library.cpp:1850
+#: src/tabs/library.cpp:1890
 #: src/tabs/library/library_menus.cpp:1791
 #: src/tabs/library/library_menus.cpp:1949
 msgid "Open SteamGridDB"
 msgstr ""
 
-#: src/tabs/library.cpp:2038
+#: src/tabs/library.cpp:2078
 msgid "New 32-bit DLL Installed"
 msgstr ""
 
-#: src/tabs/library.cpp:2039
+#: src/tabs/library.cpp:2079
 msgid "New 64-bit DLL Installed"
 msgstr ""
 
-#: src/tabs/library.cpp:2170
-#: src/tabs/library.cpp:2278
+#: src/tabs/library.cpp:2210
+#: src/tabs/library.cpp:2318
 msgid "Missing Files"
 msgstr ""
 
-#: src/tabs/library.cpp:2171
-#: src/tabs/library.cpp:2279
+#: src/tabs/library.cpp:2211
+#: src/tabs/library.cpp:2319
 msgid "Unable to extract Special K DLL files from the provided {0} file."
 msgstr ""
 
-#: src/tabs/library.cpp:2317
+#: src/tabs/library.cpp:2357
 msgid "Unsupported Feature"
 msgstr ""
 
-#: src/tabs/library.cpp:2318
+#: src/tabs/library.cpp:2358
 msgid "SKIF cannot perform a drag-n-drop update because Special K {0} or newer is required."
 msgstr ""
 
-#: src/tabs/library.cpp:2329
+#: src/tabs/library.cpp:2369
 msgid "Nothing was changed"
 msgstr ""
 
-#: src/tabs/library.cpp:2330
+#: src/tabs/library.cpp:2370
 msgid "Drop the image on a game to change its cover: on its cover, its tile, or its row in the list."
 msgstr ""
 
-#: src/tabs/library.cpp:2347
+#: src/tabs/library.cpp:2387
 msgid "Unsupported file format"
 msgstr ""
 
-#: src/tabs/library.cpp:2349
+#: src/tabs/library.cpp:2389
 msgid "Add a game to the library:"
 msgstr ""
 
-#: src/tabs/library.cpp:2355
+#: src/tabs/library.cpp:2395
 msgid "Change the cover of a game (drop the image on it):"
 msgstr ""
 
