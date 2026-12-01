@@ -972,10 +972,11 @@ msgstr "Grafiktreiber und Desktopfenster-Manager (DWM) neu starten?"
 
 #: src/tabs/hardware.cpp:1173
 msgid ""
-"A restart of the display drivers is required for the changes to be applied."
+"A restart of the display drivers and DWM is required for the changes to be "
+"applied."
 msgstr ""
-"Die Grafiktreiber müssen neu gestartet werden, damit die Änderungen "
-"übernommen werden."
+"Die Grafiktreiber und der DWM müssen neu gestartet werden, damit die "
+"Änderungen übernommen werden."
 
 #: src/tabs/hardware.cpp:1178
 msgid "Reporting MPO capabilities requires Windows 10 or newer."

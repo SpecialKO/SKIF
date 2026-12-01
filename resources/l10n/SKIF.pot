@@ -879,7 +879,7 @@ msgid "Restart the display drivers and desktop window manager (DWM)?"
 msgstr ""
 
 #: src/tabs/hardware.cpp:1177
-msgid "A restart of the display drivers is required for the changes to be applied."
+msgid "A restart of the display drivers and DWM is required for the changes to be applied."
 msgstr ""
 
 #: src/tabs/hardware.cpp:1182

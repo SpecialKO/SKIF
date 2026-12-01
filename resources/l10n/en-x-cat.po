@@ -1024,8 +1024,11 @@ msgstr "Meow meow meow meow meow meow meow meow (Meow)?"
 
 #: src/tabs/hardware.cpp:1177
 msgid ""
-"A restart of the display drivers is required for the changes to be applied."
-msgstr "Meow meow meow meow meow meow meow meow meow meow meow meow meow meow."
+"A restart of the display drivers and DWM is required for the changes to be "
+"applied."
+msgstr ""
+"Meow meow meow meow meow meow meow meow meow meow meow meow meow meow meow "
+"meow."
 
 #: src/tabs/hardware.cpp:1182
 msgid "Reporting MPO capabilities requires Windows 10 or newer."

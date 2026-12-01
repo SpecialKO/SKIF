@@ -1174,7 +1174,7 @@ SKIF_UI_Tab_DrawHardware (void)
           }
         }
         ImGui::PopStyleColor          ( );
-        SKIF_ImGui_SetHoverTip        (_("A restart of the display drivers is required for the changes to be applied."));
+        SKIF_ImGui_SetHoverTip        (_("A restart of the display drivers and DWM is required for the changes to be applied."));
         SKIF_ImGui_SetMouseCursorHand ( );
       }
     }

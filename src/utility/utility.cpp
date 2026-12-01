@@ -4099,17 +4099,12 @@ SKIF_Util_RegisterApp (bool force)
 }
 
 
-typedef unsigned long DWMOverlayTestModeFlags;  // -> enum DWMOverlayTestModeFlags_
-
-enum DWMOverlayTestModeFlags_
-{
-  DWMOverlayTestModeFlags_None        = 0,      // No overlay test mode flag is set
-  DWMOverlayTestModeFlags_MPORelated1 = 1 << 0, // Unknown purpose (but MPO related)
-  DWMOverlayTestModeFlags_Unknown1    = 1 << 1, // Unknown purpose
-  DWMOverlayTestModeFlags_MPORelated2 = 1 << 2, // Unknown purpose (but MPO related)
-  DWMOverlayTestModeFlags_Unknown2    = 1 << 4, // Unknown purpose
-  DWMOverlayTestModeFlags_INITIAL     = 1 << 16 // Initial dummy value before we check it
-};
+// DWM's OverlayTestMode is a level and not a set of flags, despite what the commonly used value (5) suggests.
+// From dwmcore.dll of Windows build 26100.9974, which only reads the value when DWM starts:
+//  >= 1: the areas of overlays are tinted
+//  >= 4: the driver is also not asked whether overlays are supported; DWM assumes that they always are
+//  == 5: every display is treated as if it only has a single plane, which disables MPOs
+constexpr DWORD DWMOverlayTestMode_MPODisabled = 5;
 
 bool
 SKIF_Util_IsMPOsDisabledInRegistry (bool refresh)
@@ -4117,20 +4112,19 @@ SKIF_Util_IsMPOsDisabledInRegistry (bool refresh)
   if (! SKIF_Util_IsWindows10OrGreater ( ))
     return false;
 
-  static DWMOverlayTestModeFlags flagOverlayTestMode = DWMOverlayTestModeFlags_INITIAL;
-  static int iDisableOverlay = 0;
-  static bool  isDisabled    = false;
+  static bool  isChecked        = false;
+  static bool  isDisabled       = false;
+  DWORD        dwDisableOverlay = 0,
+               dwOverlayTestMode = 0;
 
-  if (flagOverlayTestMode != DWMOverlayTestModeFlags_INITIAL && ! refresh)
+  if (isChecked && ! refresh)
     return isDisabled;
-
-  isDisabled = false;
 
   HKEY  hKey;
   DWORD dwValue = 0,
         dwSize  = sizeof (dwValue);
 
-  // Check if GraphicsDrivers's DisableOverlays has MPOs disabled
+  // Check if GraphicsDrivers's DisableOverlays has MPOs disabled (any other value than 0)
   if (ERROR_SUCCESS == RegOpenKeyExW (HKEY_LOCAL_MACHINE, LR"(SYSTEM\CurrentControlSet\Control\GraphicsDrivers\)", 0, KEY_READ | KEY_WOW64_64KEY, &hKey))
   {
     // RRF_RT_REG_DWORD only accepts a REG_DWORD, so nothing larger than the 4 byte buffer can be written
@@ -4138,17 +4132,12 @@ SKIF_Util_IsMPOsDisabledInRegistry (bool refresh)
     dwSize  = sizeof (dwValue);
     if (ERROR_SUCCESS == RegGetValueW (hKey, NULL, L"DisableOverlays", RRF_RT_REG_DWORD, NULL, &dwValue, &dwSize))
     {
-      iDisableOverlay = static_cast<int> (dwValue);
-      PLOG_VERBOSE << "DisableOverlays registry value is set to: " << iDisableOverlay;
+      dwDisableOverlay = dwValue;
+      PLOG_VERBOSE << "DisableOverlays registry value is set to: " << dwDisableOverlay;
     }
-    else
-      iDisableOverlay = 0;
 
     RegCloseKey (hKey);
   }
-
-  else
-    iDisableOverlay = 0;
 
   // Check if DWM's OverlayTestMode has MPOs disabled
   if (ERROR_SUCCESS == RegOpenKeyExW (HKEY_LOCAL_MACHINE, LR"(SOFTWARE\Microsoft\Windows\Dwm\)", 0, KEY_READ | KEY_WOW64_64KEY, &hKey))
@@ -4157,22 +4146,15 @@ SKIF_Util_IsMPOsDisabledInRegistry (bool refresh)
     dwSize  = sizeof (dwValue);
     if (ERROR_SUCCESS == RegGetValueW (hKey, NULL, L"OverlayTestMode", RRF_RT_REG_DWORD, NULL, &dwValue, &dwSize))
     {
-      flagOverlayTestMode = dwValue;
-      PLOG_VERBOSE << "OverlayTestMode registry value is set to: " << flagOverlayTestMode;
+      dwOverlayTestMode = dwValue;
+      PLOG_VERBOSE << "OverlayTestMode registry value is set to: " << dwOverlayTestMode;
     }
-    else
-      flagOverlayTestMode = DWMOverlayTestModeFlags_None;
 
     RegCloseKey (hKey);
   }
 
-  else
-    flagOverlayTestMode = DWMOverlayTestModeFlags_None;
-
-
-  if (iDisableOverlay || ((flagOverlayTestMode & DWMOverlayTestModeFlags_MPORelated1) == DWMOverlayTestModeFlags_MPORelated1 &&
-                          (flagOverlayTestMode & DWMOverlayTestModeFlags_MPORelated2) == DWMOverlayTestModeFlags_MPORelated2))
-    isDisabled = true;
+  isChecked  = true;
+  isDisabled = (dwDisableOverlay != 0 || dwOverlayTestMode == DWMOverlayTestMode_MPODisabled);
 
   return isDisabled;
 }
