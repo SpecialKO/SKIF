@@ -364,7 +364,7 @@ DrawGamesGrid (DWORD current_time, ImVec2 size, bool showClearBtn)
       }
     }
 
-    // The cover, or a placeholder with the title while there is none. Special K: its logo, drawn over its custom cover
+    // The cover, or a placeholder with the title while there is none. Special K (and its image viewer): its logo, drawn over the custom cover
     //   (if the user has set one) as in the cover panel
     const ImVec2 minCover = posTile + ImVec2 (inset, inset);
     const ImVec2 maxCover = minCover + sizeCover;
@@ -374,7 +374,7 @@ DrawGamesGrid (DWORD current_time, ImVec2 size, bool showClearBtn)
     ImVec2                    region0 = ImVec2 (0, 0), // The part of srv that is the image (animated covers' frames share textures)
                               region1 = ImVec2 (1, 1);
     float                     alpha   = ImGui::GetStyle ( ).Alpha;
-    ID3D11ShaderResourceView* srvLogo = (isSK) ? _games.GetSKLogoTexture (false) : nullptr;
+    ID3D11ShaderResourceView* srvLogo = (rec->IsBuiltIn ( )) ? _games.GetSKLogoTexture (false) : nullptr;
 
     // Special K has no cover of its own, so its thumbnail is only ever its custom cover
     _art.RequestThumbnail (rec);

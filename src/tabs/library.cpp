@@ -1186,6 +1186,7 @@ SKIF_UI_Tab_DrawLibrary (void)
   launchConfig = (pApp != nullptr) ? pApp->GetDefaultLaunchConfig ( ) : nullptr;
 
   bool isSpecialK = (pApp != nullptr && pApp->IsSpecialK ( ));
+  bool isBuiltIn  = (pApp != nullptr && pApp->IsBuiltIn  ( )); // Special K, or Special K Image Viewer
 
   // Update the injection strategy for the selected game
   // Only do this once per frame to prevent data from "leaking" between pApp's
@@ -1308,8 +1309,8 @@ SKIF_UI_Tab_DrawLibrary (void)
         pApp->LoadStoreDetails ( );
       }
 
-      // Only run a worker if we're not dealing with Special K
-      if (! isSpecialK)
+      // Only run a worker if we're not dealing with Special K (or its image viewer)
+      if (! isBuiltIn)
       {
         pApp->loading = true;
 
@@ -1822,6 +1823,8 @@ SKIF_UI_Tab_DrawLibrary (void)
       {
         if (pApp->id == SKIF_STEAM_APPID)
           DrawSpecialKContextMenu (pApp);
+        else if (pApp->IsSKIV ( ))
+          DrawSKIVContextMenu     (pApp);
         else
           DrawGameContextMenu     (pApp);
 
@@ -2379,7 +2382,7 @@ SKIF_UI_Tab_DrawLibrary (void)
   if (_registry.bFadeCovers)
   {
     // Cover cross-fade, and the Special K logo
-    if (_art.StepFades (isSpecialK, (current_time - timeLastTick > 15), incTick))
+    if (_art.StepFades (isBuiltIn, (current_time - timeLastTick > 15), incTick))
       coverFadeActive = true;
 
     // Fade in the games list (but only on the next frame)

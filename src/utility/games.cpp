@@ -34,6 +34,7 @@
 #include <stores/Ubisoft/ubisoft_library.h>
 #include <stores/Xbox/xbox_library.h>
 #include <stores/SKIF/custom_library.h>
+#include <stores/SKIF/skiv_library.h>
 
 // Registry Settings
 #include <utility/registry.h>
@@ -1531,12 +1532,12 @@ SKIF_GamingCollection::LibraryWorkerThread (void* var)
   }
   };
 
-  // Merges the scans' lists in a fixed order: Steam, Special K, GOG, Epic, EA, itch, Ubisoft, Xbox, custom. earlyPart:
+  // Merges the scans' lists in a fixed order: Steam, Special K (and its image viewer), GOG, Epic, EA, itch, Ubisoft, Xbox, custom. earlyPart:
   //   the scans of the early library (with the Special K entry), or the others; without an early library, all of them.
   auto _MergeScans = [&](AppList& to, bool earlyPart)
   {
-    // Reserve for every store's results (+1 for the Special K entry) so the merge does not reallocate
-    size_t total_apps = to.size ( ) + 1;
+    // Reserve for every store's results (+2 for the Special K and Special K Image Viewer entries) so the merge does not reallocate
+    size_t total_apps = to.size ( ) + 2;
     for (int i = 0; i < Scan_Count; i++)
       if (! early || inEarly [i] == earlyPart)
         total_apps += scanned [i].size ( );
@@ -1553,7 +1554,10 @@ SKIF_GamingCollection::LibraryWorkerThread (void* var)
       }
 
       if (i == Scan_Steam && (! early || earlyPart))
-        _AddSpecialK (to);
+      {
+        _AddSpecialK    (to);
+        SKIF_SKIV_AddTo (to);
+      }
     }
   };
 
@@ -1887,6 +1891,9 @@ SKIF_GamingCollection::LibraryWorkerThread (void* var)
       app.second->ui.sgdbIcons = app.second->GetSteamGridDBURL  (true);
     }
 
+    else if (app.second->IsSKIV ( ))
+      app.second->skif.pinned  = SKIF_SKIV_PINNED; // Default to pinned
+
     // Regular handling for the remaining games (Steam: queries the client; uninstalled games get id 0)
     else
       app.second->RefreshInstallState ( );
@@ -1919,6 +1926,10 @@ SKIF_GamingCollection::LibraryWorkerThread (void* var)
           // Special K defaults to pinned
           if (isSpecialK)
             keyPinned        = 99; // Needed as otherwise we'd overwrite it below
+
+          // ... and so does Special K Image Viewer
+          else if (app.second->IsSKIV ( ))
+            keyPinned        = SKIF_SKIV_PINNED;
 
           if (key != nullptr && ! key.empty())
           {
@@ -2363,6 +2374,10 @@ SKIF_GamingCollection::LibraryWorkerThread (void* var)
     {
       // Prepare for the keyboard hint / search/filter functionality
       InsertTrieKey (&app, &labels);
+
+      // No profile mappings for Special K Image Viewer: its folder is the one of Special K itself
+      if (app.second->IsSKIV ( ))
+        continue;
 
       std::wstring wsName =
         SK_UTF8ToWideChar (app.second->names.original);

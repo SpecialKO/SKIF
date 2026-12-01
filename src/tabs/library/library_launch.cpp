@@ -115,6 +115,9 @@ LaunchGame (app_record_s* pApp)
   }
 
   else {
+    // Special K Image Viewer is not a game: it has nothing to do with the injection service, which is left as it is
+    const bool isSKIV          = pApp->IsSKIV ( );
+
     // The state of the launch config being launched (a local install may be next to only one of the executables), else
     //   of the game (launch configs that were not resolved, e.g. without a valid executable)
     const InjectionType lcType = launchConfig->injection.injection.type;
@@ -125,7 +128,7 @@ LaunchGame (app_record_s* pApp)
     // Special K is disabled by default for games with anti-cheat, so a game whose folder is still being scanned for the
     //   first time (usually done already, as selecting the game queues it) is launched once the scan is done. Not needed
     //     without Special K, or with a local install (which the anti-cheat default does not apply to).
-    if (! s_launchAfterScan && ! launchWithoutSK && ! localInjection && ! launchConfig->install_dir.empty ( ) &&
+    if (! isSKIV && ! s_launchAfterScan && ! launchWithoutSK && ! localInjection && ! launchConfig->install_dir.empty ( ) &&
         SKIF_FileDetection::Get (launchConfig->install_dir)->state == SKIF_FileDetection::result_s::State::Pending)
     {
       PLOG_INFO << "Waiting for the first scan of the game's folder before launching: " << launchConfig->install_dir;
@@ -153,8 +156,11 @@ LaunchGame (app_record_s* pApp)
     // SERVICE PREPARATIONS
 
 
+    if (isSKIV)
+    { }
+
     // Check if the injection service should be used
-    if (! usingSK)
+    else if (! usingSK)
     {
       PLOG_INFO_IF (launchConfig->isDisabledForAntiCheat ( )) << "Special K is disabled by default as the game uses anti-cheat.";
 
@@ -227,7 +233,7 @@ LaunchGame (app_record_s* pApp)
     pApp->Launch (ctx);
 
     // Fallback for minimizing SKIF when not using SK if configured as such
-    if (_registry.bMinimizeOnGameLaunch && ! usingSK && SKIF_ImGui_hWnd != NULL)
+    if (_registry.bMinimizeOnGameLaunch && ! usingSK && ! isSKIV && SKIF_ImGui_hWnd != NULL)
       ShowWindowAsync (SKIF_ImGui_hWnd, SW_SHOWMINNOACTIVE);
 
     // Update the db.json file with the new Uses/Used values

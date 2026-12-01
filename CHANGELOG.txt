@@ -12,6 +12,8 @@
  + Dropping a new cover on a game can now be undone.
  + Steam: Added support for the Steam client beta.
  + Steam: Fixed some games missing their cover.
+ + Library: Added an entry for Special K Image Viewer, if SKIV.exe is in the
+     same folder as SKIF.
  + Library: Select multiple games to change their category or favorite state
      at once.
  + Library: Pinned games are now favorites.

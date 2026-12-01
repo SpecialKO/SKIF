@@ -240,6 +240,7 @@ bool   SKIF_Lib_IsMultiSelectModifierDown (void);                // Ctrl or Shif
 
 // library/library_launch.cpp
 void LaunchGame             (app_record_s* pApp);
+void DrawSKIVContextMenu    (app_record_s* pApp);
 void DrawLaunchScanPopup     (void);                 // "Scanning game folder..." while a launch waits for the game's first scan (anti-cheat), then launches it
 void SKIF_Lib_TrackMouseHover    (const app_key_s& game); // Right after a game's row (list) or tile (grid): notes if the mouse is over it
 void SKIF_Lib_UpdateDeferredSort (void);              // Each frame, after the list / grid: re-sorts after a launch once the mouse has left the
@@ -255,6 +256,7 @@ void DrawCoverMenuChangeReset (app_record_s* pApp, bool isCustom, bool isManaged
 std::string SKIF_Lib_GetClientFavoriteTip (const std::string& client); // Tooltip of a game favorited in its store client (Steam)
 void DrawGameConfigMenu      (app_record_s* pApp, bool openUpwards = false); // openUpwards: open above the item (e.g. to not cover the status bar)
 void DrawGameBrowseMenuItems (app_record_s* pApp); // The items of the Browse menu (game menu, launch bar of the game details)
+void DrawSKIVBrowseMenuItems (app_record_s* pApp); // The items of the Browse menu of Special K Image Viewer (as above)
 void SKIF_Lib_OpenGameConfig (app_record_s* pApp); // Opens the game's Special K config file in the INI editor (created if missing)
 void DrawGameContextMenu     (app_record_s* pApp);
 // The command line a launch config runs: the executable and its arguments, with the launch options set in the store

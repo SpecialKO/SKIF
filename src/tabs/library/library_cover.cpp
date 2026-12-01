@@ -159,7 +159,8 @@ DrawGameCover (bool sameLine, bool& isCoverHovered, ImVec2& vecPosCover)
   static ImVec2&              sizeSK         = GetLibraryTab ( ).sizeSK;
   static ImVec2&              sizeSK_small   = GetLibraryTab ( ).sizeSK_small;
 
-  bool isSpecialK = (pApp != nullptr && pApp->IsSpecialK ( )); // pApp only changes once per frame, at the top of SKIF_UI_Tab_DrawLibrary ( )
+  // Special K and its image viewer show Special K's logo
+  bool isBuiltIn = (pApp != nullptr && pApp->IsBuiltIn ( )); // pApp only changes once per frame, at the top of SKIF_UI_Tab_DrawLibrary ( )
 
   // Each line is centered on its own (the text may be translated)
   static const char cstrLabelLoading[] = "...";
@@ -185,9 +186,9 @@ DrawGameCover (bool sameLine, bool& isCoverHovered, ImVec2& vecPosCover)
 
     else if (_art.IsCoverMissing ( ))
     {
-      if (pApp != nullptr && pApp->IsSpecialK ( ))
+      if (isBuiltIn)
       {
-        // Special K selected -- do nothing
+        // Special K (or its image viewer) selected -- do nothing
       }
 
       else {
@@ -311,8 +312,8 @@ DrawGameCover (bool sameLine, bool& isCoverHovered, ImVec2& vecPosCover)
 
       ImGui::SetCursorPos (vecPosCoverInner);
 
-      if (isSpecialK ||
-       (! isSpecialK && _art.GetSpecialKAlpha ( ) > 0.0f))
+      if (isBuiltIn ||
+       (! isBuiltIn && _art.GetSpecialKAlpha ( ) > 0.0f))
       {
         ImVec2 sizeCurrent = (_registry._UseLowResCovers && ! _registry._UseLowResCoversHiDPIBypass) ? sizeSK_small : sizeSK;
 
@@ -340,7 +341,7 @@ DrawGameCover (bool sameLine, bool& isCoverHovered, ImVec2& vecPosCover)
         if (RegisterCoverDropTarget (areaMin, areaMax, pApp->GetKey ( )))
         {
           const image_s* shown = (pCoverSRV != nullptr) ? &cover   :
-                                 (isSpecialK)           ? &coverSK : nullptr;
+                                 (isBuiltIn)            ? &coverSK : nullptr;
 
           ImVec2 highlightMin = areaMin,
                  highlightMax = areaMax;
@@ -395,12 +396,18 @@ DrawSpecialKPatreon (bool& isCoverHovered, ImVec2 vecPosCover)
 
   bool isSpecialK = (pApp != nullptr && pApp->IsSpecialK ( )); // pApp only changes once per frame, at the top of SKIF_UI_Tab_DrawLibrary ( )
 
+  // Special K Image Viewer shows the logo as well, but not this: it may only fade out along with the logo if it was shown
+  static bool wasSpecialK = false;
+
+  if (pApp != nullptr && pApp->IsBuiltIn ( ))
+    wasSpecialK = isSpecialK;
+
   // Special handling at the bottom of the cover for Special K
   if (_registry.bPatreon                  && // Only if the Patreon stuff is enabled
       uiCoverVisible                      && // Only when the cover is visible, and
     //! _registry._UseLowResCovers        && //      when not using low-res covers, and
     (ImGui::GetContentRegionAvail().x > 150.0f * SKIF_ImGui_GlobalDPIScale) &&
-    ((! isSpecialK && _art.GetSpecialKAlpha ( ) > 0.0f) || // either while Special K logo is fading out,
+    ((! isSpecialK && wasSpecialK && _art.GetSpecialKAlpha ( ) > 0.0f) || // either while Special K logo is fading out,
        (pApp        != nullptr            && // or its selected in the list
         pApp->IsSpecialK ( ))))
   {

@@ -21,6 +21,7 @@
 //
 
 #include "library_ui.h"
+#include <stores/SKIF/skiv_library.h>
 
 // Last, as it defines short macros such as _ ( )
 #include <utility/l10n.h>
@@ -1409,6 +1410,97 @@ DrawSpecialKContextMenu (app_record_s* pApp)
 
     SKIF_GamingCollection::SortApps (&_games.GetApps());
     sort_changed = true;
+  }
+}
+
+// The items of the "Browse" menu of Special K Image Viewer: its game menu, and the Browse button in its details panel
+void
+DrawSKIVBrowseMenuItems (app_record_s* pApp)
+{
+  static std::wstring screenshotsFolder;
+  static bool         screenshotsFolderExists = false;
+
+  // Only checked when the menu is opened, as it can be changed in SKIV at any time
+  if (ImGui::IsWindowAppearing ( ))
+  {
+    screenshotsFolder       = SKIF_SKIV_GetScreenshotsFolder ( );
+    screenshotsFolderExists = (! screenshotsFolder.empty ( ) && PathFileExistsW (screenshotsFolder.c_str ( )));
+  }
+
+  if (SKIF_ImGui_MenuItemEx2 (L_("Install folder"), ICON_FA_FOLDER_OPEN, ImColor(255, 207, 72)))
+    SKIF_Util_ExplorePath (pApp->install_dir);
+
+  SKIF_ImGui_SetMouseCursorHand ( );
+  SKIF_ImGui_SetHoverText       (SK_WideCharToUTF8 (pApp->install_dir));
+
+  if (screenshotsFolderExists)
+  {
+    if (SKIF_ImGui_MenuItemEx2 (L_("Screenshots"), ICON_FA_IMAGES, ImColor(200, 200, 200, 255)))
+      SKIF_Util_ExplorePath (screenshotsFolder);
+
+    SKIF_ImGui_SetMouseCursorHand ( );
+    SKIF_ImGui_SetHoverText       (SK_WideCharToUTF8 (screenshotsFolder));
+  }
+}
+
+// The game menu of Special K Image Viewer
+void
+DrawSKIVContextMenu (app_record_s* pApp)
+{
+  static SKIF_RegistrySettings& _registry   = SKIF_RegistrySettings::GetInstance ( );
+  static SKIF_GamingCollection& _games      = SKIF_GamingCollection::Get ( );
+
+  if (SKIF_ImGui_MenuItemEx2 (L_("Open"), ICON_FA_IMAGE))
+    launchGame = true;
+
+  SKIF_ImGui_SetHoverText (SKIF_Lib_GetLaunchCommand (pApp, pApp->GetDefaultLaunchConfig ( )));
+
+  ImGui::Separator ( ); // ==============================
+
+  if (SKIF_ImGui_BeginMenuEx2 (L_("Browse"), ICON_FA_FOLDER, ImColor(255, 207, 72)))
+  {
+    DrawSKIVBrowseMenuItems (pApp);
+
+    ImGui::EndMenu ( );
+  }
+
+  ImGui::Separator ( ); // ==============================
+
+  if (SKIF_ImGui_MenuItemEx2 ("GitHub", ICON_FA_GITHUB, (_registry._StyleLightMode) ? ImColor(0, 0, 0) : ImColor(255, 255, 255)))
+    SKIF_Util_OpenURI (L"https://github.com/SpecialKO/SKIV");
+
+  SKIF_ImGui_SetMouseCursorHand ( );
+  SKIF_ImGui_SetHoverText       ("https://github.com/SpecialKO/SKIV");
+
+  ImGui::Separator ( ); // ==============================
+
+  constexpr char* labelPin   =   NL_("Favorite");
+  constexpr char* labelUnpin = NL_("Unfavorite");
+
+  bool isFavorite = (pApp->skif.pinned > 0);
+  if (SKIF_ImGui_MenuItemEx2 (TL_(isFavorite ? labelUnpin : labelPin), (isFavorite ? ICON_FA_HEART_CRACK : ICON_FA_HEART), ImColor(245, 66, 66, 255)))
+  {
+    // The default sorts it right after Special K among the Favorites
+    pApp->skif.pinned = (isFavorite ? 0 : SKIF_SKIV_PINNED);
+
+    SKIF_GamingCollection::Get ( ).MetaDB_UpdateApp  ( pApp, true);
+
+    SKIF_GamingCollection::SortApps (&_games.GetApps());
+    sort_changed = true;
+  }
+
+  constexpr char* labelHide   =   NL_("Hide");
+  constexpr char* labelUnhide = NL_("Unhide");
+
+  bool bUnhide = pApp->IsHidden ( );
+
+  if (SKIF_ImGui_MenuItemEx2 (TL_(bUnhide ? labelUnhide : labelHide), (bUnhide ? ICON_FA_EYE : ICON_FA_EYE_SLASH), ImColor(200, 200, 200, 255)))
+  {
+    pApp->skif.hidden = bUnhide ? 0 : 1;
+
+    SKIF_GamingCollection::Get ( ).MetaDB_UpdateApp  ( pApp, true);
+
+    RepopulateGames = true;
   }
 }
 

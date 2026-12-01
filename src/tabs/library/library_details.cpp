@@ -21,6 +21,7 @@
 //
 
 #include "library_ui.h"
+#include <stores/SKIF/skiv_library.h>
 
 #include <ctime>
 #include <tabs/properties.h>
@@ -362,7 +363,8 @@ DrawGameDetails_Play (app_record_s* pApp)
 
   //ImGui::PopStyleVar ();
 
-  std::string      buttonLabel   = LI_(ICON_FA_GAMEPAD " ", "Play");
+  std::string      buttonLabel   = (pApp->IsSKIV ( )) ? LI_(ICON_FA_IMAGE " ", "Open")
+                                                      : LI_(ICON_FA_GAMEPAD " ", "Play");
   bool             buttonInstall = false,
                    buttonPending = false;
 
@@ -639,7 +641,9 @@ DrawGameDetails_Play (app_record_s* pApp)
     launchWarning = _("Warning: VAC protected game; injection is not recommended!") + ((launchWarning.empty ( )) ? std::string ( ) : "\n\n" + launchWarning);
 
   // Anti-cheat detected in the game's files (utility/file_detection.h): Special K is disabled by default for the launch
-  //   option Play uses, unless it was enabled for it in Properties
+  //   option Play uses, unless it was enabled for it in Properties. Not for Special K Image Viewer, as its folder is the
+  //     one of Special K itself
+  if (! pApp->IsSKIV ( ))
   {
     const SKIF_FileDetection::result_ptr detection =
       SKIF_FileDetection::Get (pApp->install_dir);
@@ -718,14 +722,12 @@ SKIF_Lib_IsBlacklistedByPattern (app_record_s::launch_config_s* lc)
   return cachedResult;
 }
 
-// Details panel, bottom bar: whether Special K is disabled for the default launch config (changed in Properties), or unavailable
+// Details panel, bottom bar: its frame, at the bottom of the panel
 static void
-DrawGameDetails_LaunchBar (app_record_s* pApp)
+DrawLaunchBar_Begin (void)
 {
   static SKIF_RegistrySettings& _registry   = SKIF_RegistrySettings::GetInstance ( );
-  static SKIF_InjectionContext& _inject     = SKIF_InjectionContext::GetInstance ( );
 
-  // Bottom bar: Disable Special K
   ImGui::SetCursorPosY (
     ImGui::GetWindowHeight () - fBottomDist);
 
@@ -748,50 +750,40 @@ DrawGameDetails_LaunchBar (app_record_s* pApp)
                                 ImGuiWindowFlags_NoBackground
   );
 
-  // Special K is disabled per executable in Properties (Launch options). A lock shows when the default launch config, the one
-  //   Play uses, has it disabled, as it explains why Special K does not load; clicking it opens Properties there.
-  app_record_s::launch_config_s*
-    defaultLaunchConfig = pApp->GetDefaultLaunchConfig ( );
-
-  // A local install is used instead of the service (the default launch config's own, else the game's; as LaunchGame ( ) resolves it)
-  const InjectionType defaultType  = (defaultLaunchConfig != nullptr) ? defaultLaunchConfig->injection.injection.type : InjectionType::Unknown;
-  const bool          defaultLocal = (defaultType != InjectionType::Unknown) ? (defaultType                              == InjectionType::Local)
-                                                                             : (pApp->specialk.injection.injection.type == InjectionType::Local);
-
-  // The row is laid out from both ends: Properties in the left corner, the state of Special K in the right corner
-  const float fRowStartX = ImGui::GetCursorPosX ( );
-  const float fRowEndX   = fRowStartX + ImGui::GetContentRegionAvail ( ).x;
-
   // Selectables are not as tall as a frame, so push the row down to where the text of a frame would be
   ImGui::SetCursorPosY (
     ImGui::GetCursorPosY  ( ) +
     ImGui::GetStyle       ( ).FramePadding.y
   );
+}
 
-  // An icon-only button: a Selectable as wide as the icon, in the given color, with a hand cursor and a tooltip
-  auto _IconButton = [](const char* label, const ImVec4& color) -> bool
-  {
-    const ImVec2 size = ImGui::CalcTextSize (label, nullptr, true);
+static void
+DrawLaunchBar_End (void)
+{
+  ImGui::EndChild ( );
+  fBottomDist = ImGui::GetItemRectSize().y;
+}
 
-    ImGui::PushStyleColor (ImGuiCol_Text, color);
-    bool clicked = ImGui::Selectable (label, false, ImGuiSelectableFlags_None, ImVec2 (size.x, 0.0f));
-    ImGui::PopStyleColor  ( );
+// An icon-only button of the bottom bar: a Selectable as wide as the icon, in the given color, with a hand cursor
+static bool
+DrawLaunchBar_IconButton (const char* label, const ImVec4& color)
+{
+  const ImVec2 size = ImGui::CalcTextSize (label, nullptr, true);
 
-    SKIF_ImGui_SetMouseCursorHand ( );
+  ImGui::PushStyleColor (ImGuiCol_Text, color);
+  bool clicked = ImGui::Selectable (label, false, ImGuiSelectableFlags_None, ImVec2 (size.x, 0.0f));
+  ImGui::PopStyleColor  ( );
 
-    return clicked;
-  };
+  SKIF_ImGui_SetMouseCursorHand ( );
 
-  // Left corner: Properties (as Manage > Properties), Browse (the game menu's Browse submenu) and Configuration (as
-  //   Manage > Configuration); grey, so they don't draw the eye
-  if (_IconButton (ICON_FA_GEAR "###SKIFPropertiesShortcut", ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled)))
-    ModifyGamePopup = PopupState_Open;
+  return clicked;
+}
 
-  SKIF_ImGui_SetHoverTip (_("Properties"), false, false, true);
-
-  ImGui::SameLine ( );
-
-  if (_IconButton (ICON_FA_FOLDER "###SKIFBrowseShortcut", ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled)))
+// The Browse button of the bottom bar (the game menu's Browse submenu)
+static void
+DrawLaunchBar_Browse (app_record_s* pApp)
+{
+  if (DrawLaunchBar_IconButton (ICON_FA_FOLDER "###SKIFBrowseShortcut", ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled)))
     ImGui::OpenPopup ("###LaunchBarBrowseMenu");
 
   // Top-left corner of the Browse button, used to open the menu upwards from it
@@ -808,15 +800,52 @@ DrawGameDetails_LaunchBar (app_record_s* pApp)
     // As the game menu: no navigation highlight (white border around items)
     ImGui::PushStyleColor (ImGuiCol_NavCursor, ImVec4(0,0,0,0));
 
-    DrawGameBrowseMenuItems (pApp);
+    if (pApp->IsSKIV ( ))
+      DrawSKIVBrowseMenuItems (pApp);
+    else
+      DrawGameBrowseMenuItems (pApp);
 
     ImGui::PopStyleColor  ( );
     ImGui::EndPopup       ( );
   }
+}
+
+// Details panel, bottom bar: whether Special K is disabled for the default launch config (changed in Properties), or unavailable
+static void
+DrawGameDetails_LaunchBar (app_record_s* pApp)
+{
+  static SKIF_InjectionContext& _inject     = SKIF_InjectionContext::GetInstance ( );
+
+  DrawLaunchBar_Begin ( );
+
+  // Special K is disabled per executable in Properties (Launch options). A lock shows when the default launch config, the one
+  //   Play uses, has it disabled, as it explains why Special K does not load; clicking it opens Properties there.
+  app_record_s::launch_config_s*
+    defaultLaunchConfig = pApp->GetDefaultLaunchConfig ( );
+
+  // A local install is used instead of the service (the default launch config's own, else the game's; as LaunchGame ( ) resolves it)
+  const InjectionType defaultType  = (defaultLaunchConfig != nullptr) ? defaultLaunchConfig->injection.injection.type : InjectionType::Unknown;
+  const bool          defaultLocal = (defaultType != InjectionType::Unknown) ? (defaultType                              == InjectionType::Local)
+                                                                             : (pApp->specialk.injection.injection.type == InjectionType::Local);
+
+  // The row is laid out from both ends: Properties in the left corner, the state of Special K in the right corner
+  const float fRowStartX = ImGui::GetCursorPosX ( );
+  const float fRowEndX   = fRowStartX + ImGui::GetContentRegionAvail ( ).x;
+
+  // Left corner: Properties (as Manage > Properties), Browse (the game menu's Browse submenu) and Configuration (as
+  //   Manage > Configuration); grey, so they don't draw the eye
+  if (DrawLaunchBar_IconButton (ICON_FA_GEAR "###SKIFPropertiesShortcut", ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled)))
+    ModifyGamePopup = PopupState_Open;
+
+  SKIF_ImGui_SetHoverTip (_("Properties"), false, false, true);
 
   ImGui::SameLine ( );
 
-  if (_IconButton (ICON_FA_FILE_LINES "###SKIFConfigShortcut", ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled)))
+  DrawLaunchBar_Browse (pApp);
+
+  ImGui::SameLine ( );
+
+  if (DrawLaunchBar_IconButton (ICON_FA_FILE_LINES "###SKIFConfigShortcut", ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled)))
     SKIF_Lib_OpenGameConfig (pApp);
 
   if (ImGui::IsItemHovered ( ))
@@ -840,7 +869,7 @@ DrawGameDetails_LaunchBar (app_record_s* pApp)
 
     fRightX -= fWidth + ImGui::GetStyle ( ).ItemSpacing.x;
 
-    return _IconButton (label, color);
+    return DrawLaunchBar_IconButton (label, color);
   };
 
   // Opens Properties for the selected game (this one), scrolled to a page; the launch options have the default one selected
@@ -934,8 +963,42 @@ DrawGameDetails_LaunchBar (app_record_s* pApp)
     }
   }
 
-  ImGui::EndChild ( );
-  fBottomDist = ImGui::GetItemRectSize().y;
+  DrawLaunchBar_End ( );
+}
+
+
+// Details panel, bottom bar of Special K Image Viewer: only Browse, as the rest is about games
+static void
+DrawSKIVDetails_LaunchBar (app_record_s* pApp)
+{
+  DrawLaunchBar_Begin  ( );
+
+  DrawLaunchBar_Browse (pApp);
+
+  DrawLaunchBar_End    ( );
+}
+
+
+// Details panel, top frame of Special K Image Viewer: its name and version
+static void
+DrawSKIVDetails_Info (app_record_s* pApp)
+{
+  SKIF_ImGui_BeginChildFrame (ImGui::GetID ("###SKIV_Summary_Frame"),
+                                ImVec2 (ImGui::GetContentRegionAvail ( ).x, 2.0f * ImGui::GetTextLineHeightWithSpacing ( )),
+                                  ImGuiChildFlags_AlwaysAutoResize |
+                                  ImGuiChildFlags_AutoResizeY      |
+                                  ImGuiChildFlags_NavFlattened,
+                                  ImGuiWindowFlags_NoScrollbar       |
+                                  ImGuiWindowFlags_NoScrollWithMouse |
+                                  ImGuiWindowFlags_NoBackground
+                             );
+
+  ImGui::TextUnformatted (SKIF_SKIV_NAME);
+  ImGui::PushStyleColor  (ImGuiCol_Text, ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled));
+  ImGui::TextUnformatted (pApp->ui.label_version.c_str ( ));
+  ImGui::PopStyleColor   ( );
+
+  ImGui::EndChild        ( );
 }
 
 
@@ -945,6 +1008,20 @@ DrawGameDetails (app_record_s* pApp)
 {
   if (pApp == nullptr)
     return;
+
+  // Special K Image Viewer: nothing about Special K's injection
+  if (pApp->IsSKIV ( ))
+  {
+    DrawSKIVDetails_Info (pApp);
+
+    ImGui::Separator ( );
+
+    DrawGameDetails_Play (pApp);
+
+    DrawSKIVDetails_LaunchBar (pApp);
+
+    return;
+  }
 
   // Top frame: Special K DLL, platform, service toggle
   DrawGameDetails_Info (pApp);
@@ -966,7 +1043,7 @@ DrawGameDetails (app_record_s* pApp)
 void
 UpdateInjectionStrategy (app_record_s* pApp, std::set <std::string> apptickets)
 {
-  if (pApp == nullptr || pApp->id == SKIF_STEAM_APPID)
+  if (pApp == nullptr || pApp->IsBuiltIn ( ))
     return;
 
   static SKIF_CommonPathsCache& _path_cache = SKIF_CommonPathsCache::GetInstance ( );

@@ -40,10 +40,7 @@ SKIF_LibraryArtwork::SelectCover (app_record_s* pApp)
   // Special handling for the Special K logo when fading is disabled
   if (! _registry.bFadeCovers)
   {
-    if (pApp->IsSpecialK ( ))
-      m_fAlphaSK = 1.0f;
-    else if (m_cover == app_key_s { app_record_s::Store::Steam, SKIF_STEAM_APPID })
-      m_fAlphaSK = 0.0f;
+    m_fAlphaSK = (pApp->IsBuiltIn ( )) ? 1.0f : 0.0f;
   }
 
   m_loadCover  = true;

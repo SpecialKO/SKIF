@@ -51,6 +51,10 @@
 // Steam App ID of Special K itself; also used for SKIF's own entry in the library
 constexpr int SKIF_STEAM_APPID = 1157970;
 
+// Special K Image Viewer (SKIV.exe): its entry in the library is a custom game with this reserved ID ("SKIV"), which is out
+//   of reach of the IDs of those the user adds (they count up from 1)
+constexpr int SKIF_SKIV_APPID  = 0x534B4956;
+
 // Base record for a game in the library. Each store has its own record type derived from this
 //   (see app_record_store_s below and the store headers); store-specific behavior lives in the
 //   virtual functions, so consumers should call those instead of switching on `store`.
@@ -596,6 +600,13 @@ struct app_record_s {
 
   // Special K's own entry in the library
   bool                 IsSpecialK                 (void) const { return (store == Store::Steam && id == SKIF_STEAM_APPID); }
+
+  // Special K Image Viewer's entry in the library (stores/SKIF/skiv_library.h)
+  bool                 IsSKIV                     (void) const { return (store == Store::Custom && id == SKIF_SKIV_APPID); }
+
+  // The entries that are not games (Special K, Special K Image Viewer): nothing is injected into them, and they have no
+  //   profile. Both show Special K's logo as their cover.
+  bool                 IsBuiltIn                  (void) const { return (IsSpecialK ( ) || IsSKIV ( )); }
 
   // This game's platform as a SKIF_StoreFlag bit (registry.h), for the per-platform cover preferences
   int                  GetStoreFlag               (void) const { const int s = static_cast <int> (store); return (s >= 1 && s <= 31) ? (1 << (s - 1)) : 0; }

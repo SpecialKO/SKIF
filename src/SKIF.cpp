@@ -72,6 +72,7 @@
 
 #include <stores/Steam/app_record.h>
 #include <stores/Xbox/xbox_library.h>
+#include <stores/SKIF/skiv_library.h>
 
 #include <tabs/monitor.h>
 #include <tabs/hardware.h>
@@ -4344,6 +4345,10 @@ wWinMain ( _In_     HINSTANCE hInstance,
 
         // Trigger a refresh of the DLL file for the Monitor child thread as well
         SKIF_Monitor_bReloadDLL.store (true);
+
+        // Special K Image Viewer was added or removed: its entry in the library follows
+        if (SKIF_SKIV_HasChanged ( ))
+          RepopulateGames = true;
       }
 
       // Process any existing message popups
