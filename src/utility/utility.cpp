@@ -52,6 +52,7 @@ struct SKIF_Util_Monitor_s {
   HMONITOR     handle         = NULL;
   RECT         display_rect   = { };
   std::wstring gdi_devicename = L"";
+  std::wstring friendly_name  = L""; // For the log (not localized)
   float        sdr_whitelevel = 80.0f;
 
   struct {
@@ -5466,6 +5467,25 @@ SKIF_UtilInt_UpdateMonitors (void)
     monitor.path_targetInfo.id        = path.targetInfo.id;
     monitor.path_targetInfo.adapterId = path.targetInfo.adapterId;
 
+    // Friendly name of the display (the VidPN target)
+    DISPLAYCONFIG_TARGET_DEVICE_NAME
+      targetName                  = {};
+      targetName.header.adapterId = path.targetInfo.adapterId;
+      targetName.header.id        = path.targetInfo.id;
+      targetName.header.type      = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME;
+      targetName.header.size      =  sizeof (DISPLAYCONFIG_TARGET_DEVICE_NAME);
+
+    if (ERROR_SUCCESS == SKIF_Util_DisplayConfigGetDeviceInfo ((DISPLAYCONFIG_DEVICE_INFO_HEADER*)&targetName))
+      monitor.friendly_name = targetName.monitorFriendlyDeviceName;
+
+    // Displays without a name in their EDID (e.g. the ones of laptops)
+    if (monitor.friendly_name.empty ( ))
+      monitor.friendly_name = (path.targetInfo.outputTechnology == DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INTERNAL ||
+                               path.targetInfo.outputTechnology == DISPLAYCONFIG_OUTPUT_TECHNOLOGY_LVDS     ||
+                               path.targetInfo.outputTechnology == DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EMBEDDED)
+                            ? L"Internal Display"
+                            : L"Unknown";
+
     // Windows 11 24H2+ (Build 26100) or newer
     if (SKIF_Util_IsWindows11v24H2orGreater ( ))
     {
@@ -5616,7 +5636,8 @@ SKIF_UtilInt_UpdateMonitors (void)
       logEntry = L"Detected display capabilities:";
     for (auto& monitor : g_Monitors)
       logEntry += L"\n+------------------+-------------------------------------+"
-                  L"\n| Display          | " + std::   wstring (monitor.gdi_devicename) +
+                  L"\n| Display          | " + std::   wstring (monitor.friendly_name)  +
+                  L"\n| > GDI Name       | " + std::   wstring (monitor.gdi_devicename) +
                   L"\n| > HDR Support    | " + std::to_wstring (monitor.hdr.supported)  +
                   L"\n| > HDR Active     | " + std::to_wstring (monitor.hdr.active)     +
                   L"\n| > WCG Support    | " + std::to_wstring (monitor.wcg.supported)  +
