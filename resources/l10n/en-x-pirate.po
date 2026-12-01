@@ -1019,6 +1019,18 @@ msgstr "Capabilities"
 msgid "No support"
 msgstr "No support, sorry matey"
 
+#: src/tabs/hardware.cpp
+msgid "The displays were turned off to save power when this was checked."
+msgstr "The displays be turned off to save power when this were checked."
+
+#: src/tabs/hardware.cpp
+msgid "MPOs are disabled through the registry."
+msgstr "MPOs be disabled through the registry."
+
+#: src/tabs/hardware.cpp
+msgid "The display driver does not offer MPOs on this display in the current configuration."
+msgstr "The display driver offers no MPOs on this display in its current riggin'."
+
 #: src/tabs/hardware.cpp:1142
 msgid "Disabled through the registry! Click to reset."
 msgstr "Scuttled through the registry! Click to reset."

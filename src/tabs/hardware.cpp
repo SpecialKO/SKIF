@@ -12,6 +12,7 @@
 #include <dxgi.h>
 #include <d3d11.h>
 #include <d3dkmthk.h>
+#include <TlHelp32.h>
 
 #include <utility/fsutil.h>
 #include <utility/registry.h>
@@ -63,6 +64,7 @@ struct Monitor_MPO_Support
   float                          MaxShrinkFactor;
   D3DKMT_MULTIPLANE_OVERLAY_CAPS OverlayCaps;
   std::string                    OverlayCapsAsString;
+  LUID                           AdapterLuid = { }; // Changes when the display driver is restarted
   bool                           Supported = false; // Pure assumption by us based on various discoveries/experiences
 };
 
@@ -77,6 +79,86 @@ bool                              MPORegistryDisabled = false;
 std::vector <Monitor_MPO_Support> Monitors;
 DrvInstallState driverStatus        = NotInstalled,
                 driverStatusPending = NotInstalled;
+
+// The desktop window manager (DWM) of this session (0 = unknown)
+static DWORD
+SKIF_Hardware_GetDWMProcessId (void)
+{
+  DWORD dwSession = 0;
+  if (! ProcessIdToSessionId (GetCurrentProcessId ( ), &dwSession))
+    return 0;
+
+  SK_AutoHandle hProcessSnap (CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0));
+  if ((intptr_t)hProcessSnap.m_h <= 0) // == INVALID_HANDLE_VALUE)
+    return 0;
+
+  PROCESSENTRY32W pe32 = { };
+  pe32.dwSize = sizeof (PROCESSENTRY32W);
+
+  if (! Process32FirstW (hProcessSnap, &pe32))
+    return 0;
+
+  do
+  {
+    DWORD dwOther = 0;
+    if (_wcsicmp (pe32.szExeFile, L"dwm.exe") == 0 && ProcessIdToSessionId (pe32.th32ProcessID, &dwOther) && dwOther == dwSession)
+      return pe32.th32ProcessID;
+  } while (Process32NextW (hProcessSnap, &pe32));
+
+  return 0;
+}
+
+// The registry values that disable MPOs are only read when the display drivers (DisableOverlays) and DWM (OverlayTestMode) start,
+//  so keep track of what was running when they were first changed without a restart.
+static struct MPO_PendingRestart
+{
+  bool              active   = false;
+  bool              disabled = false; // Before the change
+  DWORD             dwmPid   = 0;
+  std::vector<LUID> adapters;
+
+  // Called right before a change
+  void Start (void)
+  {
+    // What is running started with the state from before the first change
+    if (active)
+      return;
+
+    disabled = SKIF_Util_IsMPOsDisabledInRegistry ( );
+    dwmPid   = SKIF_Hardware_GetDWMProcessId      ( );
+    adapters.clear ( );
+
+    for (auto& monitor : Monitors)
+      adapters.push_back (monitor.AdapterLuid);
+
+    active = true;
+  }
+
+  // Forgets about changes that have been applied. Called after Monitors was refreshed.
+  void Update (void)
+  {
+    if (! active)
+      return;
+
+    if (dwmPid != 0 && dwmPid == SKIF_Hardware_GetDWMProcessId ( ))
+      return;
+
+    for (auto& monitor : Monitors)
+      for (auto& luid : adapters)
+        if (luid.LowPart  == monitor.AdapterLuid.LowPart &&
+            luid.HighPart == monitor.AdapterLuid.HighPart)
+          return;
+
+    active = false;
+  }
+
+  bool IsPending (void) const
+  {
+    return active && disabled != SKIF_Util_IsMPOsDisabledInRegistry ( );
+  }
+} MPOPendingRestart;
+
+static bool MPOCheckedWithDisplaysOff = false;
 
 // Check the MPO capabilities of the system
 bool
@@ -230,6 +312,7 @@ GetMPOSupport (void)
         monitor.MaxStretchFactor    = caps.MaxStretchFactor;
         monitor.MaxShrinkFactor     = caps.MaxShrinkFactor;
         monitor.OverlayCaps         = caps.OverlayCaps;
+        monitor.AdapterLuid         = openAdapter.AdapterLuid;
         monitor.OverlayCapsAsString = "";
 
         // This is pure assumption from us based on discoveries/experiences and this line in the MSFT docs:
@@ -697,14 +780,28 @@ SKIF_UI_Tab_DrawHardware (void)
     }
   }
 
+  // Windows does not report any support for displays that are turned off, so check again once they are on
+  if (MPOCheckedWithDisplaysOff && ! SKIF_DisplaysOff && dwTriggerNewRefresh == 0)
+    dwTriggerNewRefresh = SKIF_Util_timeGetTime ( ) + 1000;
+
+  // Check every now and then whether the display drivers and DWM have been restarted
+  static DWORD dwLastRestartCheck = 0;
+  if (MPOPendingRestart.active && dwLastRestartCheck + 2000 < SKIF_Util_timeGetTime ( ) && dwTriggerNewRefresh == 0)
+  {
+    dwLastRestartCheck  = SKIF_Util_timeGetTime ( );
+    dwTriggerNewRefresh = dwLastRestartCheck;
+  }
+
   // Refresh things when visiting from another tab or when forced
   if (SKIF_Tab_Selected != UITab_Hardware                         ||
       RefreshHardwareTab                                          ||
       SKIF_DriverWatch.isSignaled (SKIFdrvFolder, UITab_Hardware) ||
       dwTriggerNewRefresh != 0 && dwTriggerNewRefresh < SKIF_Util_timeGetTime ( )    )
   {
+    MPOCheckedWithDisplaysOff = SKIF_DisplaysOff;
     GetMPOSupport         (    );
     SKIF_Util_IsMPOsDisabledInRegistry (true);
+    MPOPendingRestart.Update ( );
     driverBinaryPath    = GetDrvInstallState (driverStatus);
     driverStatusPending =                     driverStatus;
     RefreshHardwareTab  = false;
@@ -1074,6 +1171,10 @@ SKIF_UI_Tab_DrawHardware (void)
       const char* headStretch      = _("Stretch");
       const char* headCapabilities = _("Capabilities");
       const char* textNoSupport    = _("No support");
+      const char* textNoSupportReason =
+        (MPOCheckedWithDisplaysOff)               ? _("The displays were turned off to save power when this was checked.") :
+        (SKIF_Util_IsMPOsDisabledInRegistry ( ))  ? _("MPOs are disabled through the registry.")
+                                                  : _("The display driver does not offer MPOs on this display in the current configuration.");
       const float gap              = ImGui::GetStyle ( ).ItemSpacing.x;
       const float addPlanes        = std::max (0.0f,       ImGui::CalcTextSize (headDisplay).x + gap - 150.0f * SKIF_ImGui_GlobalDPIScale);
       const float addStretch       = std::max (addPlanes,  150.0f * SKIF_ImGui_GlobalDPIScale + addPlanes  + ImGui::CalcTextSize (headPlanes).x + gap - 235.0f * SKIF_ImGui_GlobalDPIScale);
@@ -1119,8 +1220,11 @@ SKIF_UI_Tab_DrawHardware (void)
         ImGui::SameLine      ( );
         if (monitor.Supported)
           ImGui::Text        (stretchFormat.c_str(), monitor.MaxStretchFactor, monitor.MaxShrinkFactor);
-        else
+        else {
           ImGui::TextUnformatted (textNoSupport);
+          if (monitor.MaxStretchFactor == monitor.MaxShrinkFactor)
+            SKIF_ImGui_SetHoverTip (textNoSupportReason);
+        }
         if (! monitor.Supported && monitor.MaxStretchFactor != monitor.MaxShrinkFactor)
           SKIF_ImGui_SetHoverTip (SKIF_Util_FormatStringRaw (stretchFormat.c_str(), monitor.MaxStretchFactor, monitor.MaxShrinkFactor));
         ImGui::SameLine      ( );
@@ -1129,6 +1233,8 @@ SKIF_UI_Tab_DrawHardware (void)
         ImGui::TextColored   (colCaps, "%s", (monitor.Supported) ? ICON_FA_LIGHTBULB : textNoSupport);
         if (monitor.Supported)
           SKIF_ImGui_SetHoverTip (monitor.OverlayCapsAsString.c_str(), true);
+        else
+          SKIF_ImGui_SetHoverTip (textNoSupportReason);
         ImGui::EndGroup      ( );
       }
 
@@ -1170,6 +1276,7 @@ SKIF_UI_Tab_DrawHardware (void)
           //  ShellExecuteW (nullptr, L"runas", L"cmd", LR"(/c REG DELETE HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers /v DisableOverlays /f && REG DELETE HKLM\SOFTWARE\Microsoft\Windows\Dwm /v OverlayTestMode /f)", nullptr, SW_SHOWNORMAL)
           if (! cmd.empty() && ShellExecuteW (nullptr, L"runas", _path_cache.skif_executable, cmd.c_str(), nullptr, SW_SHOWNORMAL) > (HINSTANCE)32)
           {
+            MPOPendingRestart.Start ( );
             dwTriggerNewRefresh = SKIF_Util_timeGetTime ( ) + 5000; // Trigger a refresh in 500ms
           }
         }
@@ -1177,6 +1284,9 @@ SKIF_UI_Tab_DrawHardware (void)
         SKIF_ImGui_SetHoverTip        (_("A restart of the display drivers and DWM is required for the changes to be applied."));
         SKIF_ImGui_SetMouseCursorHand ( );
       }
+
+      if (MPOPendingRestart.IsPending ( ))
+        SKIF_ImGui_TextColoredWrapped (ImColor::HSV (0.11F,   1.F, 1.F).Value, _("A restart of the display drivers and DWM is required for the changes to be applied."));
     }
     else {
       ImGui::TextWrapped      ("%s", _("Reporting MPO capabilities requires Windows 10 or newer."));
@@ -1300,6 +1410,7 @@ SKIF_UI_Tab_DrawHardware (void)
 
         if (! cmd.empty() && ShellExecuteW (nullptr, L"runas", _path_cache.skif_executable, cmd.c_str(), nullptr, SW_SHOWNORMAL) > (HINSTANCE)32)
         {
+          MPOPendingRestart.Start ( );
           dwTriggerNewRefresh = SKIF_Util_timeGetTime ( ) + 5000; // Trigger a refresh in 500ms
         }
       }

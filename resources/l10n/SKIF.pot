@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-11-29 14:40+0100\n"
+"POT-Creation-Date: 2026-12-01 06:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,58 +16,58 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/SKIF.cpp:1526
-#: src/SKIF.cpp:1694
+#: src/SKIF.cpp:1527
+#: src/SKIF.cpp:1695
 #: src/tabs/settings.cpp:42
 msgid "Start Service"
 msgstr ""
 
-#: src/SKIF.cpp:1527
-#: src/SKIF.cpp:1713
+#: src/SKIF.cpp:1528
+#: src/SKIF.cpp:1714
 msgid "Start Service (manual stop)"
 msgstr ""
 
-#: src/SKIF.cpp:1528
-#: src/SKIF.cpp:1731
+#: src/SKIF.cpp:1529
+#: src/SKIF.cpp:1732
 msgid "Stop Service"
 msgstr ""
 
-#: src/SKIF.cpp:1530
+#: src/SKIF.cpp:1531
 #: src/tabs/settings.cpp:794
 msgid "Check for updates"
 msgstr ""
 
-#: src/SKIF.cpp:1535
-#: src/SKIF.cpp:1797
+#: src/SKIF.cpp:1536
+#: src/SKIF.cpp:1798
 msgid "Exit"
 msgstr ""
 
-#: src/SKIF.cpp:1692
+#: src/SKIF.cpp:1693
 msgid ""
 "Starts the injection service and\n"
 "stops it after injection."
 msgstr ""
 
-#: src/SKIF.cpp:1711
+#: src/SKIF.cpp:1712
 msgid ""
 "Starts the injection service but\n"
 "does not stop it after injection."
 msgstr ""
 
-#: src/SKIF.cpp:1730
+#: src/SKIF.cpp:1731
 msgid "Stops the injection service"
 msgstr ""
 
-#: src/SKIF.cpp:1762
+#: src/SKIF.cpp:1763
 msgid "Checks for any available updates"
 msgstr ""
 
-#: src/SKIF.cpp:1763
+#: src/SKIF.cpp:1764
 msgid "Check for Updates"
 msgstr ""
 
 #. TRANSLATORS: Controlled Folder Access is a feature of Windows (use the name Windows uses in your language)
-#: src/SKIF.cpp:2424
+#: src/SKIF.cpp:2425
 msgid ""
 "Controlled Folder Access is enabled in Windows and may prevent Special K and even some games from working properly. It is recommended to either disable the feature or add exclusions for games where Special K is used as well as SKIF (this application).\n"
 "\n"
@@ -76,115 +76,115 @@ msgid ""
 "Microsoft's support page with more information will open when you select any of the options below."
 msgstr ""
 
-#: src/SKIF.cpp:2430
+#: src/SKIF.cpp:2431
 msgid "Warning about Controlled Folder Access"
 msgstr ""
 
-#: src/SKIF.cpp:3608
+#: src/SKIF.cpp:3614
 msgctxt "tab"
 msgid "Library"
 msgstr ""
 
-#: src/SKIF.cpp:3609
+#: src/SKIF.cpp:3615
 msgctxt "tab"
 msgid "Hardware"
 msgstr ""
 
-#: src/SKIF.cpp:3610
+#: src/SKIF.cpp:3616
 msgctxt "tab"
 msgid "Monitor"
 msgstr ""
 
-#: src/SKIF.cpp:3611
+#: src/SKIF.cpp:3617
 msgctxt "tab"
 msgid "Settings"
 msgstr ""
 
-#: src/SKIF.cpp:3612
+#: src/SKIF.cpp:3618
 msgctxt "tab"
 msgid "About"
 msgstr ""
 
-#: src/SKIF.cpp:3868
+#: src/SKIF.cpp:3874
 #: src/utility/injection.cpp:959
 msgid "Starting..."
 msgstr ""
 
-#: src/SKIF.cpp:3869
+#: src/SKIF.cpp:3875
 #: src/utility/injection.cpp:958
 msgid "Stopping..."
 msgstr ""
 
-#: src/SKIF.cpp:3870
+#: src/SKIF.cpp:3876
 #: src/utility/injection.cpp:884
 #: src/utility/injection.cpp:1386
 msgid "Waiting for game..."
 msgstr ""
 
-#: src/SKIF.cpp:3871
+#: src/SKIF.cpp:3877
 #: src/utility/injection.cpp:896
 #: src/utility/injection.cpp:1387
 msgid "Running"
 msgstr ""
 
-#: src/SKIF.cpp:3872
+#: src/SKIF.cpp:3878
 #: src/utility/injection.cpp:899
 msgid "Stopped"
 msgstr ""
 
-#: src/SKIF.cpp:3874
+#: src/SKIF.cpp:3880
 #: src/utility/injection.cpp:1401
 msgid "Click to stop the service"
 msgstr ""
 
-#: src/SKIF.cpp:3875
+#: src/SKIF.cpp:3881
 #: src/utility/injection.cpp:1402
 msgid "Click to start the service"
 msgstr ""
 
-#: src/SKIF.cpp:3892
+#: src/SKIF.cpp:3898
 #: src/stores/SKIF/custom_library.cpp:310
 #: src/stores/SKIF/custom_library.cpp:379
 #: src/stores/SKIF/custom_library.cpp:517
 msgid "Add Game"
 msgstr ""
 
-#: src/SKIF.cpp:3905
+#: src/SKIF.cpp:3911
 msgid "Local Manager"
 msgstr ""
 
-#: src/SKIF.cpp:4051
-#: src/SKIF.cpp:4181
+#: src/SKIF.cpp:4057
+#: src/SKIF.cpp:4187
 msgid "Toggle horizontal mode"
 msgstr ""
 
-#: src/SKIF.cpp:4059
-#: src/SKIF.cpp:4189
+#: src/SKIF.cpp:4065
+#: src/SKIF.cpp:4195
 msgid "Toggle mini mode"
 msgstr ""
 
-#: src/SKIF.cpp:4101
+#: src/SKIF.cpp:4107
 msgid "This app will close to the notification area."
 msgstr ""
 
-#: src/SKIF.cpp:4103
+#: src/SKIF.cpp:4109
 #: src/utility/injection.cpp:1007
 msgid "Service continues running after this app is closed."
 msgstr ""
 
-#: src/SKIF.cpp:4168
+#: src/SKIF.cpp:4174
 msgid "Restore"
 msgstr ""
 
-#: src/SKIF.cpp:4172
+#: src/SKIF.cpp:4178
 msgid "Maximize"
 msgstr ""
 
-#: src/SKIF.cpp:4176
+#: src/SKIF.cpp:4182
 msgid "Minimize"
 msgstr ""
 
-#: src/SKIF.cpp:4194
+#: src/SKIF.cpp:4200
 #: src/tabs/ini_editor.cpp:534
 #: src/tabs/library/library_properties.cpp:2289
 #: src/tabs/library/library_properties.cpp:2376
@@ -194,30 +194,30 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/SKIF.cpp:5841
+#: src/SKIF.cpp:5862
 msgid "Blink and you'll miss it ;)"
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5843
+#: src/SKIF.cpp:5864
 msgid "An update is being installed..."
 msgstr ""
 
-#: src/SKIF.cpp:5869
+#: src/SKIF.cpp:5890
 msgid "Open the app to continue."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5871
+#: src/SKIF.cpp:5892
 msgid "An update to Special K is available!"
 msgstr ""
 
-#: src/SKIF.cpp:5883
+#: src/SKIF.cpp:5904
 msgid "The update will be retried later."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5885
+#: src/SKIF.cpp:5906
 msgid "Update failed :("
 msgstr ""
 
@@ -662,123 +662,123 @@ msgstr ""
 msgid "Hold down [Ctrl + Shift] when starting a game for compatibility options or perform a local install of the appropriate wrapper DLL for the game."
 msgstr ""
 
-#: src/tabs/hardware.cpp:160
+#: src/tabs/hardware.cpp:242
 msgctxt "display"
 msgid "Unknown"
 msgstr ""
 
 #. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
-#: src/tabs/hardware.cpp:266
+#: src/tabs/hardware.cpp:349
 msgid "Supports planes containing RGB data. [RGB]"
 msgstr ""
 
 #. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
-#: src/tabs/hardware.cpp:270
+#: src/tabs/hardware.cpp:353
 msgid "Supports planes containing YUV data. [YUV]"
 msgstr ""
 
 #. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
-#: src/tabs/hardware.cpp:274
+#: src/tabs/hardware.cpp:357
 msgid "Supports full rotation of the MPO plane with Independent Flip. [ROTATION]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:277
+#: src/tabs/hardware.cpp:360
 msgid "Supports full rotation of the MPO plane, but without Independent Flip. [ROTATION_WITHOUT_INDEPENDENT_FLIP]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:280
+#: src/tabs/hardware.cpp:363
 msgid "Supports flipping the data vertically. [VERTICAL_FLIP]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:283
+#: src/tabs/hardware.cpp:366
 msgid "Supports flipping the data horizontally. [HORIZONTAL_FLIP]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:286
+#: src/tabs/hardware.cpp:369
 msgid "Supports stretching any plane containing RGB data. [STRETCH_RGB]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:289
+#: src/tabs/hardware.cpp:372
 msgid "Supports stretching any plane containing YUV data. [STRETCH_YUV]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:292
+#: src/tabs/hardware.cpp:375
 msgid "Supports bilinear filtering. [BILINEAR]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:295
+#: src/tabs/hardware.cpp:378
 msgid "Supports better than bilinear filtering. [HIGH_FILTER]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:298
+#: src/tabs/hardware.cpp:381
 msgid "MPO resources are shared across video present network (VidPN) sources. [SHARED]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:301
+#: src/tabs/hardware.cpp:384
 msgid "Supports immediate flips (allows tearing) of the MPO plane. [IMMEDIATE]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:307
+#: src/tabs/hardware.cpp:390
 msgid "Will always apply the stretch factor of plane 0 to the hardware cursor as well as the plane. [PLANE0_FOR_VIRTUAL_MODE_ONLY]"
 msgstr ""
 
-#: src/tabs/hardware.cpp:777
+#: src/tabs/hardware.cpp:874
 msgid "SwapChain Presentation Monitor"
 msgstr ""
 
-#: src/tabs/hardware.cpp:801
+#: src/tabs/hardware.cpp:898
 msgid "Tell at a glance whether:"
 msgstr ""
 
-#: src/tabs/hardware.cpp:808
+#: src/tabs/hardware.cpp:905
 msgid "DirectFlip has engaged, bypassing desktop composition (DWM)."
 msgstr ""
 
 #. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
-#: src/tabs/hardware.cpp:812
+#: src/tabs/hardware.cpp:909
 msgid "Appears as 'Hardware: Independent Flip' or 'Hardware Composed: Independent Flip'."
 msgstr ""
 
 #. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
-#: src/tabs/hardware.cpp:815
+#: src/tabs/hardware.cpp:912
 msgid ""
 "DirectFlip appears as 'Hardware: Independent Flip' or 'Hardware Composed: Independent Flip'.\n"
 "Lack of it appears as 'Composed: Flip'."
 msgstr ""
 
-#: src/tabs/hardware.cpp:828
+#: src/tabs/hardware.cpp:925
 msgid "Legacy Exclusive Fullscreen (FSE) mode is being used or if Fullscreen Optimizations (FSO) overrides it."
 msgstr ""
 
 #. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
-#: src/tabs/hardware.cpp:832
+#: src/tabs/hardware.cpp:929
 msgid ""
 "FSE appears as 'Hardware: Legacy Flip' or 'Hardware: Legacy Copy to front buffer'.\n"
 "FSO appears as 'Hardware: Independent Flip' or 'Hardware Composed: Independent Flip'."
 msgstr ""
 
-#: src/tabs/hardware.cpp:845
+#: src/tabs/hardware.cpp:942
 msgid "The game is running in a suboptimal presentation mode."
 msgstr ""
 
 #. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
-#: src/tabs/hardware.cpp:849
+#: src/tabs/hardware.cpp:946
 msgid ""
 "Appears as 'Composed: Flip', 'Composed: Composition Atlas',\n"
 "'Composed: Copy with GPU GDI', or 'Composed: Copy with CPU GDI'."
 msgstr ""
 
-#: src/tabs/hardware.cpp:857
-#: src/tabs/hardware.cpp:1365
+#: src/tabs/hardware.cpp:954
+#: src/tabs/hardware.cpp:1476
 msgid "Requirement:"
 msgstr ""
 
 #. TRANSLATORS: 'Performance Log Users' is a group in Windows; use its name in the Windows of your language
-#: src/tabs/hardware.cpp:881
+#: src/tabs/hardware.cpp:978
 msgid "Granted 'Performance Log Users' permission?"
 msgstr ""
 
-#: src/tabs/hardware.cpp:884
+#: src/tabs/hardware.cpp:981
 #: src/tabs/library/library_popups.cpp:350
 #: src/tabs/library/library_popups.cpp:360
 #: src/tabs/monitor.cpp:1706
@@ -787,7 +787,7 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/tabs/hardware.cpp:886
+#: src/tabs/hardware.cpp:983
 #: src/tabs/monitor.cpp:1706
 #: src/tabs/monitor.cpp:1899
 #: src/tabs/settings.cpp:1747
@@ -795,76 +795,88 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: src/tabs/hardware.cpp:888
+#: src/tabs/hardware.cpp:985
 msgid "Restart required"
 msgstr ""
 
-#: src/tabs/hardware.cpp:898
+#: src/tabs/hardware.cpp:995
 msgid "Permissions granted!"
 msgstr ""
 
-#: src/tabs/hardware.cpp:899
+#: src/tabs/hardware.cpp:996
 msgid "Grant permissions"
 msgstr ""
 
-#: src/tabs/hardware.cpp:900
+#: src/tabs/hardware.cpp:997
 msgid "Sign out to apply"
 msgstr ""
 
-#: src/tabs/hardware.cpp:949
+#: src/tabs/hardware.cpp:1046
 msgid "Administrative privileges are required on the system to toggle this."
 msgstr ""
 
-#: src/tabs/hardware.cpp:964
+#: src/tabs/hardware.cpp:1061
 msgid "Minimal latency:"
 msgstr ""
 
-#: src/tabs/hardware.cpp:986
+#: src/tabs/hardware.cpp:1083
 msgid "Quite uncommon to see compared to the other models listed here."
 msgstr ""
 
-#: src/tabs/hardware.cpp:994
+#: src/tabs/hardware.cpp:1091
 msgid "Undesirable latency:"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1029
+#: src/tabs/hardware.cpp:1126
 msgid "Multi-Plane Overlay (MPO) Support"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1043
+#: src/tabs/hardware.cpp:1140
 msgid "MPOs are additional dedicated hardware scanout planes enabling the GPU to partially take over composition from the DWM. This allows games to bypass the DWM in various mixed scenarios or window modes, eliminating the presentation latency that would otherwise be incurred."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1065
+#: src/tabs/hardware.cpp:1162
 msgid "Support among connected displays:"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1072
+#: src/tabs/hardware.cpp:1169
 msgid "Display"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1073
+#: src/tabs/hardware.cpp:1170
 msgid "Planes"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1074
+#: src/tabs/hardware.cpp:1171
 msgid "Stretch"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1075
+#: src/tabs/hardware.cpp:1172
 msgid "Capabilities"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1076
+#: src/tabs/hardware.cpp:1173
 msgid "No support"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1142
+#: src/tabs/hardware.cpp:1175
+msgid "The displays were turned off to save power when this was checked."
+msgstr ""
+
+#: src/tabs/hardware.cpp:1176
+msgid "MPOs are disabled through the registry."
+msgstr ""
+
+#: src/tabs/hardware.cpp:1177
+msgid "The display driver does not offer MPOs on this display in the current configuration."
+msgstr ""
+
+#: src/tabs/hardware.cpp:1248
 msgid "Disabled through the registry! Click to reset."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1147
-#: src/tabs/hardware.cpp:1276
+#: src/tabs/hardware.cpp:1253
+#: src/tabs/hardware.cpp:1386
 msgid ""
 "Restart the display drivers and desktop window manager (DWM) to apply the changes.\n"
 "\n"
@@ -873,40 +885,41 @@ msgid ""
 "Do you want to restart the display drivers and DWM now?"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1152
-#: src/tabs/hardware.cpp:1281
+#: src/tabs/hardware.cpp:1258
+#: src/tabs/hardware.cpp:1391
 msgid "Restart the display drivers and desktop window manager (DWM)?"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1177
+#: src/tabs/hardware.cpp:1284
+#: src/tabs/hardware.cpp:1289
 msgid "A restart of the display drivers and DWM is required for the changes to be applied."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1182
+#: src/tabs/hardware.cpp:1292
 msgid "Reporting MPO capabilities requires Windows 10 or newer."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1202
+#: src/tabs/hardware.cpp:1312
 msgid "Minimum requirement:"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1209
+#: src/tabs/hardware.cpp:1319
 msgid "AMD: Radeon RX Vega + Adrenalin Edition 22.5.2 drivers"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1219
+#: src/tabs/hardware.cpp:1329
 msgid "Intel: HD Graphics 510-515 (Core 6th gen)"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1228
+#: src/tabs/hardware.cpp:1338
 msgid "Nvidia: GTX 16/RTX 20 series (Turing) + R460 drivers"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1235
+#: src/tabs/hardware.cpp:1345
 msgid "Support depends on the GPU and display configuration. Unusual driver or display configurations might disable MPO support, such as by using 10 bpc in SDR mode or custom GPU scaling (NIS/RSR/integer etc)."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1263
+#: src/tabs/hardware.cpp:1373
 #: src/tabs/library/library_menus.cpp:1468
 #: src/tabs/library/library_menus.cpp:1799
 #: src/tabs/library/library_menus.cpp:2054
@@ -914,126 +927,126 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1270
+#: src/tabs/hardware.cpp:1380
 msgid "Enable MPOs"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1271
+#: src/tabs/hardware.cpp:1381
 msgid "Disable MPOs"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1309
+#: src/tabs/hardware.cpp:1420
 msgid "Restart display driver"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1315
+#: src/tabs/hardware.cpp:1426
 msgid "Restart DWM"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1335
+#: src/tabs/hardware.cpp:1446
 msgid "Extended CPU Hardware Reporting"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1347
+#: src/tabs/hardware.cpp:1458
 msgid "Special K can make use of an optional kernel driver to provide additional metrics in the CPU widget."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1357
+#: src/tabs/hardware.cpp:1468
 msgid "Extends the CPU widget with thermals, energy, and precise clock rate on modern hardware."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1372
+#: src/tabs/hardware.cpp:1483
 msgid "Kernel Driver:"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1382
+#: src/tabs/hardware.cpp:1493
 msgid "Please Wait..."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1383
+#: src/tabs/hardware.cpp:1494
 #: src/tabs/library/library_details.cpp:395
 msgid "Pending..."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1389
+#: src/tabs/hardware.cpp:1500
 msgid "Uninstall Driver"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1390
+#: src/tabs/hardware.cpp:1501
 msgid "Installed"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1397
+#: src/tabs/hardware.cpp:1508
 msgid "Unavailable"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1398
+#: src/tabs/hardware.cpp:1509
 msgid "Unsupported"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1403
+#: src/tabs/hardware.cpp:1514
 msgid "Conflict With:"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1411
+#: src/tabs/hardware.cpp:1522
 msgid "Migrate Driver"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1412
+#: src/tabs/hardware.cpp:1523
 msgid "Obsolete driver installed"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1418
+#: src/tabs/hardware.cpp:1529
 msgid "Install Driver"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1419
+#: src/tabs/hardware.cpp:1530
 msgid "Not Installed"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1438
+#: src/tabs/hardware.cpp:1549
 msgid "Administrative privileges are required on the system to enable this."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1467
+#: src/tabs/hardware.cpp:1578
 msgid "Option is unavailable as another application have already installed a copy of the driver."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1478
+#: src/tabs/hardware.cpp:1589
 msgid "An older version of the driver is installed."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1493
+#: src/tabs/hardware.cpp:1604
 msgid "Vulkan Layer Management"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1504
+#: src/tabs/hardware.cpp:1615
 msgid "The Vulkan API includes support for defining third-party layers that can be implicitly or explicitly loaded by applications. These third-party layers has been known to cause compatibility issues with other third-party injectors and tools such as Special K, and might therefor be of interest to disable. Note that any change made below will affect all apps/games on the system!"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1514
-#: src/tabs/hardware.cpp:1523
+#: src/tabs/hardware.cpp:1625
+#: src/tabs/hardware.cpp:1634
 msgid "Implicit layers are automatically enabled in any running games/apps."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1520
-#: src/tabs/hardware.cpp:1524
+#: src/tabs/hardware.cpp:1631
+#: src/tabs/hardware.cpp:1635
 msgid "Explicit layers are only enabled if the game/app requires it."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1523
+#: src/tabs/hardware.cpp:1634
 msgid "Implicit Vulkan Layers"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1524
+#: src/tabs/hardware.cpp:1635
 msgid "Explicit Vulkan Layers"
 msgstr ""
 
-#: src/tabs/hardware.cpp:1565
+#: src/tabs/hardware.cpp:1676
 msgid "This layer has known compatibility issues with Special K and may cause issues."
 msgstr ""
 
-#: src/tabs/hardware.cpp:1584
+#: src/tabs/hardware.cpp:1695
 msgid "No layer of this kind was found."
 msgstr ""
 

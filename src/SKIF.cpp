@@ -182,7 +182,8 @@ bool         GOGGalaxy_Installed   = false;
 
 bool     RepopulateGames           = false,
          RefreshHardwareTab        = false,
-         RefreshSettingsTab        = false;
+         RefreshSettingsTab        = false,
+         SKIF_DisplaysOff          = false;
 uint32_t SelectNewSKIFGame         = 0;
 
 bool  HoverTipActive               = false;
@@ -2482,6 +2483,11 @@ wWinMain ( _In_     HINSTANCE hInstance,
                    nullptr, nullptr,
         wcNotify.hInstance, nullptr
     );
+
+  // Windows does not report MPO support for displays that are turned off, so keep track of that (see WM_POWERBROADCAST).
+  //   The current state is sent on registration.
+  HPOWERNOTIFY hDisplayPowerNotify =
+    RegisterPowerSettingNotification (SKIF_Notify_hWnd, &GUID_CONSOLE_DISPLAY_STATE, DEVICE_NOTIFY_WINDOW_HANDLE);
 
   hIcon = LoadIcon (hModSKIF, MAKEINTRESOURCE (IDI_SKIF));
 
@@ -5064,6 +5070,8 @@ wWinMain ( _In_     HINSTANCE hInstance,
   PLOG_INFO << "Destroying notification icon...";
   _gamepad.UnregisterDevNotification ( );
   SKIF_Shell_DeleteNotifyIcon ( );
+  if (hDisplayPowerNotify != NULL)
+    UnregisterPowerSettingNotification (hDisplayPowerNotify);
   DestroyWindow             (SKIF_Notify_hWnd);
 
   PLOG_INFO << "Destroying ImGui context...";
@@ -5667,6 +5675,19 @@ SKIF_WndProc (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
       break;
 
     case WM_POWERBROADCAST:
+      if (wParam == PBT_POWERSETTINGCHANGE && lParam != 0)
+      {
+        auto setting = reinterpret_cast<const POWERBROADCAST_SETTING*> (lParam);
+
+        // 0 = off, 1 = on, 2 = dimmed
+        if (IsEqualGUID (setting->PowerSetting, GUID_CONSOLE_DISPLAY_STATE) && setting->DataLength >= sizeof (DWORD))
+        {
+          DWORD state = 1;
+          memcpy (&state, setting->Data, sizeof (state));
+          SKIF_DisplaysOff = (state == 0);
+        }
+      }
+
       if (wParam == PBT_APMSUSPEND)
       {
         // The system allows approximately two seconds for an application to handle this notification.

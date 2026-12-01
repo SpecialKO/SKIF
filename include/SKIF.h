@@ -184,6 +184,7 @@ extern std::atomic<bool>
                    SKIF_D3D11_FlushPending; // A D3D11 resource was released (any thread): flush before SKIF sleeps, so its memory is reclaimed (SKIF.cpp)
 extern bool        RepopulateGames;
 extern bool        RefreshHardwareTab;
+extern bool        SKIF_DisplaysOff; // The displays are turned off to save power (SKIF.cpp)
 extern bool        RefreshSettingsTab;
 
 // Shell (SKIF.cpp)
