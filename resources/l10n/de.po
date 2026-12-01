@@ -946,7 +946,7 @@ msgstr "Keine"
 
 #: src/tabs/hardware.cpp
 msgid "The displays were turned off to save power when this was checked."
-msgstr "Die Anzeigen waren bei der Prüfung ausgeschaltet, um Energie zu sparen."
+msgstr "Bei der Prüfung waren die Bildschirme ausgeschaltet, um Energie zu sparen."
 
 #: src/tabs/hardware.cpp
 msgid "MPOs are disabled through the registry."
@@ -954,7 +954,7 @@ msgstr "MPOs sind über die Registrierung deaktiviert."
 
 #: src/tabs/hardware.cpp
 msgid "The display driver does not offer MPOs on this display in the current configuration."
-msgstr "Der Grafiktreiber bietet auf dieser Anzeige mit der aktuellen Konfiguration keine MPOs an."
+msgstr "Der Grafiktreiber bietet auf diesem Bildschirm mit der aktuellen Konfiguration keine MPOs an."
 
 #: src/tabs/hardware.cpp:1138
 msgid "Disabled through the registry! Click to reset."
