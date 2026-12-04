@@ -2490,6 +2490,9 @@ wWinMain ( _In_     HINSTANCE hInstance,
   HPOWERNOTIFY hDisplayPowerNotify =
     RegisterPowerSettingNotification (SKIF_Notify_hWnd, &GUID_CONSOLE_DISPLAY_STATE, DEVICE_NOTIFY_WINDOW_HANDLE);
 
+  // Watches on network folders that could not be set up are tried again when the network changes
+  SKIF_Util_RegisterNetworkEvents ( );
+
   hIcon = LoadIcon (hModSKIF, MAKEINTRESOURCE (IDI_SKIF));
 
   // The notify window has been created but not displayed.
@@ -3462,7 +3465,12 @@ wWinMain ( _In_     HINSTANCE hInstance,
       if (hotkeyCtrlR || hotkeyF5)
       {
         if (SKIF_Tab_Selected == UITab_Library)
+        {
           RepopulateGames   = true;
+
+          // Also network drives that could not be reached (e.g. a Steam library on a NAS that was off)
+          SKIF_Util_RetryNetworkPaths ( );
+        }
 
         if (SKIF_Tab_Selected == UITab_Hardware)
           RefreshHardwareTab = true;
@@ -5054,6 +5062,7 @@ wWinMain ( _In_     HINSTANCE hInstance,
     }
   }
 
+  SKIF_Util_UnregisterNetworkEvents   ( );
   SKIF_Util_UnregisterHotKeySVCTemp   ( );
   SKIF_Util_UnregisterHotKeyHDRToggle ( );
   //SKIF_Util_SetEffectivePowerModeNotifications (false); // (this serves no purpose yet)
@@ -5554,6 +5563,16 @@ SKIF_WndProc (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
         case DBT_DEVICEARRIVAL:
         case DBT_DEVICEREMOVECOMPLETE:
         {
+          // A network drive was connected (broadcast to all top-level windows): watches on network folders that
+          //   could not be set up are tried again (see SKIF_Util_RetryNetworkPaths)
+          if (wParam == DBT_DEVICEARRIVAL && lParam != 0 &&
+              ((DEV_BROADCAST_HDR *)lParam)->dbch_devicetype == DBT_DEVTYP_VOLUME &&
+              ((DEV_BROADCAST_VOLUME *)lParam)->dbcv_flags & DBTF_NET)
+          {
+            PLOG_VERBOSE << "A network drive was connected; network folders that could not be reached are tried again.";
+            SKIF_Util_RetryNetworkPaths ( );
+          }
+
           // Only process these if controller support is enabled
           if (_registry.bControllers)
           {

@@ -2144,7 +2144,12 @@ DrawEmptySpaceMenu (bool showClearBtn)
     ImGui::Separator      ( );
 
     if (SKIF_ImGui_MenuItemEx2 (L_("Refresh"), ICON_FA_ROTATE_RIGHT, ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_Info)))
+    {
       RepopulateGames = true;
+
+      // Also network drives that could not be reached (e.g. a Steam library on a NAS that was off)
+      SKIF_Util_RetryNetworkPaths ( );
+    }
 
     ImGui::PopStyleColor  ( );
     ImGui::EndPopup       ( );

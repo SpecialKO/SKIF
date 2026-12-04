@@ -1054,6 +1054,40 @@ namespace
     }
   }
 
+  // Whether a file (or with folder, a folder) exists. A path on a network drive is not checked if the game is installed
+  //   on a local drive, as it is then a leftover of another install (Far Cry 3 Blood Dragon: the registry's InstallDir of
+  //     a Steam install on a NAS), nor if its server could not be reached recently: checking it waits for the connection
+  //       to time out (~20 seconds) while the server cannot be reached.
+  bool
+  SKIF_Ubisoft_PathExists (const std::wstring& path, const std::wstring& install_dir, bool folder = false)
+  {
+    if (path.empty ( ))
+      return false;
+
+    const bool network = SKIF_Util_IsNetworkPath (path);
+
+    if (network && ! SKIF_Util_IsNetworkPath (install_dir))
+    {
+      PLOG_VERBOSE << "Ubisoft Connect: not checking " << path << ", as it is on a network drive while the game is installed on a local drive (" << install_dir << ")";
+      return false;
+    }
+
+    if (network && SKIF_Util_IsNetworkPathUnreachable (path))
+      return false;
+
+    const unsigned int generation = (network) ? SKIF_Util_GetNetworkRetryGeneration ( ) : 0;
+    const DWORD        attributes = GetFileAttributesW (path.c_str ( ));
+    const DWORD        error      = (attributes == INVALID_FILE_ATTRIBUTES) ? GetLastError ( ) : ERROR_SUCCESS;
+
+    if (network)
+      SKIF_Util_ReportNetworkPath (path, error, generation);
+
+    if (attributes == INVALID_FILE_ATTRIBUTES)
+      return false;
+
+    return (! folder || (attributes & FILE_ATTRIBUTE_DIRECTORY) != 0);
+  }
+
   // The YAML configuration of an installed product ("" if unknown): its own, else one borrowed from another product whose
   //   game executable is in the install folder (see SKIF_Ubisoft_SelectBorrowedConfiguration). Re-reads the file if it
   //   changed. Any thread.
@@ -1088,7 +1122,7 @@ namespace
       [&](const std::string& relative) -> bool
       {
         std::wstring path = SKIF_Ubisoft_CombinePath (installDir, SK_UTF8ToWideChar (relative));
-        return (! path.empty ( ) && PathFileExistsW (path.c_str ( )));
+        return SKIF_Ubisoft_PathExists (path, installDir);
       });
 
     it = (id != 0) ? cache.products.find (id) : cache.products.end ( );
@@ -1162,7 +1196,7 @@ namespace
   SKIF_Ubisoft_IsDownloading (const std::wstring& install_dir, uint32_t productID)
   {
     return (! install_dir.empty ( ) && productID != 0 &&
-            PathIsDirectoryW ((install_dir + LR"(\uplay_download\)" + std::to_wstring (productID)).c_str ( )));
+            SKIF_Ubisoft_PathExists (install_dir + LR"(\uplay_download\)" + std::to_wstring (productID), install_dir, true));
   }
 
   // The current values of the registry references a product's executables are read from (path: register:,
@@ -1363,22 +1397,22 @@ SKIF_Ubisoft_GetInstalledAppIDs (app_list_t *apps)
 
     // Ubisoft games bought on Steam or Epic are listed by those scans
     if (StrStrIW (install.install_dir.c_str ( ), LR"(\steamapps\)") != nullptr ||
-        PathIsDirectoryW ((install.install_dir + LR"(\.egstore)").c_str ( )))
+        SKIF_Ubisoft_PathExists (install.install_dir + LR"(\.egstore)", install.install_dir, true))
     {
       PLOG_VERBOSE << "Ubisoft Connect product " << productID << " is a Steam or Epic install; skipping...";
       continue;
     }
 
-    if (! PathIsDirectoryW (install.install_dir.c_str ( )))
+    if (! SKIF_Ubisoft_PathExists (install.install_dir, install.install_dir, true))
     {
-      PLOG_WARNING << "The install folder of Ubisoft Connect product " << productID << " does not exist (" << install.install_dir << "); skipping...";
+      PLOG_WARNING << "The install folder of Ubisoft Connect product " << productID << " does not exist or cannot be reached (" << install.install_dir << "); skipping...";
       continue;
     }
 
     // The uninstall entry: the name (not always a proper title, read above) and the client's icon for the game
     std::wstring displayIcon  = SKIF_Ubisoft_NormalizePath (SKIF_Ubisoft_GetRegString32 (uninstallKey, L"DisplayIcon"));
 
-    if (! SKIF_Ubisoft_HasExtension (displayIcon, L".ico") || ! PathFileExistsW (displayIcon.c_str ( )))
+    if (! SKIF_Ubisoft_HasExtension (displayIcon, L".ico") || ! SKIF_Ubisoft_PathExists (displayIcon, install.install_dir))
       displayIcon.clear ( );
 
     // The product's configuration (resolved above)
@@ -1462,7 +1496,7 @@ SKIF_Ubisoft_GetInstalledAppIDs (app_list_t *apps)
           workingDir = SKIF_Ubisoft_CombinePath (workingDir, SK_UTF8ToWideChar (exe.working_append));
       }
 
-      if (workingDir.empty ( ) || ! PathIsDirectoryW (workingDir.c_str ( )))
+      if (workingDir.empty ( ) || ! SKIF_Ubisoft_PathExists (workingDir, install.install_dir, true))
         workingDir = install.install_dir;
 
       // The executable: relative to the install folder, or read from the registry (written by the game's installer)
@@ -1475,11 +1509,11 @@ SKIF_Ubisoft_GetInstalledAppIDs (app_list_t *apps)
         exePath = SKIF_Ubisoft_CombinePath (install.install_dir, relative);
 
         // Relative to the working folder instead, if only found there
-        if (! PathFileExistsW (exePath.c_str ( )) && _wcsicmp (workingDir.c_str ( ), install.install_dir.c_str ( )) != 0)
+        if (! SKIF_Ubisoft_PathExists (exePath, install.install_dir) && _wcsicmp (workingDir.c_str ( ), install.install_dir.c_str ( )) != 0)
         {
           std::wstring candidate = SKIF_Ubisoft_CombinePath (workingDir, relative);
 
-          if (PathFileExistsW (candidate.c_str ( )))
+          if (SKIF_Ubisoft_PathExists (candidate, install.install_dir))
             exePath = candidate;
         }
       }
@@ -1494,7 +1528,7 @@ SKIF_Ubisoft_GetInstalledAppIDs (app_list_t *apps)
         std::wstring updater = (! value.empty ( ) || exe.updater.empty ( )) ? L""
                              : SKIF_Ubisoft_CombinePath (workingDir, SK_UTF8ToWideChar (exe.updater));
 
-        if (! updater.empty ( ) && PathFileExistsW (updater.c_str ( )))
+        if (! updater.empty ( ) && SKIF_Ubisoft_PathExists (updater, install.install_dir))
         {
           PLOG_VERBOSE << "Ubisoft Connect product " << productID << ": the executable's registry value is missing (" << SK_UTF8ToWideChar (exe.path_register)
                        << "), it is written on the first launch through the client; using its updater: " << updater;
@@ -1530,7 +1564,7 @@ SKIF_Ubisoft_GetInstalledAppIDs (app_list_t *apps)
         continue;
       }
 
-      if (! PathFileExistsW (exePath.c_str ( )))
+      if (! SKIF_Ubisoft_PathExists (exePath, install.install_dir))
       {
         if (! checkedMain)
         {

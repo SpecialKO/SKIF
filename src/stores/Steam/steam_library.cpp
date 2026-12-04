@@ -34,6 +34,7 @@
 #include <regex>
 #include <mutex>
 #include <unordered_map>
+#include <unordered_set>
 #include <condition_variable>
 #include <deque>
 #include <thread>
@@ -87,6 +88,12 @@ struct {
   int                 count    = 0;
   wchar_t             path [MAX_PATH + 2] = { };
   UINT_PTR            timer;
+
+  // A library on a network drive (e.g. a NAS) is listed on a thread of its own (see _ScanNetworkLibraryAsync), as
+  //   listing it while its server cannot be reached waits for the connection to time out (~20 seconds)
+  bool                network         = false;
+  bool                network_fresh   = false; // Listed by that thread, which asked for the library to be refreshed
+  std::atomic <bool>  network_scanning = false;
 } static steam_libraries[MAX_STEAM_LIBRARIES];
 
 // Helper function used to perform a case insensitive search of tyti::vdf::objects
@@ -287,14 +294,20 @@ namespace
   // A library (its steamapps folder): its manifests, added to the library's VFS as SK_VFS_ScanTree ( ) does, and the
   //   size and time of each from the same listing (for the cache). Replaces what was listed for the library before.
   //     Returns how many manifests it has.
-  int
-  _ScanManifests (SK_VirtualFS::vfsNode* pVFSRoot, const wchar_t* steamapps)
+  // The manifests of a library as listed (only file system calls, so it can run on any thread)
+  struct manifest_listing_s {
+    std::vector <std::wstring>                          files;   // File names
+    std::unordered_map <std::wstring, manifest_stamp_s> stamps;  // Full path (lowercase): size and time
+    DWORD                                               error  = ERROR_SUCCESS; // Why the folder could not be listed
+  };
+
+  manifest_listing_s
+  _ListManifests (const wchar_t* steamapps)
   {
     const std::wstring folder = steamapps;
     const std::wstring prefix = SKIF_Util_ToLowerW (folder) + L"\\";
 
-    std::unordered_map <std::wstring, manifest_stamp_s> listed;
-    int                                                 found = 0;
+    manifest_listing_s listing;
 
     WIN32_FIND_DATAW ffd   = { };
     HANDLE           hFind = FindFirstFileExW ((folder + LR"(\appmanifest_*.acf)").c_str ( ), FindExInfoBasic, &ffd,
@@ -302,25 +315,44 @@ namespace
 
     if (hFind != INVALID_HANDLE_VALUE)
     {
-      // As SK_VFS_ScanTree ( ): the folder (by its full path) under the root, the manifests in it
-      SK_VirtualFS::vfsNode* pFolder = pVFSRoot->addDirectory (steamapps);
-
       do
       {
         if (ffd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
           continue;
 
-        pFolder->addFile (ffd.cFileName);
-        ++found;
+        listing.files.emplace_back (ffd.cFileName);
 
         manifest_stamp_s stamp;
         stamp.size = (static_cast <uint64_t> (ffd.nFileSizeHigh)                 << 32) | ffd.nFileSizeLow;
         stamp.time = (static_cast <uint64_t> (ffd.ftLastWriteTime.dwHighDateTime) << 32) | ffd.ftLastWriteTime.dwLowDateTime;
 
-        listed.emplace (prefix + SKIF_Util_ToLowerW (ffd.cFileName), stamp);
+        listing.stamps.emplace (prefix + SKIF_Util_ToLowerW (ffd.cFileName), stamp);
       } while (FindNextFileW (hFind, &ffd));
 
       FindClose (hFind);
+    }
+
+    // No manifests (ERROR_FILE_NOT_FOUND) is not an error
+    else if (DWORD error = GetLastError ( ); error != ERROR_FILE_NOT_FOUND)
+      listing.error = error;
+
+    return listing;
+  }
+
+  // Adds a listing to the library's VFS as SK_VFS_ScanTree ( ) does, and the size and time of each manifest (for the
+  //   cache), replacing what was listed for the library before. Returns how many manifests it has.
+  int
+  _ApplyManifests (SK_VirtualFS::vfsNode* pVFSRoot, const wchar_t* steamapps, manifest_listing_s& listing)
+  {
+    const std::wstring prefix = SKIF_Util_ToLowerW (std::wstring (steamapps)) + L"\\";
+
+    if (! listing.files.empty ( ))
+    {
+      // As SK_VFS_ScanTree ( ): the folder (by its full path) under the root, the manifests in it
+      SK_VirtualFS::vfsNode* pFolder = pVFSRoot->addDirectory (steamapps);
+
+      for (const auto& file : listing.files)
+        pFolder->addFile (file.c_str ( ));
     }
 
     std::scoped_lock lock (s_manifestMutex);
@@ -328,9 +360,17 @@ namespace
     for (auto it = s_manifestStamps.begin ( ); it != s_manifestStamps.end ( ); )
       it = (it->first.starts_with (prefix)) ? s_manifestStamps.erase (it) : std::next (it);
 
-    s_manifestStamps.merge (listed);
+    s_manifestStamps.merge (listing.stamps);
 
-    return found;
+    return static_cast <int> (listing.files.size ( ));
+  }
+
+  int
+  _ScanManifests (SK_VirtualFS::vfsNode* pVFSRoot, const wchar_t* steamapps)
+  {
+    manifest_listing_s listing = _ListManifests (steamapps);
+
+    return _ApplyManifests (pVFSRoot, steamapps, listing);
   }
 
   // The cached contents of a manifest, if it is unchanged since it was cached
@@ -399,10 +439,22 @@ SKIF_Steam_SaveManifestCache (void)
   if (s_manifestStamps.empty ( ) || ! s_manifestCacheLoaded)
     return;
 
+  // The folders that were listed. A library on a network drive that could not be listed (its server could not be
+  //   reached, or it is still being listed, see _ScanNetworkLibraryAsync) keeps its manifests for when it can be.
+  std::unordered_set <std::wstring_view> listedFolders;
+
+  for (const auto& [key, stamp] : s_manifestStamps)
+    listedFolders.insert (std::wstring_view (key).substr (0, key.rfind (L'\\')));
+
+  auto _IsUnlistedNetworkFolder = [&](const std::wstring& key) -> bool
+  {
+    return (listedFolders.count (std::wstring_view (key).substr (0, key.rfind (L'\\'))) == 0 && SKIF_Util_IsNetworkPath (key));
+  };
+
   // Manifests that are gone (e.g. uninstalled games) are dropped
   for (auto it = s_manifestCache.begin ( ); it != s_manifestCache.end ( ); )
   {
-    if (s_manifestStamps.count (it->first) == 0)
+    if (s_manifestStamps.count (it->first) == 0 && ! _IsUnlistedNetworkFolder (it->first))
     {
       it = s_manifestCache.erase (it);
       s_manifestCacheDirty = true;
@@ -1466,6 +1518,102 @@ SK_UseManifestToGetDepotManifest (app_record_steam_s *app, DepotId_t depot)
   return 0;
 }
 
+// Lists a Steam library on a network drive on a thread of its own: while its server cannot be reached, listing it waits
+//   for the connection to time out (~20 seconds), which would hold up the games of every other library. Until it is
+//     done, the library keeps what was listed before (nothing, the first time). Once done, the library is refreshed if
+//       its number of manifests changed. Called with VFSManifestSection held.
+static void
+_ScanNetworkLibraryAsync (int idx)
+{
+  auto& library = steam_libraries [idx];
+
+  if (library.network_scanning.exchange (true))
+    return;
+
+  try
+  {
+    std::thread ([idx, path = std::wstring (library.path), generation = SKIF_Util_GetNetworkRetryGeneration ( )]
+    {
+      SKIF_Util_SetThreadDescription (GetCurrentThread ( ), L"SKIF_SteamNetworkLibrary");
+
+      const DWORD dwStart = SKIF_Util_timeGetTime1 ( );
+
+      manifest_listing_s listing     = _ListManifests (path.c_str ( ));
+      const bool         unreachable = SKIF_Util_IsNetworkError (listing.error);
+
+      SKIF_Util_ReportNetworkPath (path, listing.error, generation);
+
+      if (unreachable)
+        PLOG_VERBOSE << "Could not list the Steam library " << path << " on a network drive (after " << (SKIF_Util_timeGetTime1 ( ) - dwStart) << " ms); its games are left out.";
+      else
+        PLOG_VERBOSE << "Listed the Steam library " << path << " on a network drive: " << listing.files.size ( ) << " manifests in " << (SKIF_Util_timeGetTime1 ( ) - dwStart) << " ms.";
+
+      bool changed = false;
+
+      EnterCriticalSection (&VFSManifestSection);
+      {
+        auto& lib = steam_libraries [idx];
+
+        const int prevCount = lib.count;
+
+        lib.manifest_vfs.clear ( );
+
+        // Unreachable: its games are left out, but the size and time of its manifests are kept, so the cached manifests
+        //   are still used once it can be reached again (see SKIF_Steam_SaveManifestCache)
+        lib.count         = (unreachable) ? 0 : _ApplyManifests (lib.manifest_vfs, path.c_str ( ), listing);
+        changed           = (lib.count != prevCount);
+        lib.network_fresh = changed; // The refresh below uses this listing instead of listing it again
+      }
+      LeaveCriticalSection (&VFSManifestSection);
+
+      steam_libraries [idx].network_scanning.store (false);
+
+      extern HWND SKIF_Notify_hWnd;
+
+      if (changed && SKIF_Notify_hWnd != NULL)
+        PostMessage (SKIF_Notify_hWnd, WM_SKIF_REFRESHGAMES, 0x0, 0x0);
+    }).detach ( );
+  }
+
+  catch (const std::exception&)
+  {
+    PLOG_ERROR << "Could not start a thread to list the Steam library " << library.path;
+
+    library.network_scanning.store (false);
+  }
+}
+
+// Lists a library: a local one right away, one on a network drive on a thread of its own (see _ScanNetworkLibraryAsync),
+//   unless its server could not be reached recently. Called with VFSManifestSection held.
+static void
+_ScanLibrary (int idx)
+{
+  auto& library = steam_libraries [idx];
+
+  if (! library.network)
+  {
+    library.manifest_vfs.clear ( );
+
+    // Also the size and time of each manifest for the cache
+    library.count =
+      _ScanManifests (library.manifest_vfs, library.path);
+  }
+
+  // Just listed by its thread, which asked for this refresh
+  else if (std::exchange (library.network_fresh, false))
+    ;
+
+  // Its games are left out until a retry is asked for (see SKIF_Util_RetryNetworkPaths)
+  else if (SKIF_Util_IsNetworkPathUnreachable (library.path))
+  {
+    library.manifest_vfs.clear ( );
+    library.count = 0;
+  }
+
+  else
+    _ScanNetworkLibraryAsync (idx);
+}
+
 bool
 SKIF_Steam_areLibrariesSignaled (void)
 {
@@ -1503,7 +1651,8 @@ SKIF_Steam_areLibrariesSignaled (void)
                     LR"(%s\steamapps)",
                 (wchar_t *)steam_lib_paths [i] );
 
-      library.timer = static_cast <UINT_PTR>(1983 + i); // 1983-1999
+      library.timer   = static_cast <UINT_PTR>(1983 + i); // 1983-1999
+      library.network = SKIF_Util_IsNetworkPath (library.path);
     }
 
     bool countFiles = (library.frame_last_scanned == 0);
@@ -1525,7 +1674,16 @@ SKIF_Steam_areLibrariesSignaled (void)
       countFiles = true;
     }
 
-    if (countFiles)
+    // A library on a network drive is listed on a thread of its own, which refreshes the library itself if needed
+    if (countFiles && library.network)
+    {
+      library.frame_last_scanned = SKIF_FrameCount.load();
+
+      if (! SKIF_Util_IsNetworkPathUnreachable (library.path))
+        _ScanNetworkLibraryAsync (i);
+    }
+
+    else if (countFiles)
     {
       library.frame_last_scanned = SKIF_FrameCount.load();
 
@@ -1585,7 +1743,8 @@ SKIF_SteamInt_DiscoverInstalledApps (void)
                       LR"(%s\steamapps)",
                   (wchar_t *)steam_lib_paths [i] );
 
-        library.timer = static_cast <UINT_PTR>(1983 + i); // 1983-1999
+        library.timer   = static_cast <UINT_PTR>(1983 + i); // 1983-1999
+        library.network = SKIF_Util_IsNetworkPath (library.path);
       }
 
       // Scan the folder if we haven't already done so during this frame
@@ -1593,13 +1752,10 @@ SKIF_SteamInt_DiscoverInstalledApps (void)
       {
         library.frame_last_scanned    = frame_count_;
 
-        // Clear out any existing paths
-        library.manifest_vfs.clear();
-
         // The same listing also gives the size and time of each manifest, so unchanged ones come from the cache (see
-        //   SKIF_Steam_SaveManifestCache)
-        library.count =
-          _ScanManifests (library.manifest_vfs, library.path);
+        //   SKIF_Steam_SaveManifestCache). One on a network drive is listed on a thread of its own: its games are added
+        //     once it is done, so the games of the other libraries are not held up (see _ScanNetworkLibraryAsync)
+        _ScanLibrary (i);
       }
 
       SK_VirtualFS::vfsNode* pFolder =

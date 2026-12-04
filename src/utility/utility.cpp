@@ -37,6 +37,7 @@
 #pragma comment(lib, "wininet.lib")
 
 #include <processthreadsapi.h>
+#include <thread>
 #include <vector>
 #include <stdexcept>
 
@@ -6409,6 +6410,367 @@ SKIF_Util_RemoveWatchHandle (HANDLE handle, UITab waitTab)
     _Remove (vWatchHandles[waitTab]);
 }
 
+// Network paths
+
+// Bumped whenever network paths that could not be reached should be tried again (see SKIF_Util_RetryNetworkPaths)
+static std::atomic <unsigned int> SKIF_NetworkRetryGeneration { 1 };
+
+// Servers that could not be reached: "S:" (a mapped drive) or "\\server" (lowercase), with the retry generation as of
+//   the access that failed
+static std::mutex                                     SKIF_NetworkServersMutex;
+static std::unordered_map <std::wstring, unsigned int> SKIF_UnreachableNetworkServers;
+
+void
+SKIF_Util_RetryNetworkPaths (void)
+{
+  SKIF_NetworkRetryGeneration.fetch_add (1);
+}
+
+unsigned int
+SKIF_Util_GetNetworkRetryGeneration (void)
+{
+  return SKIF_NetworkRetryGeneration.load ( );
+}
+
+bool
+SKIF_Util_IsNetworkError (DWORD error)
+{
+  switch (error)
+  {
+    case ERROR_REM_NOT_LIST:         // 51
+    case ERROR_BAD_NETPATH:          // 53
+    case ERROR_NETWORK_BUSY:         // 54
+    case ERROR_DEV_NOT_EXIST:        // 55
+    case ERROR_UNEXP_NET_ERR:        // 59
+    case ERROR_NETNAME_DELETED:      // 64
+    case ERROR_BAD_NET_NAME:         // 67
+    case ERROR_SEM_TIMEOUT:          // 121
+    case ERROR_CONNECTION_UNAVAIL:   // 1201
+    case ERROR_NO_NET_OR_BAD_PATH:   // 1203
+    case ERROR_NO_NETWORK:           // 1222
+    case ERROR_CONNECTION_REFUSED:   // 1225
+    case ERROR_NETWORK_UNREACHABLE:  // 1231
+    case ERROR_HOST_UNREACHABLE:     // 1232
+    case ERROR_PROTOCOL_UNREACHABLE: // 1233
+    case ERROR_PORT_UNREACHABLE:     // 1234
+    case ERROR_HOST_DOWN:            // 1256
+    case ERROR_NOT_CONNECTED:        // 2250
+      return true;
+  }
+
+  return false;
+}
+
+// The server of a network path: "S:" for a mapped drive, "\\server" for a UNC path; empty for a local path.
+//   GetDriveType ( ) does not contact the server, so this is fast (also for a disconnected drive).
+static std::wstring
+SKIF_UtilInt_GetNetworkServer (std::wstring_view path)
+{
+  // \\server\share, \\?\UNC\server\share, \??\UNC\server\share: the server's name, lowercase
+  auto _Server = [](std::wstring_view rest) -> std::wstring
+  {
+    rest = rest.substr (0, rest.find_first_of (LR"(\/)"));
+
+    return (rest.empty ( )) ? L"" : L"\\\\" + SKIF_Util_ToLowerW (std::wstring (rest));
+  };
+
+  if (path.starts_with (LR"(\\?\UNC\)") || path.starts_with (LR"(\??\UNC\)"))
+    return _Server (path.substr (8));
+
+  // \\?\C:\..., \\.\C:\..., \??\C:\... (\\?\Volume{GUID}\ and \\.\ devices are local, as they have no drive letter)
+  if (path.starts_with (LR"(\\?\)") || path.starts_with (LR"(\\.\)") || path.starts_with (LR"(\??\)"))
+    path.remove_prefix (4);
+
+  else if (path.starts_with (LR"(\\)"))
+    return _Server (path.substr (2));
+
+  // A drive letter (also a disconnected network drive)
+  if (path.size ( ) >= 2 && path [1] == L':' && std::iswalpha (path [0]))
+  {
+    const wchar_t root [] = { path [0], L':', L'\\', L'\0' };
+
+    if (GetDriveTypeW (root) == DRIVE_REMOTE)
+      return { static_cast <wchar_t> (std::towupper (path [0])), L':' };
+  }
+
+  // A local or relative path
+  return L"";
+}
+
+bool
+SKIF_Util_IsNetworkPath (std::wstring_view path)
+{
+  return ! SKIF_UtilInt_GetNetworkServer (path).empty ( );
+}
+
+bool
+SKIF_Util_IsNetworkPathUnreachable (std::wstring_view path)
+{
+  const std::wstring server = SKIF_UtilInt_GetNetworkServer (path);
+
+  if (server.empty ( ))
+    return false;
+
+  std::scoped_lock lock (SKIF_NetworkServersMutex);
+
+  auto it = SKIF_UnreachableNetworkServers.find (server);
+
+  return (it != SKIF_UnreachableNetworkServers.end ( ) && it->second == SKIF_NetworkRetryGeneration.load ( ));
+}
+
+void
+SKIF_Util_ReportNetworkPath (std::wstring_view path, DWORD error, unsigned int generation)
+{
+  const std::wstring server = SKIF_UtilInt_GetNetworkServer (path);
+
+  if (server.empty ( ) || (error != ERROR_SUCCESS && ! SKIF_Util_IsNetworkError (error)))
+    return;
+
+  std::scoped_lock lock (SKIF_NetworkServersMutex);
+
+  if (error == ERROR_SUCCESS)
+  {
+    if (SKIF_UnreachableNetworkServers.erase (server) > 0)
+      PLOG_INFO << "The network drive " << server << " can be reached again.";
+  }
+
+  else
+  {
+    auto [it, added] = SKIF_UnreachableNetworkServers.insert_or_assign (server, generation);
+
+    PLOG_WARNING_IF (added) << "The network drive " << server << " could not be reached (" << SKIF_Util_GetErrorAsWStr (error, NULL)
+                            << "). Its folders are skipped until a network drive is connected, the network changes, or the library is refreshed.";
+  }
+}
+
+// Network changes, from iphlpapi.dll. Loaded dynamically: its headers clash with the winsock declarations Windows.h
+//   pulls in, and NotifyNetworkConnectivityHintChange ( ) requires Windows 10 2004 (otherwise NotifyUnicastIpAddressChange)
+
+struct SKIF_NL_NETWORK_CONNECTIVITY_HINT { // NL_NETWORK_CONNECTIVITY_HINT
+  int     ConnectivityLevel;               //   NL_NETWORK_CONNECTIVITY_LEVEL_HINT
+  int     ConnectivityCost;                //   NL_NETWORK_CONNECTIVITY_COST_HINT
+  BOOLEAN ApproachingDataLimit;
+  BOOLEAN OverDataLimit;
+  BOOLEAN Roaming;
+};
+
+using NotifyNetworkConnectivityHintChange_pfn = DWORD (WINAPI *)(void (WINAPI *)(PVOID, SKIF_NL_NETWORK_CONNECTIVITY_HINT), PVOID, BOOLEAN, PHANDLE);
+using NotifyUnicastIpAddressChange_pfn        = DWORD (WINAPI *)(USHORT, void (WINAPI *)(PVOID, PVOID, int), PVOID, BOOLEAN, PHANDLE);
+using CancelMibChangeNotify2_pfn              = DWORD (WINAPI *)(HANDLE);
+
+static HMODULE                    SKIF_hModIPHlpAPI          = NULL;
+static HANDLE                     SKIF_hNetworkNotification  = NULL;
+static CancelMibChangeNotify2_pfn SKIF_CancelMibChangeNotify2 = nullptr;
+
+// Called on a thread pool thread
+static void WINAPI
+SKIF_UtilInt_OnConnectivityHintChange (PVOID, SKIF_NL_NETWORK_CONNECTIVITY_HINT hint)
+{
+  // NetworkConnectivityLevelHintLocalAccess (2), ...InternetAccess (3), ...ConstrainedInternetAccess (4)
+  if (hint.ConnectivityLevel >= 2 && hint.ConnectivityLevel <= 4)
+  {
+    PLOG_VERBOSE << "The network connectivity changed (level " << hint.ConnectivityLevel << "); network folders that could not be reached are tried again.";
+    SKIF_Util_RetryNetworkPaths ( );
+  }
+}
+
+// Called on a thread pool thread
+static void WINAPI
+SKIF_UtilInt_OnUnicastIpAddressChange (PVOID, PVOID, int notificationType)
+{
+  // MibAddInstance (1): an IP address was added, e.g. as the network came up
+  if (notificationType == 1)
+  {
+    PLOG_VERBOSE << "An IP address was added; network folders that could not be reached are tried again.";
+    SKIF_Util_RetryNetworkPaths ( );
+  }
+}
+
+bool
+SKIF_Util_RegisterNetworkEvents (void)
+{
+  if (SKIF_hNetworkNotification != NULL)
+    return true;
+
+  if (SKIF_hModIPHlpAPI == NULL)
+      SKIF_hModIPHlpAPI = LoadLibraryExW (L"iphlpapi.dll", NULL, LOAD_LIBRARY_SEARCH_SYSTEM32);
+
+  if (SKIF_hModIPHlpAPI == NULL)
+    return false;
+
+  auto NotifyNetworkConnectivityHintChange = (NotifyNetworkConnectivityHintChange_pfn) GetProcAddress (SKIF_hModIPHlpAPI, "NotifyNetworkConnectivityHintChange");
+  auto NotifyUnicastIpAddressChange        = (NotifyUnicastIpAddressChange_pfn)        GetProcAddress (SKIF_hModIPHlpAPI, "NotifyUnicastIpAddressChange");
+  SKIF_CancelMibChangeNotify2              = (CancelMibChangeNotify2_pfn)              GetProcAddress (SKIF_hModIPHlpAPI, "CancelMibChangeNotify2");
+
+  if (SKIF_CancelMibChangeNotify2 == nullptr)
+    return false;
+
+  DWORD result = ERROR_PROC_NOT_FOUND;
+
+  if (NotifyNetworkConnectivityHintChange != nullptr)
+    result = NotifyNetworkConnectivityHintChange (SKIF_UtilInt_OnConnectivityHintChange, nullptr, FALSE, &SKIF_hNetworkNotification);
+
+  else if (NotifyUnicastIpAddressChange != nullptr)
+    result = NotifyUnicastIpAddressChange (0 /* AF_UNSPEC */, SKIF_UtilInt_OnUnicastIpAddressChange, nullptr, FALSE, &SKIF_hNetworkNotification);
+
+  if (result != NO_ERROR)
+  {
+    PLOG_WARNING << "Could not register for network changes: " << SKIF_Util_GetErrorAsWStr (result);
+    SKIF_hNetworkNotification = NULL;
+    return false;
+  }
+
+  return true;
+}
+
+void
+SKIF_Util_UnregisterNetworkEvents (void)
+{
+  if (SKIF_hNetworkNotification != NULL && SKIF_CancelMibChangeNotify2 != nullptr)
+    SKIF_CancelMibChangeNotify2 (SKIF_hNetworkNotification);
+
+  SKIF_hNetworkNotification = NULL;
+}
+
+// Directory Watch: network paths
+
+struct SKIF_DirectoryWatch::NetworkAttempt
+{
+  std::mutex lock;
+  bool       done      = false;                // The thread has finished (handle is its result)
+  bool       abandoned = false;                // The watch was reset or destroyed: the thread closes the handle itself
+  HANDLE     handle    = INVALID_HANDLE_VALUE;
+};
+
+void
+SKIF_DirectoryWatch::registerNetworkAsync (void) const
+{
+  if (_attempt != nullptr || _path.empty ( ))
+    return;
+
+  const unsigned int generation =
+    SKIF_NetworkRetryGeneration.load ( );
+
+  // Failed, and nothing happened since that could have made the path available again
+  if (_failed && _failedGeneration == generation)
+    return;
+
+  // The generation as of the start, so an event while the attempt is running leads to another one if this one fails
+  _failedGeneration = generation;
+
+  // Its server could not be reached by something else (e.g. the scan of a Steam library on it): no need to wait again
+  if (SKIF_Util_IsNetworkPathUnreachable (_path))
+  {
+    _failed = true;
+    return;
+  }
+
+  auto attempt = std::make_shared <NetworkAttempt> ( );
+
+  try
+  {
+    std::thread ([attempt, path = _path, subtree = _watchSubtree, filter = _notifyFilter, generation]
+    {
+      SKIF_Util_SetThreadDescription (GetCurrentThread ( ), L"SKIF_NetworkWatchWorker");
+
+      const DWORD dwStart = SKIF_Util_timeGetTime1 ( );
+
+      HANDLE handle =
+        FindFirstChangeNotificationW (path.c_str ( ), subtree, filter);
+
+      const DWORD dwError = (handle != INVALID_HANDLE_VALUE) ? ERROR_SUCCESS : GetLastError ( );
+
+      SKIF_Util_ReportNetworkPath (path, dwError, generation);
+
+      if (handle != INVALID_HANDLE_VALUE)
+      {
+        FindNextChangeNotification (handle);
+
+        PLOG_VERBOSE << "Watching the network folder " << path << " (set up in " << (SKIF_Util_timeGetTime1 ( ) - dwStart) << " ms).";
+      }
+
+      else
+        PLOG_WARNING << "Could not watch the network folder " << path << " (after " << (SKIF_Util_timeGetTime1 ( ) - dwStart) << " ms): "
+                     << SKIF_Util_GetErrorAsWStr (dwError) << " It is tried again when a network drive is connected, the network changes, or the library is refreshed.";
+
+      {
+        std::scoped_lock lock (attempt->lock);
+
+        if (! attempt->abandoned)
+        {
+          attempt->handle = std::exchange (handle, INVALID_HANDLE_VALUE);
+          attempt->done   = true;
+        }
+      }
+
+      // The watch is gone
+      if (handle != INVALID_HANDLE_VALUE)
+        FindCloseChangeNotification (handle);
+    }).detach ( );
+  }
+
+  catch (const std::exception&)
+  {
+    PLOG_ERROR << "Could not start a thread to watch the network folder " << _path;
+
+    _failed = true;
+    return;
+  }
+
+  _attempt = std::move (attempt);
+}
+
+void
+SKIF_DirectoryWatch::adoptNetworkResult (void) const
+{
+  if (_attempt == nullptr)
+    return;
+
+  HANDLE handle = INVALID_HANDLE_VALUE;
+
+  {
+    std::scoped_lock lock (_attempt->lock);
+
+    if (! _attempt->done)
+      return;
+
+    handle = std::exchange (_attempt->handle, INVALID_HANDLE_VALUE);
+  }
+
+  _attempt.reset ( );
+
+  if (handle != INVALID_HANDLE_VALUE)
+  {
+    _hChangeNotification = handle;
+    SKIF_Util_AddWatchHandle (_hChangeNotification, _waitTab);
+
+    // Changes may have been missed while the folder could not be watched
+    _restored = _failed;
+    _failed   = false;
+  }
+
+  else
+    _failed   = true;
+}
+
+void
+SKIF_DirectoryWatch::dropBrokenNetworkWatch (void) const
+{
+  const DWORD dwError = GetLastError ( );
+
+  PLOG_WARNING << "The watch on the network folder " << _path << " broke: " << SKIF_Util_GetErrorAsWStr (dwError)
+               << " It is tried again when a network drive is connected, the network changes, or the library is refreshed.";
+
+  SKIF_Util_ReportNetworkPath (_path, dwError, SKIF_NetworkRetryGeneration.load ( ));
+
+  SKIF_Util_RemoveWatchHandle (_hChangeNotification, _waitTab);
+  FindCloseChangeNotification (_hChangeNotification);
+
+  _hChangeNotification = INVALID_HANDLE_VALUE;
+  _failed              = true;
+  _failedGeneration    = SKIF_NetworkRetryGeneration.load ( );
+}
+
 SKIF_DirectoryWatch::SKIF_DirectoryWatch (std::wstring_view wstrPath, UITab waitTab, BOOL bWatchSubtree, DWORD dwNotifyFilter)
 {
   registerNotify (wstrPath, waitTab, bWatchSubtree, dwNotifyFilter);
@@ -6424,7 +6786,12 @@ SKIF_DirectoryWatch::SKIF_DirectoryWatch (SKIF_DirectoryWatch&& other) noexcept
     _waitTab             (std::exchange (other._waitTab,             UITab_None)),
     _path                (std::move     (other._path)),
     _watchSubtree        (other._watchSubtree),
-    _notifyFilter        (other._notifyFilter)
+    _notifyFilter        (other._notifyFilter),
+    _network             (std::exchange (other._network,             false)),
+    _attempt             (std::move     (other._attempt)),
+    _failed              (std::exchange (other._failed,              false)),
+    _failedGeneration    (other._failedGeneration),
+    _restored            (std::exchange (other._restored,            false))
 {
   other._path.clear ();
 }
@@ -6441,6 +6808,11 @@ SKIF_DirectoryWatch& SKIF_DirectoryWatch::operator= (SKIF_DirectoryWatch&& other
     _path                = std::move     (other._path);
     _watchSubtree        = other._watchSubtree;
     _notifyFilter        = other._notifyFilter;
+    _network             = std::exchange (other._network,             false);
+    _attempt             = std::move     (other._attempt);
+    _failed              = std::exchange (other._failed,              false);
+    _failedGeneration    = other._failedGeneration;
+    _restored            = std::exchange (other._restored,            false);
     other._path.clear ();
   }
 
@@ -6485,6 +6857,22 @@ SKIF_DirectoryWatch::isSignaled (void) const
 {
   bool bRet = false;
 
+  if (_network)
+  {
+    // Take over the result of a background attempt, or start one if it failed and a retry was asked for since
+    adoptNetworkResult ( );
+
+    if (_hChangeNotification == INVALID_HANDLE_VALUE)
+    {
+      registerNetworkAsync ( );
+      return false;
+    }
+
+    // Set up again after it failed or broke: changes may have been missed meanwhile
+    if (std::exchange (_restored, false))
+      return true;
+  }
+
   if (_hChangeNotification != INVALID_HANDLE_VALUE)
   {
     bRet =
@@ -6493,9 +6881,13 @@ SKIF_DirectoryWatch::isSignaled (void) const
 
     if (bRet)
     {
-      FindNextChangeNotification (
-        _hChangeNotification
-      );
+      // A watch on a network folder breaks when the connection to the server is lost (its handle is signaled, but it
+      //   cannot be used to wait for further changes). That is not reported as a change, as the folder cannot be read.
+      if (! FindNextChangeNotification (_hChangeNotification) && _network)
+      {
+        dropBrokenNetworkWatch ( );
+        bRet = false;
+      }
     }
   }
 
@@ -6507,7 +6899,11 @@ SKIF_DirectoryWatch::isSignaled (std::wstring_view wstrPath, UITab waitTab, BOOL
 {
   bool bRet = false;
 
-  if (_hChangeNotification != INVALID_HANDLE_VALUE)
+  if (_hChangeNotification != INVALID_HANDLE_VALUE || _attempt != nullptr)
+    bRet = isSignaled ( );
+
+  // A network folder that could not be watched is not tried again every frame, only after a retry was asked for
+  else if (_network && _failed && ! wstrPath.empty ( ) && SKIF_Util_NormalizeFullPath (std::wstring (wstrPath)) == _path)
     bRet = isSignaled ( );
 
   else if (! wstrPath.empty())
@@ -6526,10 +6922,33 @@ SKIF_DirectoryWatch::reset (void)
     FindCloseChangeNotification (_hChangeNotification);
   }
 
+  // A background attempt that is still running closes its handle itself once it finishes
+  if (_attempt != nullptr)
+  {
+    HANDLE handle = INVALID_HANDLE_VALUE;
+
+    {
+      std::scoped_lock lock (_attempt->lock);
+
+      if (_attempt->done)
+        handle = std::exchange (_attempt->handle, INVALID_HANDLE_VALUE);
+      else
+        _attempt->abandoned = true;
+    }
+
+    if (handle != INVALID_HANDLE_VALUE)
+      FindCloseChangeNotification (handle);
+
+    _attempt.reset ( );
+  }
+
   // Reset variables
   _hChangeNotification = INVALID_HANDLE_VALUE;
   _waitTab             = UITab_None;
   _path                = L"";
+  _network             = false;
+  _failed              = false;
+  _restored            = false;
 }
 
 void
@@ -6544,6 +6963,17 @@ SKIF_DirectoryWatch::registerNotify (std::wstring_view wstrPath, UITab waitTab, 
   {
     // Normalize all paths (keeps the leading \\ of UNC paths)
     _path = SKIF_Util_NormalizeFullPath (_path);
+
+    _network  = SKIF_Util_IsNetworkPath (_path);
+    _failed   = false;
+    _restored = false;
+
+    // Opening a folder on a server that cannot be reached blocks until the connection times out (~20 seconds)
+    if (_network)
+    {
+      registerNetworkAsync ( );
+      return;
+    }
 
     _hChangeNotification =
       FindFirstChangeNotificationW (

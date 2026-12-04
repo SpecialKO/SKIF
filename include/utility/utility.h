@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <mutex>
 #include <optional>
+#include <memory>
 #include <Windows.h>
 #include <wtypes.h>
 
@@ -403,6 +404,25 @@ bool         SKIF_Util_CreateShortcut        (LPCWSTR lpszPathLink, LPCWSTR lpsz
 // FILE_NOTIFY_CHANGE_FILE_NAME  - Detects when files has been created, renamed, or deleted
 // FILE_NOTIFY_CHANGE_LAST_WRITE - Detects when processes have finished writing to a file
 
+// Network paths (mapped network drives, also disconnected ones, and UNC paths). Accessing a path on a server that cannot
+//   be reached blocks for as long as the connection takes to time out (~20 seconds), and Windows offers no way to tell
+//     beforehand. So a server that could not be reached is remembered as unreachable, and its paths are not accessed
+//       again until SKIF_Util_RetryNetworkPaths ( ) is called: a network drive was connected, the network changed, or
+//         the user refreshed the library.
+bool         SKIF_Util_IsNetworkPath            (std::wstring_view path); // Does not contact the server
+bool         SKIF_Util_IsNetworkError           (DWORD error);            // The server could not be reached (e.g. ERROR_BAD_NETPATH)
+bool         SKIF_Util_IsNetworkPathUnreachable (std::wstring_view path); // Its server could not be reached, and no retry since
+unsigned int SKIF_Util_GetNetworkRetryGeneration (void);
+// The outcome of accessing a network path: ERROR_SUCCESS (reachable), or the error. generation: when the access started
+//   (SKIF_Util_GetNetworkRetryGeneration), so a retry asked for while it was waiting is not lost
+void         SKIF_Util_ReportNetworkPath        (std::wstring_view path, DWORD error, unsigned int generation);
+void         SKIF_Util_RetryNetworkPaths        (void);
+bool         SKIF_Util_RegisterNetworkEvents    (void);  // Calls SKIF_Util_RetryNetworkPaths ( ) when the network comes up
+void         SKIF_Util_UnregisterNetworkEvents  (void);
+
+// Watches on network paths are set up on a background thread. One that failed, or broke as the server went away, is
+//   only tried again after SKIF_Util_RetryNetworkPaths ( ) was called.
+
 struct SKIF_DirectoryWatch
 {
   SKIF_DirectoryWatch  (void) { };
@@ -437,11 +457,31 @@ private:
                                      BOOL bWatchSubtree  = FALSE,
                                     DWORD dwNotifyFilter = FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_LAST_WRITE);
 
-  HANDLE       _hChangeNotification = INVALID_HANDLE_VALUE; // If the FindFirstChangeNotification function fails, the return value is INVALID_HANDLE_VALUE.
-  UITab        _waitTab             = UITab_None;
-  std::wstring _path                = L"";
-  BOOL         _watchSubtree        = FALSE;
-  DWORD        _notifyFilter        = FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_LAST_WRITE;
+  // Network paths: starts setting the watch up on a background thread, unless an attempt is running, or the last one
+  //   failed and SKIF_Util_RetryNetworkPaths ( ) has not been called since
+  void registerNetworkAsync (void) const;
+  // Takes over the handle of a finished background attempt (main thread)
+  void adoptNetworkResult   (void) const;
+  // Drops the handle of a network watch that broke (the server went away) and waits for a retry
+  void dropBrokenNetworkWatch (void) const;
+
+  // A background attempt to set up a network watch; shared with its thread, which closes the handle itself if the
+  //   watch was reset or destroyed meanwhile
+  struct NetworkAttempt;
+
+  // mutable: the background attempts finish on their own, and are taken over by isSignaled ( ) (const)
+  mutable HANDLE       _hChangeNotification = INVALID_HANDLE_VALUE; // If the FindFirstChangeNotification function fails, the return value is INVALID_HANDLE_VALUE.
+  UITab                _waitTab             = UITab_None;
+  std::wstring         _path                = L"";
+  BOOL                 _watchSubtree        = FALSE;
+  DWORD                _notifyFilter        = FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_LAST_WRITE;
+
+  bool                 _network             = false; // _path is on a network drive or a UNC path
+  mutable std::shared_ptr <NetworkAttempt>
+                       _attempt;                     // The background attempt that is running, if any
+  mutable bool         _failed              = false; // The last attempt failed, or the watch broke
+  mutable unsigned int _failedGeneration    = 0;     // The retry generation at that time (see SKIF_Util_RetryNetworkPaths)
+  mutable bool         _restored            = false; // Set up again after it failed or broke: reported as signaled once
 };
 
 
