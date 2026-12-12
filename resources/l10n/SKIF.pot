@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-12-17 19:09+0100\n"
+"POT-Creation-Date: 2026-12-18 18:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,58 +16,86 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/SKIF.cpp:1528
-#: src/SKIF.cpp:1696
+#: src/SKIF.cpp:769
+#: src/utility/skplugin.cpp:839
+msgid "The Special K plug-in file could not be found."
+msgstr ""
+
+#: src/SKIF.cpp:769
+#: src/SKIF.cpp:804
+#: src/SKIF.cpp:811
+#: src/utility/skplugin.cpp:1090
+#: src/utility/skplugin.cpp:1146
+msgid "Special K Plug-In"
+msgstr ""
+
+#: src/SKIF.cpp:803
+#: src/utility/skplugin.cpp:790
+msgid ""
+"%ws could not be copied to\n"
+"%ws"
+msgstr ""
+
+#: src/SKIF.cpp:808
+#: src/utility/skplugin.cpp:795
+msgid ""
+"%ws is ready to install.\n"
+"\n"
+"Special K asks whether to install it the next time you start a game it is made for."
+msgstr ""
+
+#: src/SKIF.cpp:1660
+#: src/SKIF.cpp:1828
 #: src/tabs/settings.cpp:42
 msgid "Start Service"
 msgstr ""
 
-#: src/SKIF.cpp:1529
-#: src/SKIF.cpp:1715
+#: src/SKIF.cpp:1661
+#: src/SKIF.cpp:1847
 msgid "Start Service (manual stop)"
 msgstr ""
 
-#: src/SKIF.cpp:1530
-#: src/SKIF.cpp:1733
+#: src/SKIF.cpp:1662
+#: src/SKIF.cpp:1865
 msgid "Stop Service"
 msgstr ""
 
-#: src/SKIF.cpp:1532
+#: src/SKIF.cpp:1664
 #: src/tabs/settings.cpp:794
 msgid "Check for updates"
 msgstr ""
 
-#: src/SKIF.cpp:1537
-#: src/SKIF.cpp:1799
+#: src/SKIF.cpp:1669
+#: src/SKIF.cpp:1931
 msgid "Exit"
 msgstr ""
 
-#: src/SKIF.cpp:1694
+#: src/SKIF.cpp:1826
 msgid ""
 "Starts the injection service and\n"
 "stops it after injection."
 msgstr ""
 
-#: src/SKIF.cpp:1713
+#: src/SKIF.cpp:1845
 msgid ""
 "Starts the injection service but\n"
 "does not stop it after injection."
 msgstr ""
 
-#: src/SKIF.cpp:1732
+#: src/SKIF.cpp:1864
 msgid "Stops the injection service"
 msgstr ""
 
-#: src/SKIF.cpp:1764
+#: src/SKIF.cpp:1896
 msgid "Checks for any available updates"
 msgstr ""
 
-#: src/SKIF.cpp:1765
+#: src/SKIF.cpp:1897
 msgid "Check for Updates"
 msgstr ""
 
 #. TRANSLATORS: Controlled Folder Access is a feature of Windows (use the name Windows uses in your language)
-#: src/SKIF.cpp:2426
+#: src/SKIF.cpp:2565
 msgid ""
 "Controlled Folder Access is enabled in Windows and may prevent Special K and even some games from working properly. It is recommended to either disable the feature or add exclusions for games where Special K is used as well as SKIF (this application).\n"
 "\n"
@@ -76,148 +104,148 @@ msgid ""
 "Microsoft's support page with more information will open when you select any of the options below."
 msgstr ""
 
-#: src/SKIF.cpp:2432
+#: src/SKIF.cpp:2571
 msgid "Warning about Controlled Folder Access"
 msgstr ""
 
-#: src/SKIF.cpp:3623
+#: src/SKIF.cpp:3762
 msgctxt "tab"
 msgid "Library"
 msgstr ""
 
-#: src/SKIF.cpp:3624
+#: src/SKIF.cpp:3763
 msgctxt "tab"
 msgid "Hardware"
 msgstr ""
 
-#: src/SKIF.cpp:3625
+#: src/SKIF.cpp:3764
 msgctxt "tab"
 msgid "Monitor"
 msgstr ""
 
-#: src/SKIF.cpp:3626
+#: src/SKIF.cpp:3765
 msgctxt "tab"
 msgid "Settings"
 msgstr ""
 
-#: src/SKIF.cpp:3627
+#: src/SKIF.cpp:3766
 msgctxt "tab"
 msgid "About"
 msgstr ""
 
-#: src/SKIF.cpp:3883
+#: src/SKIF.cpp:4022
 #: src/utility/injection.cpp:959
 msgid "Starting..."
 msgstr ""
 
-#: src/SKIF.cpp:3884
+#: src/SKIF.cpp:4023
 #: src/utility/injection.cpp:958
 msgid "Stopping..."
 msgstr ""
 
-#: src/SKIF.cpp:3885
+#: src/SKIF.cpp:4024
 #: src/utility/injection.cpp:884
 #: src/utility/injection.cpp:1386
 msgid "Waiting for game..."
 msgstr ""
 
-#: src/SKIF.cpp:3886
+#: src/SKIF.cpp:4025
 #: src/utility/injection.cpp:896
 #: src/utility/injection.cpp:1387
 msgid "Running"
 msgstr ""
 
-#: src/SKIF.cpp:3887
+#: src/SKIF.cpp:4026
 #: src/utility/injection.cpp:899
 msgid "Stopped"
 msgstr ""
 
-#: src/SKIF.cpp:3889
+#: src/SKIF.cpp:4028
 #: src/utility/injection.cpp:1401
 msgid "Click to stop the service"
 msgstr ""
 
-#: src/SKIF.cpp:3890
+#: src/SKIF.cpp:4029
 #: src/utility/injection.cpp:1402
 msgid "Click to start the service"
 msgstr ""
 
-#: src/SKIF.cpp:3907
+#: src/SKIF.cpp:4046
 #: src/stores/SKIF/custom_library.cpp:310
 #: src/stores/SKIF/custom_library.cpp:379
 #: src/stores/SKIF/custom_library.cpp:517
 msgid "Add Game"
 msgstr ""
 
-#: src/SKIF.cpp:3920
+#: src/SKIF.cpp:4059
 msgid "Local Manager"
 msgstr ""
 
-#: src/SKIF.cpp:4066
-#: src/SKIF.cpp:4196
+#: src/SKIF.cpp:4205
+#: src/SKIF.cpp:4335
 msgid "Toggle horizontal mode"
 msgstr ""
 
-#: src/SKIF.cpp:4074
-#: src/SKIF.cpp:4204
+#: src/SKIF.cpp:4213
+#: src/SKIF.cpp:4343
 msgid "Toggle mini mode"
 msgstr ""
 
-#: src/SKIF.cpp:4116
+#: src/SKIF.cpp:4255
 msgid "This app will close to the notification area."
 msgstr ""
 
-#: src/SKIF.cpp:4118
+#: src/SKIF.cpp:4257
 #: src/utility/injection.cpp:1007
 msgid "Service continues running after this app is closed."
 msgstr ""
 
-#: src/SKIF.cpp:4183
+#: src/SKIF.cpp:4322
 msgid "Restore"
 msgstr ""
 
-#: src/SKIF.cpp:4187
+#: src/SKIF.cpp:4326
 msgid "Maximize"
 msgstr ""
 
-#: src/SKIF.cpp:4191
+#: src/SKIF.cpp:4330
 msgid "Minimize"
 msgstr ""
 
-#: src/SKIF.cpp:4209
+#: src/SKIF.cpp:4348
 #: src/tabs/ini_editor.cpp:534
 #: src/tabs/library/library_properties.cpp:2289
 #: src/tabs/library/library_properties.cpp:2376
 #: src/tabs/local.cpp:855
-#: src/utility/updater.cpp:1571
-#: src/utility/updater.cpp:1577
+#: src/utility/updater.cpp:1560
+#: src/utility/updater.cpp:1566
 msgid "Close"
 msgstr ""
 
-#: src/SKIF.cpp:5886
+#: src/SKIF.cpp:6025
 msgid "Blink and you'll miss it ;)"
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5888
+#: src/SKIF.cpp:6027
 msgid "An update is being installed..."
 msgstr ""
 
-#: src/SKIF.cpp:5916
+#: src/SKIF.cpp:6055
 msgid "Open the app to continue."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5918
+#: src/SKIF.cpp:6057
 msgid "An update to Special K is available!"
 msgstr ""
 
-#: src/SKIF.cpp:5930
+#: src/SKIF.cpp:6069
 msgid "The update will be retried later."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5932
+#: src/SKIF.cpp:6071
 msgid "Update failed :("
 msgstr ""
 
@@ -260,8 +288,10 @@ msgstr ""
 #: src/tabs/monitor.cpp:2088
 #: src/tabs/monitor.cpp:2121
 #: src/utility/skif_imgui.cpp:1880
-#: src/utility/updater.cpp:1744
-#: src/utility/updater.cpp:1803
+#: src/utility/skplugin.cpp:202
+#: src/utility/skplugin.cpp:211
+#: src/utility/updater.cpp:1733
+#: src/utility/updater.cpp:1792
 msgid "Cancel"
 msgstr ""
 
@@ -514,12 +544,12 @@ msgid "View release notes..."
 msgstr ""
 
 #: src/tabs/common_ui.cpp:99
-#: src/utility/updater.cpp:1738
+#: src/utility/updater.cpp:1727
 msgid "Rollback"
 msgstr ""
 
 #: src/tabs/common_ui.cpp:100
-#: src/utility/updater.cpp:1737
+#: src/utility/updater.cpp:1726
 msgid "Update"
 msgstr ""
 
@@ -1344,6 +1374,7 @@ msgid "Install Mod"
 msgstr ""
 
 #: src/tabs/library/library_details.cpp:384
+#: src/utility/skplugin.cpp:1126
 msgid "Installing..."
 msgstr ""
 
@@ -4213,6 +4244,8 @@ msgstr ""
 #: src/utility/skif_imgui.cpp:481
 #: src/utility/skif_imgui.cpp:485
 #: src/utility/skif_imgui.cpp:1891
+#: src/utility/skplugin.cpp:230
+#: src/utility/skplugin.cpp:234
 msgid "OK"
 msgstr ""
 
@@ -4298,6 +4331,118 @@ msgstr ""
 msgid "Please wait, this will only take a moment ..."
 msgstr ""
 
+#: src/utility/skplugin.cpp:155
+msgid "Install %s?"
+msgstr ""
+
+#: src/utility/skplugin.cpp:160
+msgid "Publisher: %s"
+msgstr ""
+
+#: src/utility/skplugin.cpp:160
+msgid "(not given)"
+msgstr ""
+
+#: src/utility/skplugin.cpp:167
+msgid "Signed"
+msgstr ""
+
+#: src/utility/skplugin.cpp:168
+msgid ""
+"Signing key: %s\n"
+"Special K only installs updates signed with the same key."
+msgstr ""
+
+#: src/utility/skplugin.cpp:176
+msgid "Unsigned: nothing ties it to its publisher"
+msgstr ""
+
+#: src/utility/skplugin.cpp:181
+msgid "For:"
+msgstr ""
+
+#: src/utility/skplugin.cpp:194
+msgid "Installs into %s"
+msgstr ""
+
+#: src/utility/skplugin.cpp:201
+#: src/utility/skplugin.cpp:206
+msgid "Install"
+msgstr ""
+
+#: src/utility/skplugin.cpp:676
+msgid "%ws (%ws, local Special K)"
+msgstr ""
+
+#: src/utility/skplugin.cpp:860
+msgid ""
+"This plug-in package cannot be installed.\n"
+"\n"
+"%ws\n"
+"\n"
+"%ws"
+msgstr ""
+
+#: src/utility/skplugin.cpp:861
+msgid "It has no valid plugin.json."
+msgstr ""
+
+#: src/utility/skplugin.cpp:869
+msgid ""
+"%ws was not installed.\n"
+"\n"
+"%ws"
+msgstr ""
+
+#: src/utility/skplugin.cpp:915
+msgid "every game"
+msgstr ""
+
+#: src/utility/skplugin.cpp:927
+msgid "SKIF found none of the games %ws is made for in its library."
+msgstr ""
+
+#: src/utility/skplugin.cpp:941
+msgid ""
+"%ws was not installed.\n"
+"\n"
+"The copy installed in\n"
+"%ws\n"
+"is signed with another key, so this one might not come from the same publisher."
+msgstr ""
+
+#: src/utility/skplugin.cpp:972
+msgid ""
+"%ws was not installed.\n"
+"\n"
+"%ws\n"
+"\n"
+"If the game is running, close it and open the file again."
+msgstr ""
+
+#: src/utility/skplugin.cpp:983
+msgid "%ws is installed. It loads the next time you start the game."
+msgstr ""
+
+#: src/utility/skplugin.cpp:984
+msgid ""
+"%ws is installed for every game.\n"
+"\n"
+"Turn it on for a game in Special K's control panel, under Plug-Ins."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1124
+msgid "Checking the package..."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1125
+msgid "Looking for its games in the library..."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1127
+msgid "Done."
+msgstr ""
+
 #: src/utility/sk_utility.cpp:893
 msgid "Keybinding:"
 msgstr ""
@@ -4312,109 +4457,109 @@ msgstr ""
 msgid "Press RETURN to confirm, ESC to cancel, DELETE to reset."
 msgstr ""
 
-#: src/utility/updater.cpp:846
+#: src/utility/updater.cpp:835
 msgid "This is the version currently installed!"
 msgstr ""
 
-#: src/utility/updater.cpp:848
+#: src/utility/updater.cpp:837
 msgid "Update available!"
 msgstr ""
 
-#: src/utility/updater.cpp:856
-#: src/utility/updater.cpp:875
-#: src/utility/updater.cpp:915
-#: src/utility/updater.cpp:1078
+#: src/utility/updater.cpp:845
+#: src/utility/updater.cpp:864
+#: src/utility/updater.cpp:904
+#: src/utility/updater.cpp:1067
 msgid "No listed changes."
 msgstr ""
 
-#: src/utility/updater.cpp:867
+#: src/utility/updater.cpp:856
 msgid "Newest update available!"
 msgstr ""
 
-#: src/utility/updater.cpp:1389
+#: src/utility/updater.cpp:1378
 msgid "Changelog"
 msgstr ""
 
-#: src/utility/updater.cpp:1394
+#: src/utility/updater.cpp:1383
 msgid "An update was installed automatically"
 msgstr ""
 
-#: src/utility/updater.cpp:1401
+#: src/utility/updater.cpp:1390
 msgid "Version Available"
 msgstr ""
 
-#: src/utility/updater.cpp:1401
+#: src/utility/updater.cpp:1390
 msgid "Rollback Available"
 msgstr ""
 
-#: src/utility/updater.cpp:1420
+#: src/utility/updater.cpp:1409
 msgid "No historical changes detected..."
 msgstr ""
 
-#: src/utility/updater.cpp:1421
+#: src/utility/updater.cpp:1410
 msgid "No changes detected..."
 msgstr ""
 
-#: src/utility/updater.cpp:1422
+#: src/utility/updater.cpp:1411
 msgid "The update does not contain any release notes..."
 msgstr ""
 
 #. TRANSLATORS: {0} is "Special K v" followed by a version number
-#: src/utility/updater.cpp:1538
+#: src/utility/updater.cpp:1527
 msgid "You are currently using {0}"
 msgstr ""
 
-#: src/utility/updater.cpp:1664
+#: src/utility/updater.cpp:1653
 msgid "This is a different build of the currently installed version."
 msgstr ""
 
-#: src/utility/updater.cpp:1669
+#: src/utility/updater.cpp:1658
 msgid "This version is newer than the currently installed."
 msgstr ""
 
-#: src/utility/updater.cpp:1674
+#: src/utility/updater.cpp:1663
 msgid "WARNING: You are about to roll back Special K as this version is older than the currently installed!"
 msgstr ""
 
 #. TRANSLATORS: {0} is the name of a version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1682
+#: src/utility/updater.cpp:1671
 msgid "{0} is available for download."
 msgstr ""
 
-#: src/utility/updater.cpp:1683
+#: src/utility/updater.cpp:1672
 msgid "{0} is ready to be installed."
 msgstr ""
 
-#: src/utility/updater.cpp:1696
+#: src/utility/updater.cpp:1685
 msgid "A failed download was detected! Click Download below to try again."
 msgstr ""
 
-#: src/utility/updater.cpp:1697
+#: src/utility/updater.cpp:1686
 msgid "In case of continued errors, consult SKIF.log for more details."
 msgstr ""
 
-#: src/utility/updater.cpp:1703
+#: src/utility/updater.cpp:1692
 msgid "Target Folder:"
 msgstr ""
 
-#: src/utility/updater.cpp:1715
+#: src/utility/updater.cpp:1704
 msgid "Changes:"
 msgstr ""
 
 #. TRANSLATORS: {0} is the name of the installed version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1719
+#: src/utility/updater.cpp:1708
 msgid "Changes from {0}:"
 msgstr ""
 
-#: src/utility/updater.cpp:1736
+#: src/utility/updater.cpp:1725
 msgid "Download"
 msgstr ""
 
-#: src/utility/updater.cpp:1743
-#: src/utility/updater.cpp:1786
+#: src/utility/updater.cpp:1732
+#: src/utility/updater.cpp:1775
 msgid "Ignore"
 msgstr ""
 
-#: src/utility/updater.cpp:1794
+#: src/utility/updater.cpp:1783
 msgid "SKIF will not prompt about this version again."
 msgstr ""

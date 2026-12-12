@@ -140,6 +140,7 @@ struct SKIF_Signals { // Used for command line arguments
   BOOL LauncherURI          = FALSE;
   BOOL CheckForUpdates      = FALSE;
   BOOL ServiceMode          = FALSE;
+  BOOL PlugInPackage        = FALSE; // A .skplugin file opened from Explorer
 
   // Optional functionality
   BOOL _RemoveSteamAppIDtxt = FALSE; // Removes the steam_appid.txt file if it is present in the target folder

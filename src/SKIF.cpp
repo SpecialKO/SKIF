@@ -63,6 +63,8 @@
 #include <xinput.h>
 
 #include <filesystem>
+#include <fstream>
+#include <nlohmann/json.hpp>
 #include <concurrent_queue.h>
 #include <oleidl.h>
 #include <utility/droptarget.hpp>
@@ -682,6 +684,14 @@ SKIF_Startup_SetGameAsForeground (void)
 void
 SKIF_Startup_ProcessCmdLineArgs (LPWSTR lpCmdLine)
 {
+  // A Special K plug-in opened from Explorer: its path sets none of the signals
+  //   below (a folder named Temp would otherwise read as "Start Temp")
+  if (StrStrIW (lpCmdLine, L".skplugin") != NULL)
+  {
+    _Signal.PlugInPackage = TRUE;
+    return;
+  }
+
   _Signal.Start =
     StrStrIW (lpCmdLine, L"Start")       != NULL;
 
@@ -727,6 +737,128 @@ SKIF_Startup_ProcessCmdLineArgs (LPWSTR lpCmdLine)
 
   _Signal._RunningInstance =
     FindWindowExW (0, 0, SKIF_NotifyIcoClass, nullptr);
+}
+
+// Special K plug-ins (.skplugin): a 7z package, or a pointer (the plug-in's plugin.json, which
+//   names where its updates come from). SKIF only puts the file into Special K's plug-in inbox;
+//   Special K asks the user to install it, and checks its signature, the next time a game starts
+//   that the plug-in is for
+UINT
+SKIF_Startup_QueuePlugIn (LPWSTR lpCmdLine)
+{
+  static SKIF_CommonPathsCache& _path_cache = SKIF_CommonPathsCache::GetInstance ( );
+
+  std::filesystem::path file;
+
+  int     argc = 0;
+  LPWSTR* argv = CommandLineToArgvW (lpCmdLine, &argc);
+
+  for (int i = 0; argv != nullptr && i < argc; i++)
+  {
+    if (StrStrIW (argv [i], L".skplugin") != NULL)
+      file = argv [i];
+  }
+
+  if (argv != nullptr)
+    LocalFree (argv);
+
+  std::error_code ec;
+
+  if (file.empty ( ) || ! std::filesystem::is_regular_file (file, ec))
+  {
+    MessageBox (NULL, W_("The Special K plug-in file could not be found."), W_("Special K Plug-In"), MB_ICONERROR | MB_OK);
+    return 1;
+  }
+
+  std::filesystem::path inbox =
+    std::filesystem::path (_path_cache.specialk_userdata) / LR"(PlugIns\Inbox)";
+
+  std::filesystem::create_directories (inbox, ec);
+
+  std::filesystem::path target = inbox / file.filename ( );
+
+  // Name the plug-in if the file says it (a pointer is plain JSON)
+  std::wstring title = file.filename ( ).wstring ( );
+
+  try {
+    std::ifstream f (file);
+
+    if (f.peek ( ) != '7')
+    {
+      nlohmann::json j = nlohmann::json::parse (f, nullptr, false);
+
+      if (j.is_object ( ) && j.contains ("title") && j ["title"].is_string ( ))
+        title = SK_UTF8ToWideChar (j ["title"].get <std::string> ( ));
+    }
+  }
+
+  catch (...) { }
+
+  PLOG_INFO << "Queueing the Special K plug-in " << file << " in " << inbox;
+
+  if (! std::filesystem::copy_file (file, target, std::filesystem::copy_options::overwrite_existing, ec))
+  {
+    PLOG_ERROR << "Could not copy it: " << ec.message ( );
+
+    MessageBox (NULL, SK_FormatStringW (W_("%ws could not be copied to\n%ws"), title.c_str ( ), inbox.c_str ( )).c_str ( ),
+                      W_("Special K Plug-In"), MB_ICONERROR | MB_OK);
+    return 1;
+  }
+
+  MessageBox (NULL, SK_FormatStringW (W_("%ws is ready to install.\n\n"
+                                         "Special K asks whether to install it the next time you start a game it is made for."),
+                                      title.c_str ( )).c_str ( ),
+                    W_("Special K Plug-In"), MB_ICONINFORMATION | MB_OK);
+
+  return 0;
+}
+
+// Opens .skplugin files with SKIF, for the current user
+void
+SKIF_Startup_RegisterPlugInType (void)
+{
+  wchar_t wszExe [MAX_PATH + 2] = { };
+  GetModuleFileNameW (nullptr, wszExe, MAX_PATH);
+
+  const std::wstring command = SK_FormatStringW (LR"("%ws" "%%1")", wszExe);
+  const std::wstring icon    = SK_FormatStringW (LR"("%ws",0)",     wszExe);
+
+  struct value_s { const wchar_t* key; const wchar_t* data; };
+
+  const value_s values [] = {
+    { LR"(Software\Classes\.skplugin)",                         L"SKIF.PlugIn"       },
+    { LR"(Software\Classes\SKIF.PlugIn)",                       L"Special K Plug-In" },
+    { LR"(Software\Classes\SKIF.PlugIn\DefaultIcon)",           icon.c_str ( )       },
+    { LR"(Software\Classes\SKIF.PlugIn\shell\open\command)",    command.c_str ( )    }
+  };
+
+  bool changed = false;
+
+  for (const auto& v : values)
+  {
+    wchar_t current [MAX_PATH * 2] = { };
+    DWORD   size                   = sizeof (current);
+
+    if (ERROR_SUCCESS == RegGetValueW (HKEY_CURRENT_USER, v.key, nullptr, RRF_RT_REG_SZ, nullptr, current, &size) &&
+        wcscmp (current, v.data) == 0)
+      continue;
+
+    HKEY hKey = nullptr;
+
+    if (ERROR_SUCCESS == RegCreateKeyExW (HKEY_CURRENT_USER, v.key, 0, nullptr, 0, KEY_SET_VALUE, nullptr, &hKey, nullptr))
+    {
+      RegSetValueExW (hKey, nullptr, 0, REG_SZ, (const BYTE *)v.data, (DWORD)((wcslen (v.data) + 1) * sizeof (wchar_t)));
+      RegCloseKey    (hKey);
+
+      changed = true;
+    }
+  }
+
+  if (changed)
+  {
+    PLOG_INFO << "Registered the .skplugin file type";
+    SHChangeNotify (SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+  }
 }
 
 void
@@ -2340,6 +2472,10 @@ wWinMain ( _In_     HINSTANCE hInstance,
   SKIF_L10n::GetInstance ( ).Initialize (std::wstring (_path_cache.specialk_install) + LR"(\Languages)", SK_WideCharToUTF8 (_registry.wsLanguage));
   _StartupStep ("localization");
 
+  // A plug-in file opened from Explorer: hand it to Special K, and quit
+  if (_Signal.PlugInPackage)
+    ExitProcess (SKIF_Startup_QueuePlugIn (lpCmdLine));
+
   // Detect if the system is running on a hybrid CPU (e.g. Intel Alder Lake). It moves a thread across every logical
   //   processor, which can take tens of ms (e.g. right after a restart), and nothing needs the result until SKIF has
   //   started (SKIF_OnStartupFinished sets _registry._ProcessorHasECores), so it runs on a thread of its own
@@ -2389,6 +2525,9 @@ wWinMain ( _In_     HINSTANCE hInstance,
   if (FAILED (SKIF_Util_SetCurrentProcessExplicitAppUserModelID (SKIF_AppUserModelID)))
     PLOG_ERROR << "Call to SKIF_Util_SetCurrentProcessExplicitAppUserModelID failed!";
   _StartupStep ("app user model ID");
+
+  SKIF_Startup_RegisterPlugInType ( );
+  _StartupStep ("plug-in file type");
 
   // Load the SKIF.exe module (used to populate the icon here and there)
   hModSKIF =
