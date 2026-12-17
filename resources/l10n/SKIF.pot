@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-12-01 20:04+0100\n"
+"POT-Creation-Date: 2026-12-17 19:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -80,144 +80,144 @@ msgstr ""
 msgid "Warning about Controlled Folder Access"
 msgstr ""
 
-#: src/SKIF.cpp:3615
+#: src/SKIF.cpp:3623
 msgctxt "tab"
 msgid "Library"
 msgstr ""
 
-#: src/SKIF.cpp:3616
+#: src/SKIF.cpp:3624
 msgctxt "tab"
 msgid "Hardware"
 msgstr ""
 
-#: src/SKIF.cpp:3617
+#: src/SKIF.cpp:3625
 msgctxt "tab"
 msgid "Monitor"
 msgstr ""
 
-#: src/SKIF.cpp:3618
+#: src/SKIF.cpp:3626
 msgctxt "tab"
 msgid "Settings"
 msgstr ""
 
-#: src/SKIF.cpp:3619
+#: src/SKIF.cpp:3627
 msgctxt "tab"
 msgid "About"
 msgstr ""
 
-#: src/SKIF.cpp:3875
+#: src/SKIF.cpp:3883
 #: src/utility/injection.cpp:959
 msgid "Starting..."
 msgstr ""
 
-#: src/SKIF.cpp:3876
+#: src/SKIF.cpp:3884
 #: src/utility/injection.cpp:958
 msgid "Stopping..."
 msgstr ""
 
-#: src/SKIF.cpp:3877
+#: src/SKIF.cpp:3885
 #: src/utility/injection.cpp:884
 #: src/utility/injection.cpp:1386
 msgid "Waiting for game..."
 msgstr ""
 
-#: src/SKIF.cpp:3878
+#: src/SKIF.cpp:3886
 #: src/utility/injection.cpp:896
 #: src/utility/injection.cpp:1387
 msgid "Running"
 msgstr ""
 
-#: src/SKIF.cpp:3879
+#: src/SKIF.cpp:3887
 #: src/utility/injection.cpp:899
 msgid "Stopped"
 msgstr ""
 
-#: src/SKIF.cpp:3881
+#: src/SKIF.cpp:3889
 #: src/utility/injection.cpp:1401
 msgid "Click to stop the service"
 msgstr ""
 
-#: src/SKIF.cpp:3882
+#: src/SKIF.cpp:3890
 #: src/utility/injection.cpp:1402
 msgid "Click to start the service"
 msgstr ""
 
-#: src/SKIF.cpp:3899
+#: src/SKIF.cpp:3907
 #: src/stores/SKIF/custom_library.cpp:310
 #: src/stores/SKIF/custom_library.cpp:379
 #: src/stores/SKIF/custom_library.cpp:517
 msgid "Add Game"
 msgstr ""
 
-#: src/SKIF.cpp:3912
+#: src/SKIF.cpp:3920
 msgid "Local Manager"
-msgstr ""
-
-#: src/SKIF.cpp:4058
-#: src/SKIF.cpp:4188
-msgid "Toggle horizontal mode"
 msgstr ""
 
 #: src/SKIF.cpp:4066
 #: src/SKIF.cpp:4196
+msgid "Toggle horizontal mode"
+msgstr ""
+
+#: src/SKIF.cpp:4074
+#: src/SKIF.cpp:4204
 msgid "Toggle mini mode"
 msgstr ""
 
-#: src/SKIF.cpp:4108
+#: src/SKIF.cpp:4116
 msgid "This app will close to the notification area."
 msgstr ""
 
-#: src/SKIF.cpp:4110
+#: src/SKIF.cpp:4118
 #: src/utility/injection.cpp:1007
 msgid "Service continues running after this app is closed."
 msgstr ""
 
-#: src/SKIF.cpp:4175
+#: src/SKIF.cpp:4183
 msgid "Restore"
 msgstr ""
 
-#: src/SKIF.cpp:4179
+#: src/SKIF.cpp:4187
 msgid "Maximize"
 msgstr ""
 
-#: src/SKIF.cpp:4183
+#: src/SKIF.cpp:4191
 msgid "Minimize"
 msgstr ""
 
-#: src/SKIF.cpp:4201
+#: src/SKIF.cpp:4209
 #: src/tabs/ini_editor.cpp:534
 #: src/tabs/library/library_properties.cpp:2289
 #: src/tabs/library/library_properties.cpp:2376
 #: src/tabs/local.cpp:855
-#: src/utility/updater.cpp:1405
-#: src/utility/updater.cpp:1411
+#: src/utility/updater.cpp:1571
+#: src/utility/updater.cpp:1577
 msgid "Close"
 msgstr ""
 
-#: src/SKIF.cpp:5867
+#: src/SKIF.cpp:5886
 msgid "Blink and you'll miss it ;)"
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5869
+#: src/SKIF.cpp:5888
 msgid "An update is being installed..."
 msgstr ""
 
-#: src/SKIF.cpp:5895
+#: src/SKIF.cpp:5916
 msgid "Open the app to continue."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5897
+#: src/SKIF.cpp:5918
 msgid "An update to Special K is available!"
 msgstr ""
 
-#: src/SKIF.cpp:5909
+#: src/SKIF.cpp:5930
 msgid "The update will be retried later."
 msgstr ""
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5911
+#: src/SKIF.cpp:5932
 msgid "Update failed :("
 msgstr ""
 
@@ -260,8 +260,8 @@ msgstr ""
 #: src/tabs/monitor.cpp:2088
 #: src/tabs/monitor.cpp:2121
 #: src/utility/skif_imgui.cpp:1880
-#: src/utility/updater.cpp:1570
-#: src/utility/updater.cpp:1627
+#: src/utility/updater.cpp:1744
+#: src/utility/updater.cpp:1803
 msgid "Cancel"
 msgstr ""
 
@@ -340,33 +340,33 @@ msgid "Select the executable and the working directory of the game."
 msgstr ""
 
 #: src/stores/Steam/app_record.cpp:833
-#: src/stores/Steam/steam_library.cpp:2612
+#: src/stores/Steam/steam_library.cpp:2768
 msgid "Conflicting configuration"
 msgstr ""
 
 #: src/stores/Steam/app_record.cpp:834
-#: src/stores/Steam/steam_library.cpp:2613
+#: src/stores/Steam/steam_library.cpp:2769
 msgid "Could not launch game due to conflicting launch options in Steam:"
 msgstr ""
 
 #: src/stores/Steam/app_record.cpp:838
-#: src/stores/Steam/steam_library.cpp:2617
+#: src/stores/Steam/steam_library.cpp:2773
 msgid "Please change the launch options in Steam before trying again."
 msgstr ""
 
-#: src/stores/Steam/steam_library.cpp:2706
+#: src/stores/Steam/steam_library.cpp:2862
 msgid "Details"
 msgstr ""
 
-#: src/stores/Steam/steam_library.cpp:2716
+#: src/stores/Steam/steam_library.cpp:2872
 msgid "A controller must be connected."
 msgstr ""
 
-#: src/stores/Steam/steam_library.cpp:2719
+#: src/stores/Steam/steam_library.cpp:2875
 msgid "Game properties"
 msgstr ""
 
-#: src/stores/Ubisoft/ubisoft_library.cpp:1766
+#: src/stores/Ubisoft/ubisoft_library.cpp:1800
 msgid ""
 "Ubisoft Connect is still installing this game.\n"
 "It can be played already if Ubisoft Connect allows it (a progressive install), but\n"
@@ -514,12 +514,12 @@ msgid "View release notes..."
 msgstr ""
 
 #: src/tabs/common_ui.cpp:99
-#: src/utility/updater.cpp:1564
+#: src/utility/updater.cpp:1738
 msgid "Rollback"
 msgstr ""
 
 #: src/tabs/common_ui.cpp:100
-#: src/utility/updater.cpp:1563
+#: src/utility/updater.cpp:1737
 msgid "Update"
 msgstr ""
 
@@ -1505,7 +1505,7 @@ msgstr ""
 #: src/tabs/library/library_list.cpp:128
 #: src/tabs/library/library_menus.cpp:797
 #: src/tabs/library/library_menus.cpp:916
-#: src/tabs/library/library_menus.cpp:2305
+#: src/tabs/library/library_menus.cpp:2310
 #: src/tabs/library/library_properties.cpp:929
 #: src/tabs/monitor.cpp:2087
 #: src/tabs/monitor.cpp:2095
@@ -1601,31 +1601,31 @@ msgstr ""
 #: src/tabs/library/library_menus.cpp:681
 #: src/tabs/library/library_menus.cpp:1400
 #: src/tabs/library/library_menus.cpp:1477
-#: src/tabs/library/library_menus.cpp:2363
+#: src/tabs/library/library_menus.cpp:2368
 msgid "Favorite"
 msgstr ""
 
 #: src/tabs/library/library_menus.cpp:682
 #: src/tabs/library/library_menus.cpp:1401
 #: src/tabs/library/library_menus.cpp:1478
-#: src/tabs/library/library_menus.cpp:2368
+#: src/tabs/library/library_menus.cpp:2373
 msgid "Unfavorite"
 msgstr ""
 
 #: src/tabs/library/library_menus.cpp:702
-#: src/tabs/library/library_menus.cpp:2210
+#: src/tabs/library/library_menus.cpp:2215
 #: src/tabs/library/library_properties.cpp:237
 msgid "Category"
 msgstr ""
 
 #: src/tabs/library/library_menus.cpp:711
-#: src/tabs/library/library_menus.cpp:2218
+#: src/tabs/library/library_menus.cpp:2223
 #: src/tabs/library/library_properties.cpp:237
 msgid "Favorited games are always shown under Favorites."
 msgstr ""
 
 #: src/tabs/library/library_menus.cpp:830
-#: src/tabs/library/library_menus.cpp:2322
+#: src/tabs/library/library_menus.cpp:2327
 #: src/tabs/library/library_properties.cpp:273
 msgid "New category..."
 msgstr ""
@@ -1808,35 +1808,35 @@ msgstr ""
 msgid "Hidden games"
 msgstr ""
 
-#: src/tabs/library/library_menus.cpp:2201
+#: src/tabs/library/library_menus.cpp:2206
 msgid "{0} game selected"
 msgid_plural "{0} games selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/tabs/library/library_menus.cpp:2252
+#: src/tabs/library/library_menus.cpp:2257
 msgid "Click to remove the selected games from this category."
 msgstr ""
 
-#: src/tabs/library/library_menus.cpp:2254
+#: src/tabs/library/library_menus.cpp:2259
 msgid "Click to add the selected games to this category."
 msgstr ""
 
-#: src/tabs/library/library_menus.cpp:2274
+#: src/tabs/library/library_menus.cpp:2279
 msgid "Remove from category"
 msgstr ""
 
-#: src/tabs/library/library_menus.cpp:2291
+#: src/tabs/library/library_menus.cpp:2296
 msgid "{0} selected game will be removed from the category it is in, and shown under Games again:"
 msgid_plural "{0} selected games will be removed from the categories they are in, and shown under Games again:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/tabs/library/library_menus.cpp:2301
+#: src/tabs/library/library_menus.cpp:2306
 msgid "Favorited games stay under Favorites."
 msgstr ""
 
-#: src/tabs/library/library_menus.cpp:2382
+#: src/tabs/library/library_menus.cpp:2387
 msgid "Clear selection"
 msgstr ""
 
@@ -4312,105 +4312,109 @@ msgstr ""
 msgid "Press RETURN to confirm, ESC to cancel, DELETE to reset."
 msgstr ""
 
-#: src/utility/updater.cpp:685
+#: src/utility/updater.cpp:846
 msgid "This is the version currently installed!"
 msgstr ""
 
-#: src/utility/updater.cpp:687
+#: src/utility/updater.cpp:848
 msgid "Update available!"
 msgstr ""
 
-#: src/utility/updater.cpp:695
-#: src/utility/updater.cpp:714
-#: src/utility/updater.cpp:752
-#: src/utility/updater.cpp:913
+#: src/utility/updater.cpp:856
+#: src/utility/updater.cpp:875
+#: src/utility/updater.cpp:915
+#: src/utility/updater.cpp:1078
 msgid "No listed changes."
 msgstr ""
 
-#: src/utility/updater.cpp:706
+#: src/utility/updater.cpp:867
 msgid "Newest update available!"
 msgstr ""
 
-#: src/utility/updater.cpp:1224
+#: src/utility/updater.cpp:1389
 msgid "Changelog"
 msgstr ""
 
-#: src/utility/updater.cpp:1229
+#: src/utility/updater.cpp:1394
 msgid "An update was installed automatically"
 msgstr ""
 
-#: src/utility/updater.cpp:1235
+#: src/utility/updater.cpp:1401
 msgid "Version Available"
 msgstr ""
 
-#: src/utility/updater.cpp:1235
+#: src/utility/updater.cpp:1401
 msgid "Rollback Available"
 msgstr ""
 
-#: src/utility/updater.cpp:1254
+#: src/utility/updater.cpp:1420
 msgid "No historical changes detected..."
 msgstr ""
 
-#: src/utility/updater.cpp:1255
+#: src/utility/updater.cpp:1421
 msgid "No changes detected..."
 msgstr ""
 
-#: src/utility/updater.cpp:1256
+#: src/utility/updater.cpp:1422
 msgid "The update does not contain any release notes..."
 msgstr ""
 
 #. TRANSLATORS: {0} is "Special K v" followed by a version number
-#: src/utility/updater.cpp:1372
+#: src/utility/updater.cpp:1538
 msgid "You are currently using {0}"
 msgstr ""
 
-#: src/utility/updater.cpp:1495
+#: src/utility/updater.cpp:1664
+msgid "This is a different build of the currently installed version."
+msgstr ""
+
+#: src/utility/updater.cpp:1669
 msgid "This version is newer than the currently installed."
 msgstr ""
 
-#: src/utility/updater.cpp:1500
+#: src/utility/updater.cpp:1674
 msgid "WARNING: You are about to roll back Special K as this version is older than the currently installed!"
 msgstr ""
 
 #. TRANSLATORS: {0} is the name of a version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1508
+#: src/utility/updater.cpp:1682
 msgid "{0} is available for download."
 msgstr ""
 
-#: src/utility/updater.cpp:1509
+#: src/utility/updater.cpp:1683
 msgid "{0} is ready to be installed."
 msgstr ""
 
-#: src/utility/updater.cpp:1522
+#: src/utility/updater.cpp:1696
 msgid "A failed download was detected! Click Download below to try again."
 msgstr ""
 
-#: src/utility/updater.cpp:1523
+#: src/utility/updater.cpp:1697
 msgid "In case of continued errors, consult SKIF.log for more details."
 msgstr ""
 
-#: src/utility/updater.cpp:1529
+#: src/utility/updater.cpp:1703
 msgid "Target Folder:"
 msgstr ""
 
-#: src/utility/updater.cpp:1541
+#: src/utility/updater.cpp:1715
 msgid "Changes:"
 msgstr ""
 
 #. TRANSLATORS: {0} is the name of the installed version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1545
+#: src/utility/updater.cpp:1719
 msgid "Changes from {0}:"
 msgstr ""
 
-#: src/utility/updater.cpp:1562
+#: src/utility/updater.cpp:1736
 msgid "Download"
 msgstr ""
 
-#: src/utility/updater.cpp:1569
-#: src/utility/updater.cpp:1610
+#: src/utility/updater.cpp:1743
+#: src/utility/updater.cpp:1786
 msgid "Ignore"
 msgstr ""
 
-#: src/utility/updater.cpp:1618
+#: src/utility/updater.cpp:1794
 msgid "SKIF will not prompt about this version again."
 msgstr ""

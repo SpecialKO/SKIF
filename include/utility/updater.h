@@ -61,6 +61,8 @@ struct SKIF_Updater {
   struct results_s {
     UpdateFlags state = UpdateFlags_Unknown;
     std::string  version;
+    std::string  commit;                // Holds the commit of the expected new version (empty if unlisted)
+    bool         different_build = false; // The expected new version has the same version number but is a different build
     std::wstring filename;
     std::string  description;           // Holds the expected new version
     std::string  description_latest;    // Holds the very latest verion
@@ -92,6 +94,7 @@ struct SKIF_Updater {
                std::pair <std::string, std::string>*  GetChannel          (void);
   void                                                SetChannel          (std::pair <std::string, std::string>* _channel);
   void                                                SetIgnoredUpdate    (std::wstring update);
+  void                                                RecordPendingInstall(void); // Call right before launching the downloaded installer
   UpdateFlags                                         GetState            (void);
   results_s&                                          GetResults          (void);
   void                                                Show                (WindowType type);

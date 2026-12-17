@@ -52,6 +52,11 @@ The update process is performed in this way:
  3. SKIF checks through the listed versions, and tries to find the first one (the top-most one) of the current branch.
 
  4. If a relevant version if found, the version number (the "Name" attribute) is compared to the file/product version of the Special K DLL files.
+    * Versions may list an optional "Commit" attribute. Branches such as Frosted K ship builds with the same version number
+        as other branches, so when the version numbers match, the commit is compared to the one SKIF recorded when it last
+        installed Special K. A different commit is offered as an update (or, if listed below the installed build, a rollback).
+    * SKIF records the commit (registry: "Installed Commit") once the next launch confirms the installer replaced the DLL,
+        along with a fingerprint of the DLL. If something else replaces the DLL later, the recorded commit is no longer used.
 
  5. If the found version is newer than the installer version, the installer is downloaded using the provided link.
 
@@ -425,6 +430,76 @@ SKIF_Updater::ClearOldUpdates (void)
   }
 }
 
+// Identifies the installed Special K DLL by its size and last write time. Used to tell whether the commit SKIF recorded
+//   for its last install still describes the DLL, or whether something else (a manual install, Special K itself) replaced it.
+static std::wstring
+SKIF_Updater_GetDllFingerprint (void)
+{
+  static SKIF_CommonPathsCache& _path_cache = SKIF_CommonPathsCache::GetInstance ( );
+
+  std::wstring path = SK_FormatStringW (LR"(%ws\%ws)", _path_cache.specialk_install,
+                                        (SK_GetBitness ( ) == 64) ? L"SpecialK64.dll" : L"SpecialK32.dll");
+
+  WIN32_FILE_ATTRIBUTE_DATA fad = { };
+  if (! GetFileAttributesExW (path.c_str ( ), GetFileExInfoStandard, &fad))
+    return L"";
+
+  return SK_FormatStringW (L"%08x%08x-%08x%08x", fad.nFileSizeHigh,                fad.nFileSizeLow,
+                                                 fad.ftLastWriteTime.dwHighDateTime, fad.ftLastWriteTime.dwLowDateTime);
+}
+
+// Compares two commit hashes, case-insensitively, allowing one to be an abbreviation of the other (at least 7 characters)
+static bool
+SKIF_Updater_CommitsMatch (std::string a, std::string b)
+{
+  std::transform (a.begin ( ), a.end ( ), a.begin ( ), [](unsigned char c) { return (char)std::tolower (c); });
+  std::transform (b.begin ( ), b.end ( ), b.begin ( ), [](unsigned char c) { return (char)std::tolower (c); });
+
+  const size_t len = std::min (a.length ( ), b.length ( ));
+
+  if (len < 7)
+    return a == b;
+
+  return a.compare (0, len, b, 0, len) == 0;
+}
+
+// The value stored in the registry when a version is ignored: the version, plus the commit when one is listed,
+//   so ignoring one build does not also hide another build with the same version number
+static std::wstring
+SKIF_Updater_GetIgnoreKey (const std::string& version, const std::string& commit)
+{
+  if (commit.empty ( ))
+    return SK_UTF8ToWideChar (version);
+
+  return SK_UTF8ToWideChar (version + "+" + commit);
+}
+
+static std::string
+SKIF_Updater_GetCommit (const nlohmann::ordered_json& version)
+{
+  if (version.contains ("Commit") && version["Commit"].is_string ( ))
+    return version["Commit"].get<std::string> ( );
+
+  return "";
+}
+
+void
+SKIF_Updater::RecordPendingInstall (void)
+{
+  static SKIF_RegistrySettings& _registry   = SKIF_RegistrySettings::GetInstance ( );
+
+  _registry.wsPendingVersion     = SK_UTF8ToWideChar (results.version);
+  _registry.wsPendingCommit      = SK_UTF8ToWideChar (results.commit);
+  _registry.wsPendingFingerprint = SKIF_Updater_GetDllFingerprint ( );
+
+  PLOG_INFO << "Launching installer for version " << results.version
+            << ((results.commit.empty ( )) ? std::string (" (no listed commit)") : (" (commit " + results.commit + ")"));
+
+  _registry.regKVPendingVersion    .putData (_registry.wsPendingVersion);
+  _registry.regKVPendingCommit     .putData (_registry.wsPendingCommit);
+  _registry.regKVPendingFingerprint.putData (_registry.wsPendingFingerprint);
+}
+
 void
 SKIF_Updater::PerformUpdateCheck (results_s& _res)
 {
@@ -585,6 +660,7 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
   static std::wstring wsPreviousBranch = wsCurrentBranch;
 
   bool changedUpdateChannel = (wsPreviousBranch != wsCurrentBranch);
+  const std::string previousBranch = SK_WideCharToUTF8 (wsPreviousBranch);
   wsPreviousBranch  = wsCurrentBranch;
 
   PLOG_INFO << "Update Channel: " << wsCurrentBranch;
@@ -592,6 +668,54 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
   std::string currentVersion = (SK_GetBitness() == 64 ? _inject.SKVer64_utf8 : _inject.SKVer32_utf8);
 
   PLOG_INFO << "Installed version: " << currentVersion;
+
+  // Work out which build (commit) of the installed version is in place, if SKIF installed it
+  const std::wstring currentFingerprint = SKIF_Updater_GetDllFingerprint ( );
+
+  // An installer launched by a previous process of SKIF: the installer closes SKIF, so the first check of a
+  //   new process is the one that tells whether it ran. Later checks of the same process leave it alone, as
+  //   the installer may have been launched by this very process and not have run yet.
+  static bool firstCheckOfProcess = true;
+  if (firstCheckOfProcess && ! _registry.wsPendingVersion.empty ( ))
+  {
+    const bool dllChanged = (currentFingerprint != _registry.wsPendingFingerprint);
+
+    if (dllChanged && SKIF_Util_CompareVersionStrings (SK_WideCharToUTF8 (_registry.wsPendingVersion), currentVersion) == 0)
+    {
+      PLOG_INFO << "Confirmed the install of version " << _registry.wsPendingVersion
+                << ((_registry.wsPendingCommit.empty ( )) ? std::wstring (L" (no listed commit)") : (L" (commit " + _registry.wsPendingCommit + L")"));
+
+      _registry.wsInstalledCommit      = _registry.wsPendingCommit;
+      _registry.wsInstalledFingerprint = currentFingerprint;
+    }
+
+    else
+    {
+      PLOG_WARNING << "The installer for version " << _registry.wsPendingVersion << " does not appear to have been installed.";
+    }
+
+    _registry.regKVInstalledCommit     .putData (_registry.wsInstalledCommit);
+    _registry.regKVInstalledFingerprint.putData (_registry.wsInstalledFingerprint);
+
+    _registry.wsPendingVersion     = L"";
+    _registry.wsPendingCommit      = L"";
+    _registry.wsPendingFingerprint = L"";
+    _registry.regKVPendingVersion    .putData (_registry.wsPendingVersion);
+    _registry.regKVPendingCommit     .putData (_registry.wsPendingCommit);
+    _registry.regKVPendingFingerprint.putData (_registry.wsPendingFingerprint);
+  }
+  firstCheckOfProcess = false;
+
+  // The recorded commit only describes the DLL as long as nothing else has replaced the DLL since
+  const std::string installedCommit =
+    (! _registry.wsInstalledCommit.empty ( ) && ! currentFingerprint.empty ( ) && _registry.wsInstalledFingerprint == currentFingerprint)
+      ? SK_WideCharToUTF8 (_registry.wsInstalledCommit)
+      : "";
+
+  if (! installedCommit.empty ( ))
+    PLOG_INFO << "Installed commit: " << installedCommit;
+  else
+    PLOG_INFO << "Installed commit: unknown";
 
   // Populate update channels (only on the first run)
   static bool
@@ -651,6 +775,7 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
       bool parsedRollbackVersion   = false;
       bool detectedRollbackVersion = false;
       bool absoluteLatest          = false;
+      bool passedInstalledBuild    = false; // Same-version entries listed below the installed build are older builds
 
 #pragma region Original method
       // Processes all versions listed in the changelog
@@ -671,6 +796,42 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
           // to other branches as well, which means versions that are older.
 
           int versionDiff = SKIF_Util_CompareVersionStrings (branchVersion, currentVersion);
+
+          // Branches such as Frosted K ship builds with the same version number as other branches,
+          //   so tell builds of the installed version apart by their commit where possible.
+          std::string branchCommit   = SKIF_Updater_GetCommit (version);
+          bool        differentBuild = false;
+
+          if (versionDiff == 0)
+          {
+            if (! installedCommit.empty ( ) && ! branchCommit.empty ( ))
+              differentBuild = ! SKIF_Updater_CommitsMatch (branchCommit, installedCommit);
+
+            // The installed build is unknown (installed before SKIF recorded commits, or by other means), but the user
+            //   just switched channels: the latest version of the new channel is a different build unless it is also
+            //   listed for the previous channel.
+            else if (installedCommit.empty ( ) && changedUpdateChannel && ! absoluteLatest)
+            {
+              bool listedForPrevious = false;
+
+              for (auto& branch : version["Branches"])
+                if (branch.get<std::string_view>()._Equal(previousBranch))
+                  listedForPrevious = true;
+
+              differentBuild = ! listedForPrevious;
+            }
+
+            if (! differentBuild)
+              passedInstalledBuild = true;
+          }
+
+          // A different build of the installed version counts as newer if listed above the installed build, else as older
+          if (differentBuild)
+          {
+            versionDiff = (passedInstalledBuild) ? -1 : 1;
+            PLOG_VERBOSE << "Version " << branchVersion << (branchCommit.empty ( ) ? std::string ( ) : (" (commit " + branchCommit + ")"))
+                         << " is a different build than the one installed; treating it as " << ((versionDiff > 0) ? "newer" : "older") << ".";
+          }
 
           if (parsedFirstVersion)
             _res.history += "\n\n\n"; // Spacing between the previous version and the current one
@@ -741,8 +902,10 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
               if (branchInstaller.find_last_of(L"/") < branchInstaller.length())
                 filename = branchInstaller.substr (branchInstaller.find_last_of(L"/") + 1);
 
-              _res.version       = branchVersion;
-              _res.filename      = filename;
+              _res.version         = branchVersion;
+              _res.commit          = branchCommit;
+              _res.different_build = differentBuild;
+              _res.filename        = filename;
               _res.description   = version["Description"] .get<std::string>();
 
               // If we didn't populate the release_notes above, do so here, but only for the very latest version
@@ -754,7 +917,9 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
                   _res.release_notes += version["ReleaseNotes"].get<std::string>();
               }
 
-              if (_res.version == SK_WideCharToUTF8 (_registry.wsIgnoreUpdate))
+              // A plain version (as stored by the rollback button and older versions of SKIF) ignores every build of that version
+              if (_registry.wsIgnoreUpdate == SKIF_Updater_GetIgnoreKey (_res.version, _res.commit) ||
+                  _registry.wsIgnoreUpdate == SK_UTF8ToWideChar         (_res.version))
               {
                 PLOG_INFO << "Version is set to be ignored!";
                 _res.state |= UpdateFlags_Ignored;
@@ -1231,7 +1396,8 @@ SKIF_Updater::Show (WindowType type)
                  + "###AutoUpdate-" + std::to_string (id++);
       break;
     case WindowType::Updater:
-      ptr->label = ((SKIF_Util_CompareVersionStrings (results.version, (SK_GetBitness() == 64 ? _inject.SKVer64_utf8 : _inject.SKVer32_utf8)) > 0)
+      ptr->label = ((SKIF_Util_CompareVersionStrings (results.version, (SK_GetBitness() == 64 ? _inject.SKVer64_utf8 : _inject.SKVer32_utf8)) > 0 ||
+                    (results.different_build && (results.state & UpdateFlags_Newer) == UpdateFlags_Newer))
                  ? std::string (_("Version Available")) : std::string (_("Rollback Available")))
                  + (! channel->first.empty() ? " (" + channel->first + ")" : "")
                  + "###Updater-" + std::to_string (id++);
@@ -1473,7 +1639,10 @@ SKIF_Updater::DrawWindowUpdater (Window* wnd)
     std::string currentVersion = (SK_GetBitness() == 64 ? _inject.SKVer64_utf8 : _inject.SKVer32_utf8);
     std::string compareLabel;
     ImVec4      compareColor;
-    bool        compareNewer = (SKIF_Util_CompareVersionStrings (results.version, currentVersion) > 0);
+    int         compareDiff  = SKIF_Util_CompareVersionStrings (results.version, currentVersion);
+    // A different build of the installed version (e.g. from another channel) is offered like an update, unless it is an older build being rolled back to
+    bool        compareBuild = (compareDiff == 0 && results.different_build && (results.state & UpdateFlags_Newer) == UpdateFlags_Newer);
+    bool        compareNewer = (compareDiff  > 0 || compareBuild);
 
     // Centered if it fits on one line, else wrapped
     auto _TextCentered = [](const ImVec4& col, const char* text)
@@ -1490,7 +1659,12 @@ SKIF_Updater::DrawWindowUpdater (Window* wnd)
         SKIF_ImGui_TextColoredWrapped (col, text);
     };
 
-    if (compareNewer)
+    if (compareBuild)
+    {
+      compareLabel = _("This is a different build of the currently installed version.");
+      compareColor = ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_Success);
+    }
+    else if (compareNewer)
     {
       compareLabel = _("This version is newer than the currently installed.");
       compareColor = ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_Success);
@@ -1592,6 +1766,8 @@ SKIF_Updater::DrawWindowUpdater (Window* wnd)
         if (_inject.bCurrentState)
           _inject._StartStopInject (true);
 
+        RecordPendingInstall ( );
+
         static std::wstring updateRoot = SK_FormatStringW (LR"(%ws\Version\)", _path_cache.specialk_userdata);
         SKIF_Util_OpenURI ( updateRoot + results.filename, SW_SHOWNORMAL, L"OPEN", args.c_str() );
       }
@@ -1610,7 +1786,7 @@ SKIF_Updater::DrawWindowUpdater (Window* wnd)
       if (ImGui::Button (L_("Ignore"), ImVec2 ( fButtonWidth,
                                              25 * SKIF_ImGui_GlobalDPIScale )))
       {
-        SetIgnoredUpdate (SK_UTF8ToWideChar (results.version));
+        SetIgnoredUpdate (SKIF_Updater_GetIgnoreKey (results.version, results.commit));
 
         wnd->show = false;
       }

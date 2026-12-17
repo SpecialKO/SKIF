@@ -498,6 +498,21 @@ SKIF_RegistrySettings::SKIF_RegistrySettings (void)
   if (regKVAutoUpdateVersion.hasData(&hKey))
     wsAutoUpdateVersion    =   regKVAutoUpdateVersion      .getData (&hKey);
 
+  if (regKVInstalledCommit.hasData(&hKey))
+    wsInstalledCommit      =   regKVInstalledCommit        .getData (&hKey);
+
+  if (regKVInstalledFingerprint.hasData(&hKey))
+    wsInstalledFingerprint =   regKVInstalledFingerprint   .getData (&hKey);
+
+  if (regKVPendingVersion.hasData(&hKey))
+    wsPendingVersion       =   regKVPendingVersion         .getData (&hKey);
+
+  if (regKVPendingCommit.hasData(&hKey))
+    wsPendingCommit        =   regKVPendingCommit          .getData (&hKey);
+
+  if (regKVPendingFingerprint.hasData(&hKey))
+    wsPendingFingerprint   =   regKVPendingFingerprint     .getData (&hKey);
+
   std::vector <std::wstring>
     mwzCategories          = regKVCategories               .getData (&hKey);
 

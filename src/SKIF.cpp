@@ -5905,6 +5905,8 @@ SKIF_WndProc (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
             if (_inject.bCurrentState)
               _inject._StartStopInject (true);
 
+            SKIF_Updater::GetInstance ( ).RecordPendingInstall ( );
+
             SKIF_Util_OpenURI (update, SW_SHOWNORMAL, L"OPEN", args.c_str());
           }
 
