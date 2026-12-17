@@ -61,7 +61,7 @@ struct SKIF_Updater {
   struct results_s {
     UpdateFlags state = UpdateFlags_Unknown;
     std::string  version;
-    std::string  commit;                // Holds the commit of the expected new version (empty if unlisted)
+    std::string  sha256;                // Holds the SHA256 of the expected new version's installer (empty if unlisted)
     bool         different_build = false; // The expected new version has the same version number but is a different build
     std::wstring filename;
     std::string  description;           // Holds the expected new version

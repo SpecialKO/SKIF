@@ -620,11 +620,11 @@ struct SKIF_RegistrySettings {
     SKIF_MakeRegKeyWS ( LR"(SOFTWARE\Kaldaien\Special K\)",
                          LR"(Auto-Update Version)" );
 
-  // The commit of the build SKIF last installed, and a fingerprint of the Special K DLL (size and timestamp)
-  //   taken once that install was confirmed. The commit is only trusted while the fingerprint still matches.
-  KeyValue <std::wstring> regKVInstalledCommit =
+  // The SHA256 of the installer SKIF last installed, and a fingerprint of the Special K DLL (size and timestamp)
+  //   taken once that install was confirmed. The SHA256 is only trusted while the fingerprint still matches.
+  KeyValue <std::wstring> regKVInstalledSHA256 =
     SKIF_MakeRegKeyWS ( LR"(SOFTWARE\Kaldaien\Special K\)",
-                         LR"(Installed Commit)" );
+                         LR"(Installed SHA256)" );
 
   KeyValue <std::wstring> regKVInstalledFingerprint =
     SKIF_MakeRegKeyWS ( LR"(SOFTWARE\Kaldaien\Special K\)",
@@ -635,9 +635,9 @@ struct SKIF_RegistrySettings {
     SKIF_MakeRegKeyWS ( LR"(SOFTWARE\Kaldaien\Special K\)",
                          LR"(Pending Version)" );
 
-  KeyValue <std::wstring> regKVPendingCommit =
+  KeyValue <std::wstring> regKVPendingSHA256 =
     SKIF_MakeRegKeyWS ( LR"(SOFTWARE\Kaldaien\Special K\)",
-                         LR"(Pending Commit)" );
+                         LR"(Pending SHA256)" );
 
   KeyValue <std::wstring> regKVPendingFingerprint =
     SKIF_MakeRegKeyWS ( LR"(SOFTWARE\Kaldaien\Special K\)",
@@ -810,10 +810,10 @@ struct SKIF_RegistrySettings {
   std::wstring wsPath;
   std::wstring wsAutoUpdateVersion; // Holds the version the auto-updater is trying to install
   std::wstring wsInstallGUID;       // Holds a GUID for the current install; used for diagnostics and telemetry
-  std::wstring wsInstalledCommit;      // Commit of the build SKIF last installed (see regKVInstalledCommit)
+  std::wstring wsInstalledSHA256;      // SHA256 of the installer SKIF last installed (see regKVInstalledSHA256)
   std::wstring wsInstalledFingerprint; // Fingerprint of the Special K DLL when that install was confirmed
   std::wstring wsPendingVersion;       // Version of an installer SKIF launched but has not yet confirmed
-  std::wstring wsPendingCommit;        // Commit of that installer
+  std::wstring wsPendingSHA256;        // SHA256 of that installer
   std::wstring wsPendingFingerprint;   // Fingerprint of the Special K DLL before that installer ran
 
   // Vectors

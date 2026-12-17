@@ -52,11 +52,11 @@ The update process is performed in this way:
  3. SKIF checks through the listed versions, and tries to find the first one (the top-most one) of the current branch.
 
  4. If a relevant version if found, the version number (the "Name" attribute) is compared to the file/product version of the Special K DLL files.
-    * Versions may list an optional "Commit" attribute. Branches such as Frosted K ship builds with the same version number
-        as other branches, so when the version numbers match, the commit is compared to the one SKIF recorded when it last
-        installed Special K. A different commit is offered as an update (or, if listed below the installed build, a rollback).
-    * SKIF records the commit (registry: "Installed Commit") once the next launch confirms the installer replaced the DLL,
-        along with a fingerprint of the DLL. If something else replaces the DLL later, the recorded commit is no longer used.
+    * Branches such as Frosted K ship builds with the same version number as other branches (or as their own earlier builds),
+        so when the version numbers match, the installer's SHA256 is compared to that of the installer SKIF last installed.
+        A different installer is offered as an update (or, if listed below the installed build, a rollback).
+    * SKIF records the SHA256 (registry: "Installed SHA256") once the next launch confirms the installer replaced the DLL,
+        along with a fingerprint of the DLL. If something else replaces the DLL later, the recorded SHA256 is no longer used.
 
  5. If the found version is newer than the installer version, the installer is downloaded using the provided link.
 
@@ -430,7 +430,7 @@ SKIF_Updater::ClearOldUpdates (void)
   }
 }
 
-// Identifies the installed Special K DLL by its size and last write time. Used to tell whether the commit SKIF recorded
+// Identifies the installed Special K DLL by its size and last write time. Used to tell whether the installer SKIF recorded
 //   for its last install still describes the DLL, or whether something else (a manual install, Special K itself) replaced it.
 static std::wstring
 SKIF_Updater_GetDllFingerprint (void)
@@ -448,39 +448,28 @@ SKIF_Updater_GetDllFingerprint (void)
                                                  fad.ftLastWriteTime.dwHighDateTime, fad.ftLastWriteTime.dwLowDateTime);
 }
 
-// Compares two commit hashes, case-insensitively, allowing one to be an abbreviation of the other (at least 7 characters)
-static bool
-SKIF_Updater_CommitsMatch (std::string a, std::string b)
-{
-  std::transform (a.begin ( ), a.end ( ), a.begin ( ), [](unsigned char c) { return (char)std::tolower (c); });
-  std::transform (b.begin ( ), b.end ( ), b.begin ( ), [](unsigned char c) { return (char)std::tolower (c); });
-
-  const size_t len = std::min (a.length ( ), b.length ( ));
-
-  if (len < 7)
-    return a == b;
-
-  return a.compare (0, len, b, 0, len) == 0;
-}
-
-// The value stored in the registry when a version is ignored: the version, plus the commit when one is listed,
+// The value stored in the registry when a version is ignored: the version, plus the installer's SHA256 when one is listed,
 //   so ignoring one build does not also hide another build with the same version number
 static std::wstring
-SKIF_Updater_GetIgnoreKey (const std::string& version, const std::string& commit)
+SKIF_Updater_GetIgnoreKey (const std::string& version, const std::string& sha256)
 {
-  if (commit.empty ( ))
+  if (sha256.empty ( ))
     return SK_UTF8ToWideChar (version);
 
-  return SK_UTF8ToWideChar (version + "+" + commit);
+  return SK_UTF8ToWideChar (version + "+" + sha256);
 }
 
+// The SHA256 of a version's installer, in lowercase, or empty if none is listed. It identifies the build: every build is its own installer.
 static std::string
-SKIF_Updater_GetCommit (const nlohmann::ordered_json& version)
+SKIF_Updater_GetSHA256 (const nlohmann::ordered_json& version)
 {
-  if (version.contains ("Commit") && version["Commit"].is_string ( ))
-    return version["Commit"].get<std::string> ( );
+  if (! version.contains ("SHA256") || ! version["SHA256"].is_string ( ))
+    return "";
 
-  return "";
+  std::string sha256 = version["SHA256"].get<std::string> ( );
+  std::transform (sha256.begin ( ), sha256.end ( ), sha256.begin ( ), [](unsigned char c) { return (char)std::tolower (c); });
+
+  return sha256;
 }
 
 void
@@ -489,14 +478,14 @@ SKIF_Updater::RecordPendingInstall (void)
   static SKIF_RegistrySettings& _registry   = SKIF_RegistrySettings::GetInstance ( );
 
   _registry.wsPendingVersion     = SK_UTF8ToWideChar (results.version);
-  _registry.wsPendingCommit      = SK_UTF8ToWideChar (results.commit);
+  _registry.wsPendingSHA256      = SK_UTF8ToWideChar (results.sha256);
   _registry.wsPendingFingerprint = SKIF_Updater_GetDllFingerprint ( );
 
   PLOG_INFO << "Launching installer for version " << results.version
-            << ((results.commit.empty ( )) ? std::string (" (no listed commit)") : (" (commit " + results.commit + ")"));
+            << ((results.sha256.empty ( )) ? std::string (" (no listed SHA256)") : (" (SHA256 " + results.sha256 + ")"));
 
   _registry.regKVPendingVersion    .putData (_registry.wsPendingVersion);
-  _registry.regKVPendingCommit     .putData (_registry.wsPendingCommit);
+  _registry.regKVPendingSHA256     .putData (_registry.wsPendingSHA256);
   _registry.regKVPendingFingerprint.putData (_registry.wsPendingFingerprint);
 }
 
@@ -669,7 +658,7 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
 
   PLOG_INFO << "Installed version: " << currentVersion;
 
-  // Work out which build (commit) of the installed version is in place, if SKIF installed it
+  // Work out which build (installer) of the installed version is in place, if SKIF installed it
   const std::wstring currentFingerprint = SKIF_Updater_GetDllFingerprint ( );
 
   // An installer launched by a previous process of SKIF: the installer closes SKIF, so the first check of a
@@ -683,9 +672,9 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
     if (dllChanged && SKIF_Util_CompareVersionStrings (SK_WideCharToUTF8 (_registry.wsPendingVersion), currentVersion) == 0)
     {
       PLOG_INFO << "Confirmed the install of version " << _registry.wsPendingVersion
-                << ((_registry.wsPendingCommit.empty ( )) ? std::wstring (L" (no listed commit)") : (L" (commit " + _registry.wsPendingCommit + L")"));
+                << ((_registry.wsPendingSHA256.empty ( )) ? std::wstring (L" (no listed SHA256)") : (L" (SHA256 " + _registry.wsPendingSHA256 + L")"));
 
-      _registry.wsInstalledCommit      = _registry.wsPendingCommit;
+      _registry.wsInstalledSHA256      = _registry.wsPendingSHA256;
       _registry.wsInstalledFingerprint = currentFingerprint;
     }
 
@@ -694,28 +683,28 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
       PLOG_WARNING << "The installer for version " << _registry.wsPendingVersion << " does not appear to have been installed.";
     }
 
-    _registry.regKVInstalledCommit     .putData (_registry.wsInstalledCommit);
+    _registry.regKVInstalledSHA256     .putData (_registry.wsInstalledSHA256);
     _registry.regKVInstalledFingerprint.putData (_registry.wsInstalledFingerprint);
 
     _registry.wsPendingVersion     = L"";
-    _registry.wsPendingCommit      = L"";
+    _registry.wsPendingSHA256      = L"";
     _registry.wsPendingFingerprint = L"";
     _registry.regKVPendingVersion    .putData (_registry.wsPendingVersion);
-    _registry.regKVPendingCommit     .putData (_registry.wsPendingCommit);
+    _registry.regKVPendingSHA256     .putData (_registry.wsPendingSHA256);
     _registry.regKVPendingFingerprint.putData (_registry.wsPendingFingerprint);
   }
   firstCheckOfProcess = false;
 
-  // The recorded commit only describes the DLL as long as nothing else has replaced the DLL since
-  const std::string installedCommit =
-    (! _registry.wsInstalledCommit.empty ( ) && ! currentFingerprint.empty ( ) && _registry.wsInstalledFingerprint == currentFingerprint)
-      ? SK_WideCharToUTF8 (_registry.wsInstalledCommit)
+  // The recorded SHA256 only describes the DLL as long as nothing else has replaced the DLL since
+  const std::string installedSHA256 =
+    (! _registry.wsInstalledSHA256.empty ( ) && ! currentFingerprint.empty ( ) && _registry.wsInstalledFingerprint == currentFingerprint)
+      ? SK_WideCharToUTF8 (_registry.wsInstalledSHA256)
       : "";
 
-  if (! installedCommit.empty ( ))
-    PLOG_INFO << "Installed commit: " << installedCommit;
+  if (! installedSHA256.empty ( ))
+    PLOG_INFO << "Installed SHA256: " << installedSHA256;
   else
-    PLOG_INFO << "Installed commit: unknown";
+    PLOG_INFO << "Installed SHA256: unknown";
 
   // Populate update channels (only on the first run)
   static bool
@@ -797,20 +786,20 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
 
           int versionDiff = SKIF_Util_CompareVersionStrings (branchVersion, currentVersion);
 
-          // Branches such as Frosted K ship builds with the same version number as other branches,
-          //   so tell builds of the installed version apart by their commit where possible.
-          std::string branchCommit   = SKIF_Updater_GetCommit (version);
+          // Branches such as Frosted K ship builds with the same version number as other branches (or as their own
+          //   earlier builds), so tell builds of the installed version apart by their installer where possible.
+          std::string branchSHA256   = SKIF_Updater_GetSHA256 (version);
           bool        differentBuild = false;
 
           if (versionDiff == 0)
           {
-            if (! installedCommit.empty ( ) && ! branchCommit.empty ( ))
-              differentBuild = ! SKIF_Updater_CommitsMatch (branchCommit, installedCommit);
+            if (! installedSHA256.empty ( ) && ! branchSHA256.empty ( ))
+              differentBuild = (branchSHA256 != installedSHA256);
 
-            // The installed build is unknown (installed before SKIF recorded commits, or by other means), but the user
+            // The installed build is unknown (installed before SKIF recorded installers, or by other means), but the user
             //   just switched channels: the latest version of the new channel is a different build unless it is also
             //   listed for the previous channel.
-            else if (installedCommit.empty ( ) && changedUpdateChannel && ! absoluteLatest)
+            else if (installedSHA256.empty ( ) && changedUpdateChannel && ! absoluteLatest)
             {
               bool listedForPrevious = false;
 
@@ -829,7 +818,7 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
           if (differentBuild)
           {
             versionDiff = (passedInstalledBuild) ? -1 : 1;
-            PLOG_VERBOSE << "Version " << branchVersion << (branchCommit.empty ( ) ? std::string ( ) : (" (commit " + branchCommit + ")"))
+            PLOG_VERBOSE << "Version " << branchVersion << (branchSHA256.empty ( ) ? std::string ( ) : (" (SHA256 " + branchSHA256 + ")"))
                          << " is a different build than the one installed; treating it as " << ((versionDiff > 0) ? "newer" : "older") << ".";
           }
 
@@ -903,7 +892,7 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
                 filename = branchInstaller.substr (branchInstaller.find_last_of(L"/") + 1);
 
               _res.version         = branchVersion;
-              _res.commit          = branchCommit;
+              _res.sha256          = branchSHA256;
               _res.different_build = differentBuild;
               _res.filename        = filename;
               _res.description   = version["Description"] .get<std::string>();
@@ -918,7 +907,7 @@ SKIF_Updater::PerformUpdateCheck (results_s& _res)
               }
 
               // A plain version (as stored by the rollback button and older versions of SKIF) ignores every build of that version
-              if (_registry.wsIgnoreUpdate == SKIF_Updater_GetIgnoreKey (_res.version, _res.commit) ||
+              if (_registry.wsIgnoreUpdate == SKIF_Updater_GetIgnoreKey (_res.version, _res.sha256) ||
                   _registry.wsIgnoreUpdate == SK_UTF8ToWideChar         (_res.version))
               {
                 PLOG_INFO << "Version is set to be ignored!";
@@ -1786,7 +1775,7 @@ SKIF_Updater::DrawWindowUpdater (Window* wnd)
       if (ImGui::Button (L_("Ignore"), ImVec2 ( fButtonWidth,
                                              25 * SKIF_ImGui_GlobalDPIScale )))
       {
-        SetIgnoredUpdate (SKIF_Updater_GetIgnoreKey (results.version, results.commit));
+        SetIgnoredUpdate (SKIF_Updater_GetIgnoreKey (results.version, results.sha256));
 
         wnd->show = false;
       }
