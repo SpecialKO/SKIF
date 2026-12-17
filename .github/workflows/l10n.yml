@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     # Fails if a text was added, changed or removed without running tools\l10n_extract.ps1
     #   (moved code, i.e. changed line numbers alone, does not count)
