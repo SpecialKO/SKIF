@@ -7,6 +7,9 @@
 //     resources (l10n.rc), and optionally loaded from <Special K folder>\Languages\*.po, which take priority over
 //       the embedded ones (lets translators test their work without a build).
 //
+//   A language can name a UI font with an X-Font header: a file in Special K's Fonts folder (or Windows' Fonts
+//     folder). It is used as the primary UI font while that language is active; the default font remains a fallback.
+//
 //   Text shown in the UI is wrapped in one of the macros below, which also marks it for the extractor
 //     (tools\l10n_extract.ps1) that generates the template (resources\l10n\SKIF.pot):
 //
@@ -77,6 +80,7 @@ public:
   bool         ApplyPendingLanguage (void);                     // Main thread, between frames. True if the active language changed
   std::string  GetPreferred         (void) const;               // The setting as given (empty = follow Windows)
   std::string  GetLanguage          (void) const;               // The active language (TagEnglish if none)
+  std::string  GetLanguageFont      (const std::string& tag) const; // X-Font header of a language, or empty
   std::string  ResolveLanguage      (const std::string& preferred) const; // The language a setting results in
   uint32_t     GetGeneration        (void) const { return _generation.load ( ); } // Incremented on every change of the active language
 

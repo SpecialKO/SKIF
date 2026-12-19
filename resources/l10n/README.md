@@ -1,11 +1,12 @@
 # Translations of SKIF
 
-SKIF uses gettext `.po` files, read directly by SKIF (no compiling, no third-party tools).
+SKIF uses gettext `.po` files, read directly by SKIF (no compiling, no third-party tools). By default it follows the Windows display language; a translation dropped into `<Special K folder>\Languages\` takes priority over an embedded one and is listed in Settings > Appearance after SKIF restarts.
 
 | File | What it is |
 | --- | --- |
 | `SKIF.pot` | The template: every translatable English text. Generated, do not edit by hand. |
 | `<language>.po` | One translation per language, e.g. `de.po`, `pt_BR.po`, `zh_Hans.po`. |
+| `zh_Hans.po` | Simplified Chinese, including the font name used by the Chinese UI. |
 | `en-x-pirate.po` | An example: a complete translation into Pirate English, not embedded. Try it via the `Languages` folder (see *Testing a translation*). |
 | `..\..\l10n.rc` | Lists the `.po` files that are embedded in `SKIF.exe`. |
 | `..\..\tools\l10n_extract.ps1` | Regenerates `SKIF.pot` from the sources. |
@@ -51,6 +52,21 @@ Some English words need a different translation depending on where they are. Tho
 | `display` | Information about a monitor (e.g. an *Unknown* model). |
 | `diagnostics` | The levels of diagnostics (*None*, *Normal*, *Enhanced*). |
 | `log level` | The levels of the log (*Error*, *Warning*, ...). |
+
+### Fonts
+
+A language can choose its own primary UI font with an optional `X-Font` header:
+
+```po
+"X-Font: SourceHanSansCN-Regular.otf\n"
+```
+
+The value is a font file name (not a path). SKIF looks for it in its `Fonts` folder first and then in
+the Windows Fonts folder. The `Fonts` folder is the one SKIF creates next to `SKIF.exe` when the
+install folder is writable, otherwise under `Documents\My Mods\SpecialK`. Source Han Sans CN is
+bundled with SKIF and extracted there as `SourceHanSansCN-Regular.otf`; the bundled Chinese
+language pack uses it. If the file is not found, or no `X-Font` is set, SKIF keeps using its
+default fonts and the usual regional fallbacks. Missing glyphs still fall back to those fonts.
 
 ### Limits
 

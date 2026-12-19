@@ -24,7 +24,9 @@ New versions are distributed through the packaged Special K installer available 
 - Disable/blacklist Special K for games or processes
 - Detect injected games or processes as well as common conflicts that may cause issues
 - Shows active multiplane overlay (MPO) support of the system, and manage Vulkan layers
-- Available in English and German
+- Available in English, German, and Simplified Chinese, with support for more languages from `.po` files
+- Follows the Windows display language by default; the language can be changed in Settings > Appearance
+- Language packs can be dropped into the `Languages` folder and can specify a custom UI font stored in the `Fonts` folder (Source Han Sans is bundled for Chinese)
 - *and various other features..*
 
 ## Platforms
@@ -132,6 +134,7 @@ These work system-wide, even when SKIF is minimized, and can be rebound on the S
 * Uses the [SteamDB File Detection Rule Sets](https://github.com/SteamDatabase/FileDetectionRuleSets), licensed under [MIT](https://github.com/SteamDatabase/FileDetectionRuleSets/blob/main/LICENSE).
 * Uses [DirectX Texture Library](http://go.microsoft.com/fwlink/?LinkId=248926), licensed under [MIT](https://github.com/microsoft/DirectXTex/blob/main/LICENSE).
 * Uses [Font Awesome Free v6.2.1](https://fontawesome.com/v6/download), licensed under [SIL OFL 1.1 License](https://scripts.sil.org/OFL).
+* Uses [Source Han Sans CN](https://github.com/adobe-fonts/source-han-sans), Copyright 2014-2025 Adobe, licensed under [SIL OFL 1.1](resources/fonts/LICENSE-SourceHanSans.txt).
 * Uses [JSON for Modern C++](https://github.com/nlohmann/json), licensed under [MIT](https://github.com/nlohmann/json/blob/develop/LICENSE.MIT).
 * Uses [PicoSHA2](https://github.com/okdshin/PicoSHA2), licensed under [MIT](https://github.com/okdshin/PicoSHA2/blob/master/LICENSE).
 * Uses [Plog](https://github.com/SergiusTheBest/plog), licensed under [MIT](https://github.com/SergiusTheBest/plog/blob/master/LICENSE).

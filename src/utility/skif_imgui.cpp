@@ -7,6 +7,7 @@
 #include <unordered_set>
 #include <unordered_map>
 #include <map>
+#include <utility>
 
 #include <utility/sk_utility.h>
 #include <utility/utility.h>
@@ -14,6 +15,8 @@
 #include <utility/fsutil.h>
 #include <utility/registry.h>
 #include <utility/injection.h>
+
+#include "../resource.h"
 
 #include <fonts/fa_621.h>
 #include <fonts/fa_621b.h>
@@ -28,6 +31,9 @@ bool                  bScrollbarX;
 bool                  bScrollbarY;
 ImFont*               fontConsolas = nullptr;
 float                 fPosXLMEnd   = 0.0f;
+
+// X-Font header of the active UI language (a file in Special K's Fonts folder), used as the primary UI font
+static std::string    SKIF_ImGui_LanguageFont;
 
 // Extended character sets, loaded on demand (see SKIF_ImGui_MissingGlyphCallback)
 enum SKIF_ImGui_ExtFont {
@@ -2216,6 +2222,15 @@ SKIF_ImGui_SetUILanguage (const std::string& tag)
     rebuild = true;
   }
 
+  // X-Font lets a language pack choose the primary UI font; it lives in Special K's Fonts folder
+  std::string language_font = SKIF_L10n::GetInstance ( ).GetLanguageFont (tag);
+
+  if (language_font != SKIF_ImGui_LanguageFont)
+  {
+    SKIF_ImGui_LanguageFont = std::move (language_font);
+    rebuild = true;
+  }
+
   return rebuild;
 }
 
@@ -2253,6 +2268,55 @@ SKIF_ImGui_LoadFont ( const std::wstring& filename, float point_size, ImFontConf
   }
 
   return (ImFont *)nullptr;
+}
+
+static bool
+SKIF_ImGui_UnpackFontResource (int resource_id, const std::filesystem::path& destination)
+{
+  std::error_code ec;
+
+  if (std::filesystem::is_regular_file (destination, ec))
+    return true;
+
+  HMODULE hModule = GetModuleHandleW (nullptr);
+  HRSRC   hRes    = FindResourceW (hModule, MAKEINTRESOURCEW (resource_id), RT_RCDATA);
+
+  if (hRes == nullptr)
+    return false;
+
+  const DWORD   size  = SizeofResource (hModule, hRes);
+  const HGLOBAL hData = LoadResource   (hModule, hRes);
+  const void*   data  = hData ? LockResource (hData) : nullptr;
+
+  if (data == nullptr || size == 0)
+    return false;
+
+  std::filesystem::path temp = destination;
+  temp += L".tmp" + std::to_wstring (GetCurrentProcessId ( ));
+
+  {
+    std::ofstream out (temp, std::ios::binary | std::ios::trunc);
+
+    if (! out)
+      return false;
+
+    out.write (static_cast <const char*> (data), static_cast <std::streamsize> (size));
+
+    if (! out)
+    {
+      out.close ( );
+      std::filesystem::remove (temp, ec);
+      return false;
+    }
+  }
+
+  if (! MoveFileExW (temp.c_str ( ), destination.c_str ( ), MOVEFILE_REPLACE_EXISTING))
+  {
+    std::filesystem::remove (temp, ec);
+    return std::filesystem::is_regular_file (destination, ec);
+  }
+
+  return true;
 }
 
 void
@@ -2317,14 +2381,66 @@ SKIF_ImGui_InitFonts (float fontSize, bool extendedCharsets)
   if (! std::filesystem::exists (            fontDir, ec))
         std::filesystem::create_directories (fontDir, ec);
 
+  // Ship Source Han Sans for the Simplified Chinese UI and make it available to language packs through X-Font
+  const std::filesystem::path source_han_font =
+    fontDir / L"SourceHanSansCN-Regular.otf";
+
+  if (! SKIF_ImGui_UnpackFontResource (IDR_FONT_SOURCEHANSANS, source_han_font))
+    PLOG_WARNING << "[Fonts] Could not extract the embedded Source Han Sans font.";
+
+  std::wstring language_font_path;
+
+  if (! SKIF_ImGui_LanguageFont.empty ( ))
+  {
+    const std::filesystem::path language_font =
+      SK_UTF8ToWideChar (SKIF_ImGui_LanguageFont);
+
+    // The header names a file, not a path; only the Fonts folder (or Windows' own Fonts folder) is searched
+    if (! language_font.has_root_name ( ) && ! language_font.has_root_directory ( ) && ! language_font.has_parent_path ( ))
+    {
+      const std::filesystem::path user_font =
+        fontDir / language_font;
+
+      if (std::filesystem::is_regular_file (user_font, ec))
+        language_font_path = user_font.wstring ( );
+      else
+      {
+        const std::filesystem::path system_font =
+          std::filesystem::path (SK_GetFontsDir ( )) / language_font;
+
+        if (std::filesystem::is_regular_file (system_font, ec))
+          language_font_path = system_font.wstring ( );
+      }
+    }
+
+    if (language_font_path.empty ( ))
+      PLOG_WARNING << "[Fonts] Language font \"" << SKIF_ImGui_LanguageFont
+                   << "\" was not found; using the default UI font.";
+  }
+
   // Core character set (since 1.92 all of the font's characters, e.g. also Cyrillic, Greek, Thai and Vietnamese)
-  SKIF_ImGui_LoadFont     (standardFont, fontSize, &font_cfg);
+  bool loaded_language_font = false;
+
+  if (! useDefaultFont && ! language_font_path.empty ( ))
+  {
+    if (SKIF_ImGui_LoadFont (language_font_path, fontSize, &font_cfg) != nullptr)
+      loaded_language_font = true;
+    else
+      PLOG_WARNING << "[Fonts] Could not load language font \"" << SKIF_ImGui_LanguageFont << "\"; using the default UI font.";
+  }
+
+  if (! loaded_language_font)
+    SKIF_ImGui_LoadFont (standardFont, fontSize, &font_cfg);
   //SKIF_ImGui_LoadFont     ((fontDir / L"NotoSans-Regular.ttf"), fontSize, &font_cfg);
 
-  if (! useDefaultFont)
+  if (! useDefaultFont || loaded_language_font)
   {
     font_cfg.MergeMode = true;
   }
+
+  // Keep the broad-coverage default font as a fallback for characters the language font lacks
+  if (loaded_language_font)
+    SKIF_ImGui_LoadFont (standardFont, fontSize, &font_cfg);
 
   // Load extended character sets when SKIF is not used as a launcher, once one of their characters has been missing
   if (extendedCharsets)

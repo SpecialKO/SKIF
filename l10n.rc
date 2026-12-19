@@ -13,3 +13,4 @@
 //   pt_BR   SKIF_PO "resources\\l10n\\pt_BR.po"
 
 de           SKIF_PO "resources\\l10n\\de.po"
+zh_Hans      SKIF_PO "resources\\l10n\\zh_Hans.po"
