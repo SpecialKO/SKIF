@@ -16,6 +16,12 @@
     <Filter Include="Source Files\ImGui">
       <UniqueIdentifier>{63076e31-4f80-4ca1-b4af-bfe9a9c359b2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\lzma">
+      <UniqueIdentifier>{6d0f3c2a-8b1e-4f5a-9c7d-2e4b1a6f8c30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\lzma">
+      <UniqueIdentifier>{a3e9b7c1-5d2f-4e8a-b6c0-7f1d9e2a4b58}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source Files\libwebp">
       <UniqueIdentifier>{4f74a996-f2cc-5b04-95d5-e1a81299a0f3}</UniqueIdentifier>
     </Filter>
@@ -243,6 +249,54 @@
     <ClInclude Include="include\utility\updater.h">
       <Filter>Header Files\Utility</Filter>
     </ClInclude>
+    <ClInclude Include="include\utility\skplugin.h">
+      <Filter>Header Files\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\7z.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\7zAlloc.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\7zBuf.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\7zCrc.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\7zFile.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\7zTypes.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\7zVersion.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\Bcj2.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\Bra.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\Compiler.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\CpuArch.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\Delta.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\Lzma2Dec.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\LzmaDec.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="packages_misc\lzma\Precomp.h">
+      <Filter>Header Files\lzma</Filter>
+    </ClInclude>
     <ClInclude Include="include\utility\drvreset.h">
       <Filter>Header Files\Utility</Filter>
     </ClInclude>
@@ -466,6 +520,57 @@
     </ClCompile>
     <ClCompile Include="src\utility\updater.cpp">
       <Filter>Source Files\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utility\skplugin.cpp">
+      <Filter>Source Files\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zAlloc.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zArcIn.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zBuf.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zCrc.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zCrcOpt.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zDec.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zFile.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zStream.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Bcj2.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Bra.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Bra86.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\BraIA64.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\CpuArch.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Delta.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Lzma2Dec.c">
+      <Filter>Source Files\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\LzmaDec.c">
+      <Filter>Source Files\lzma</Filter>
     </ClCompile>
     <ClCompile Include="src\utility\drvreset.cpp">
       <Filter>Source Files\Utility</Filter>

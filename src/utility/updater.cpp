@@ -84,7 +84,7 @@ SKIF_Updater::SKIF_Updater (void)
   // [Startup] timing (verbose) of the constructor
   const DWORD dwCtorStart = SKIF_Util_timeGetTime1 ( );
 
-  if (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode)
+  if (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode && ! _Signal.PlugInPackage)
   {
     // Clearing out old installers...
     ClearOldUpdates ( );
@@ -119,7 +119,7 @@ SKIF_Updater::SKIF_Updater (void)
     bool SKIF_NoInternet = false;
 
     // Sleep if SKIF is being used as a lancher, exiting, or we have no internet
-    while (_Signal.Launcher || _Signal.LauncherURI || _Signal.Quit || _Signal.ServiceMode)
+    while (_Signal.Launcher || _Signal.LauncherURI || _Signal.Quit || _Signal.ServiceMode || _Signal.PlugInPackage)
     {
       SleepConditionVariableCS (
         &UpdaterPaused, &UpdaterJob,

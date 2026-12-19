@@ -460,6 +460,22 @@
     <ClInclude Include="src\tabs\library\library_ui.h" />
     <ClInclude Include="include\tabs\settings.h" />
     <ClInclude Include="include\utility\updater.h" />
+    <ClInclude Include="include\utility\skplugin.h" />
+    <ClInclude Include="packages_misc\lzma\7z.h" />
+    <ClInclude Include="packages_misc\lzma\7zAlloc.h" />
+    <ClInclude Include="packages_misc\lzma\7zBuf.h" />
+    <ClInclude Include="packages_misc\lzma\7zCrc.h" />
+    <ClInclude Include="packages_misc\lzma\7zFile.h" />
+    <ClInclude Include="packages_misc\lzma\7zTypes.h" />
+    <ClInclude Include="packages_misc\lzma\7zVersion.h" />
+    <ClInclude Include="packages_misc\lzma\Bcj2.h" />
+    <ClInclude Include="packages_misc\lzma\Bra.h" />
+    <ClInclude Include="packages_misc\lzma\Compiler.h" />
+    <ClInclude Include="packages_misc\lzma\CpuArch.h" />
+    <ClInclude Include="packages_misc\lzma\Delta.h" />
+    <ClInclude Include="packages_misc\lzma\Lzma2Dec.h" />
+    <ClInclude Include="packages_misc\lzma\LzmaDec.h" />
+    <ClInclude Include="packages_misc\lzma\Precomp.h" />
     <ClInclude Include="include\utility\vfs.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="targetver.h" />
@@ -705,6 +721,55 @@
     <ClCompile Include="src\tabs\library\library_properties.cpp" />
     <ClCompile Include="src\tabs\settings.cpp" />
     <ClCompile Include="src\utility\updater.cpp" />
+    <ClCompile Include="src\utility\skplugin.cpp" />
+    <ClCompile Include="packages_misc\lzma\7zAlloc.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zArcIn.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zBuf.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zCrc.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zCrcOpt.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zDec.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zFile.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\7zStream.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Bcj2.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Bra.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Bra86.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\BraIA64.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\CpuArch.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Delta.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\Lzma2Dec.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="packages_misc\lzma\LzmaDec.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
     <ClCompile Include="src\utility\vfs.cpp" />
   </ItemGroup>
   <ItemGroup>

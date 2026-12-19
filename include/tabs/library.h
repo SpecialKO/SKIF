@@ -26,3 +26,4 @@
 #include <stores/Steam/app_record.h>
 
 void SKIF_UI_Tab_DrawLibrary (void);
+bool SKIF_Library_CheckStores (void); // The stores' change checks; their first call sets the stores up (before the library's first population)

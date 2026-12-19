@@ -91,6 +91,7 @@ constexpr  int           SKIF_HotKey_SVC        = 1338; // Win + Shift + Insert
 
 //constexpr const  char*   SKIF_LOG_SEPARATOR     = "----------------------------";
 constexpr const wchar_t* SKIF_NotifyIcoClass    = L"SKIF_NotificationIcon";
+constexpr const wchar_t* SKIF_NotifyIcoTitlePlugIn = L"Special K Plug-In Notification Icon"; // The title of an instance installing a plug-in
 constexpr const wchar_t* SKIF_AppUserModelID    = L"SpecialK.Injection.Frontend";
 
 // Enums
@@ -140,6 +141,7 @@ struct SKIF_Signals { // Used for command line arguments
   BOOL LauncherURI          = FALSE;
   BOOL CheckForUpdates      = FALSE;
   BOOL ServiceMode          = FALSE;
+  BOOL PlugInPackage        = FALSE; // A .skplugin file opened from Explorer
 
   // Optional functionality
   BOOL _RemoveSteamAppIDtxt = FALSE; // Removes the steam_appid.txt file if it is present in the target folder

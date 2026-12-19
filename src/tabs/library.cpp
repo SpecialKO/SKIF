@@ -903,6 +903,98 @@ GetLibraryTab (void)
 
 
 
+// The stores' change checks, run before the library is populated, and from then on whenever the library is shown. The first
+//   call of each also sets the store up (its libraries, paths, wait objects): the library needs it before its first
+//     population, also when it is populated without the library tab (a .skplugin opened without SKIF running).
+//   True if a store's installed games changed. Main thread
+bool
+SKIF_Library_CheckStores (void)
+{
+  static SKIF_RegistrySettings& _registry   = SKIF_RegistrySettings::GetInstance ( );
+  static SKIF_EpicCollection&   _epic       = SKIF_EpicCollection  ::GetInstance ( );
+
+  bool changed = false;
+
+  static DWORD time_preprocessing, time_current;
+
+  SK_RunOnce (
+    time_preprocessing = SKIF_Util_timeGetTime1();
+    time_current = time_preprocessing;
+  )
+
+  // Sets up a wait object on UITab_Library
+  if (SKIF_Steam_areLibrariesSignaled () && _registry.bLibrarySteam)
+    changed = true;
+
+  SK_RunOnce (
+    PLOG_DEBUG << "[Library Pre-Processing] Steam took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
+    time_current = SKIF_Util_timeGetTime1 ( );
+  )
+
+  // Sets up a wait object on UITab_Library
+  if (_epic.isSignaled ( ) && _registry.bLibraryEpic)
+    changed = true;
+
+  SK_RunOnce (
+    PLOG_DEBUG << "[Library Pre-Processing] Epic took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
+    time_current = SKIF_Util_timeGetTime1 ( );
+  )
+
+  // Sets up a wait object on UITab_Library
+  if (SKIF_GOG_hasInstalledGamesChanged ( ) && _registry.bLibraryGOG)
+    changed = true;
+
+  // Does not set up a wait object
+  if (SKIF_GOG_hasGalaxySettingsChanged ( ) && _registry.bLibraryGOG)
+    SKIF_GOG_UpdateGalaxyUserID ( );
+
+  SK_RunOnce (
+    PLOG_DEBUG << "[Library Pre-Processing] GOG took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
+    time_current = SKIF_Util_timeGetTime1 ( );
+  )
+
+  // Does not set up a wait object; checked only while enabled (it enumerates the Uninstall key when that changes)
+  if (_registry.bLibraryEA && SKIF_EA_hasInstalledGamesChanged ( ))
+    changed = true;
+
+  SK_RunOnce (
+    PLOG_DEBUG << "[Library Pre-Processing] EA took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
+    time_current = SKIF_Util_timeGetTime1 ( );
+  )
+
+  // Does not set up a wait object; checked only while enabled (it queries butler.db when the database files change)
+  if (_registry.bLibraryitch && SKIF_itch_hasInstalledGamesChanged ( ))
+    changed = true;
+
+  SK_RunOnce (
+    PLOG_DEBUG << "[Library Pre-Processing] itch took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
+    time_current = SKIF_Util_timeGetTime1 ( );
+  )
+
+  // Does not set up a wait object; checked only while enabled (it reads Launcher\Installs, and re-reads the
+  //   configurations cache when that file changes)
+  if (_registry.bLibraryUbisoft && SKIF_Ubisoft_hasInstalledGamesChanged ( ))
+    changed = true;
+
+  SK_RunOnce (
+    PLOG_DEBUG << "[Library Pre-Processing] Ubisoft took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
+    time_current = SKIF_Util_timeGetTime1 ( );
+  )
+
+  time_current = SKIF_Util_timeGetTime1 ( );
+
+  // Sets up a wait object on UITab_Library
+  if (SKIF_Xbox_hasInstalledGamesChanged ( ) && _registry.bLibraryXbox)
+    changed = true;
+
+  SK_RunOnce (
+    PLOG_DEBUG << "[Library Pre-Processing] Xbox took "          << (SKIF_Util_timeGetTime1 ( ) - time_current)       << " ms.";
+    PLOG_DEBUG << "[Library Pre-Processing] Total process took " << (SKIF_Util_timeGetTime1 ( ) - time_preprocessing) << " ms.";
+  )
+
+  return changed;
+}
+
 void
 SKIF_UI_Tab_DrawLibrary (void)
 {
@@ -945,82 +1037,8 @@ SKIF_UI_Tab_DrawLibrary (void)
   //       otherwise SKIF can end up with signaled objects that's never cleared !!!
   if (! ImGui::IsAnyMouseDown ( ) || ! SKIF_ImGui_IsFocused ( ))
   {
-    static DWORD time_preprocessing, time_current;
-
-    SK_RunOnce (
-      time_preprocessing = SKIF_Util_timeGetTime1();
-      time_current = time_preprocessing;
-    )
-
-    // Sets up a wait object on UITab_Library
-    if (SKIF_Steam_areLibrariesSignaled () && _registry.bLibrarySteam)
+    if (SKIF_Library_CheckStores ( ))
       RepopulateGames = true;
-
-    SK_RunOnce (
-      PLOG_DEBUG << "[Library Pre-Processing] Steam took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
-      time_current = SKIF_Util_timeGetTime1 ( );
-    )
-
-    // Sets up a wait object on UITab_Library
-    if (_epic.isSignaled ( ) && _registry.bLibraryEpic)
-      RepopulateGames = true;
-
-    SK_RunOnce (
-      PLOG_DEBUG << "[Library Pre-Processing] Epic took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
-      time_current = SKIF_Util_timeGetTime1 ( );
-    )
-
-    // Sets up a wait object on UITab_Library
-    if (SKIF_GOG_hasInstalledGamesChanged ( ) && _registry.bLibraryGOG)
-      RepopulateGames = true;
-
-    // Does not set up a wait object
-    if (SKIF_GOG_hasGalaxySettingsChanged ( ) && _registry.bLibraryGOG)
-      SKIF_GOG_UpdateGalaxyUserID ( );
-
-    SK_RunOnce (
-      PLOG_DEBUG << "[Library Pre-Processing] GOG took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
-      time_current = SKIF_Util_timeGetTime1 ( );
-    )
-
-    // Does not set up a wait object; checked only while enabled (it enumerates the Uninstall key when that changes)
-    if (_registry.bLibraryEA && SKIF_EA_hasInstalledGamesChanged ( ))
-      RepopulateGames = true;
-
-    SK_RunOnce (
-      PLOG_DEBUG << "[Library Pre-Processing] EA took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
-      time_current = SKIF_Util_timeGetTime1 ( );
-    )
-
-    // Does not set up a wait object; checked only while enabled (it queries butler.db when the database files change)
-    if (_registry.bLibraryitch && SKIF_itch_hasInstalledGamesChanged ( ))
-      RepopulateGames = true;
-
-    SK_RunOnce (
-      PLOG_DEBUG << "[Library Pre-Processing] itch took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
-      time_current = SKIF_Util_timeGetTime1 ( );
-    )
-
-    // Does not set up a wait object; checked only while enabled (it reads Launcher\Installs, and re-reads the
-    //   configurations cache when that file changes)
-    if (_registry.bLibraryUbisoft && SKIF_Ubisoft_hasInstalledGamesChanged ( ))
-      RepopulateGames = true;
-
-    SK_RunOnce (
-      PLOG_DEBUG << "[Library Pre-Processing] Ubisoft took " << (SKIF_Util_timeGetTime1 ( ) - time_current) << " ms.";
-      time_current = SKIF_Util_timeGetTime1 ( );
-    )
-
-    time_current = SKIF_Util_timeGetTime1 ( );
-
-    // Sets up a wait object on UITab_Library
-    if (SKIF_Xbox_hasInstalledGamesChanged ( ) && _registry.bLibraryXbox)
-      RepopulateGames = true;
-
-    SK_RunOnce (
-      PLOG_DEBUG << "[Library Pre-Processing] Xbox took "          << (SKIF_Util_timeGetTime1 ( ) - time_current)       << " ms.";
-      PLOG_DEBUG << "[Library Pre-Processing] Total process took " << (SKIF_Util_timeGetTime1 ( ) - time_preprocessing) << " ms.";
-    )
   }
 
   // We cannot manipulate the apps array while the game worker thread is running, nor any active icon workers
