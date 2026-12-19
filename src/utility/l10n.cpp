@@ -346,6 +346,7 @@ struct SKIF_L10n::Catalog
   std::string             tag;
   std::string             source;     // Where it was loaded from (for the log)
   std::string             name;       // X-Language-Name header, if any (for languages Windows has no name for)
+  std::string             font;       // X-Font header, if any (a file in the Fonts folder)
   int                     total      = 0;
   int                     translated = 0; // At startup, counted by SKIF_L10n_ScanPO ( ); exact once loaded
   SKIF_L10n_PluralRule    plural;
@@ -505,10 +506,10 @@ SKIF_L10n_ParseQuoted (std::string_view line, size_t pos, std::string& out)
 }
 
 // The header of a .po file (the msgstr of the entry with an empty msgid): its language, its plural forms (if plural is
-//   not nullptr), and the name of the language from X-Language-Name (if name is not nullptr). True if it has a
-//     Plural-Forms line.
+//   not nullptr), the name of the language from X-Language-Name (if name is not nullptr), and the optional UI font from
+//     X-Font (if font is not nullptr). True if it has a Plural-Forms line.
 static bool
-SKIF_L10n_ParseHeader (std::string_view header, const SKIF_L10n::Catalog& cat, std::string& language, SKIF_L10n_PluralRule* plural, std::string* name = nullptr)
+SKIF_L10n_ParseHeader (std::string_view header, const SKIF_L10n::Catalog& cat, std::string& language, SKIF_L10n_PluralRule* plural, std::string* name = nullptr, std::string* font = nullptr)
 {
   bool has_plural_forms = false;
 
@@ -529,6 +530,8 @@ SKIF_L10n_ParseHeader (std::string_view header, const SKIF_L10n::Catalog& cat, s
       language = SKIF_L10n_NormalizeTag (value);
     else if (key == "x-language-name" && name != nullptr)
       *name = std::string (value);
+    else if (key == "x-font" && font != nullptr)
+      *font = std::string (value);
     else if (key == "plural-forms")
     {
       has_plural_forms = true;
@@ -586,7 +589,7 @@ SKIF_L10n_ScanPO (std::string_view data, SKIF_L10n::Catalog& cat)
     if (e.has_id)
     {
       if (! e.has_ctx && ! e.id_text)
-        SKIF_L10n_ParseHeader (e.header, cat, language, nullptr, &cat.name);
+        SKIF_L10n_ParseHeader (e.header, cat, language, nullptr, &cat.name, &cat.font);
 
       else
       {
@@ -714,7 +717,7 @@ SKIF_L10n_ParsePO (std::string_view data, SKIF_L10n::Catalog& cat)
       if (! e.has_ctx && e.id.empty ( ))
       {
         // Header
-        if (SKIF_L10n_ParseHeader ((e.str.empty ( )) ? std::string_view ( ) : std::string_view (e.str [0]), cat, language, &cat.plural))
+        if (SKIF_L10n_ParseHeader ((e.str.empty ( )) ? std::string_view ( ) : std::string_view (e.str [0]), cat, language, &cat.plural, nullptr, &cat.font))
           has_plural_forms = true;
       }
 
@@ -1259,6 +1262,15 @@ SKIF_L10n::GetLanguage (void) const
 {
   Catalog* cat = _active.load ( );
   return (cat != nullptr) ? cat->tag : TagEnglish;
+}
+
+std::string
+SKIF_L10n::GetLanguageFont (const std::string& tag) const
+{
+  if (Catalog* cat = FindCatalog (tag); cat != nullptr)
+    return cat->font;
+
+  return { };
 }
 
 std::vector <SKIF_L10n::Language>

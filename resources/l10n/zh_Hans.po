@@ -1,0 +1,4416 @@
+# Translations of the Special K Injection Frontend (SKIF).
+# Simplified Chinese translation for SKIF.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SKIF\n"
+"Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
+"POT-Creation-Date: 2026-12-17 19:09+0100\n"
+"PO-Revision-Date: 2026-12-19 09:30+0800\n"
+"Last-Translator: Wcraft233\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh-Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Font: SourceHanSansCN-Regular.otf\n"
+"X-Generator: SKIF-Multilingual\n"
+
+
+#: src/SKIF.cpp:1528
+#: src/SKIF.cpp:1696
+#: src/tabs/settings.cpp:42
+msgid "Start Service"
+msgstr "启动服务"
+
+#: src/SKIF.cpp:1529
+#: src/SKIF.cpp:1715
+msgid "Start Service (manual stop)"
+msgstr "启动服务（手动停止）"
+
+#: src/SKIF.cpp:1530
+#: src/SKIF.cpp:1733
+msgid "Stop Service"
+msgstr "停止服务"
+
+#: src/SKIF.cpp:1532
+#: src/tabs/settings.cpp:794
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: src/SKIF.cpp:1537
+#: src/SKIF.cpp:1799
+msgid "Exit"
+msgstr "退出"
+
+#: src/SKIF.cpp:1694
+msgid ""
+"Starts the injection service and\n"
+"stops it after injection."
+msgstr "启动注入服务并在注入后\n停止它。"
+
+#: src/SKIF.cpp:1713
+msgid ""
+"Starts the injection service but\n"
+"does not stop it after injection."
+msgstr "启动注入服务，但\n在注入后不会停止它。"
+
+#: src/SKIF.cpp:1732
+msgid "Stops the injection service"
+msgstr "停止注入服务"
+
+#: src/SKIF.cpp:1764
+msgid "Checks for any available updates"
+msgstr "检查是否有任何可用的更新"
+
+#: src/SKIF.cpp:1765
+msgid "Check for Updates"
+msgstr "检查更新"
+
+#. TRANSLATORS: Controlled Folder Access is a feature of Windows (use the name Windows uses in your language)
+#: src/SKIF.cpp:2426
+msgid ""
+"Controlled Folder Access is enabled in Windows and may prevent Special K and even some games from working properly. It is recommended to either disable the feature or add exclusions for games where Special K is used as well as SKIF (this application).\n"
+"\n"
+"Do you want to disable this warning for all future launches?\n"
+"\n"
+"Microsoft's support page with more information will open when you select any of the options below."
+msgstr "Windows 中启用了“受控文件夹访问”，可能会阻止 Special K 甚至某些游戏正常运行。建议禁用该功能，或为使用 Special K 的游戏以及 SKIF（此应用）添加排除项。\n\n您是否希望在以后的所有启动中禁用此警告？\n\n选择以下任一选项后，将打开包含更多信息的 Microsoft 支持页面。"
+
+#: src/SKIF.cpp:2432
+msgid "Warning about Controlled Folder Access"
+msgstr "有关受控文件夹访问的警告"
+
+#: src/SKIF.cpp:3623
+msgctxt "tab"
+msgid "Library"
+msgstr "游戏库"
+
+#: src/SKIF.cpp:3624
+msgctxt "tab"
+msgid "Hardware"
+msgstr "硬件"
+
+#: src/SKIF.cpp:3625
+msgctxt "tab"
+msgid "Monitor"
+msgstr "监控"
+
+#: src/SKIF.cpp:3626
+msgctxt "tab"
+msgid "Settings"
+msgstr "设置"
+
+#: src/SKIF.cpp:3627
+msgctxt "tab"
+msgid "About"
+msgstr "关于"
+
+#: src/SKIF.cpp:3883
+#: src/utility/injection.cpp:959
+msgid "Starting..."
+msgstr "正在启动..."
+
+#: src/SKIF.cpp:3884
+#: src/utility/injection.cpp:958
+msgid "Stopping..."
+msgstr "正在停止..."
+
+#: src/SKIF.cpp:3885
+#: src/utility/injection.cpp:884
+#: src/utility/injection.cpp:1386
+msgid "Waiting for game..."
+msgstr "等待游戏..."
+
+#: src/SKIF.cpp:3886
+#: src/utility/injection.cpp:896
+#: src/utility/injection.cpp:1387
+msgid "Running"
+msgstr "运行中"
+
+#: src/SKIF.cpp:3887
+#: src/utility/injection.cpp:899
+msgid "Stopped"
+msgstr "已停止"
+
+#: src/SKIF.cpp:3889
+#: src/utility/injection.cpp:1401
+msgid "Click to stop the service"
+msgstr "点击停止服务"
+
+#: src/SKIF.cpp:3890
+#: src/utility/injection.cpp:1402
+msgid "Click to start the service"
+msgstr "点击启动服务"
+
+#: src/SKIF.cpp:3907
+#: src/stores/SKIF/custom_library.cpp:310
+#: src/stores/SKIF/custom_library.cpp:379
+#: src/stores/SKIF/custom_library.cpp:517
+msgid "Add Game"
+msgstr "添加游戏"
+
+#: src/SKIF.cpp:3920
+msgid "Local Manager"
+msgstr "本地管理器"
+
+#: src/SKIF.cpp:4066
+#: src/SKIF.cpp:4196
+msgid "Toggle horizontal mode"
+msgstr "切换水平模式"
+
+#: src/SKIF.cpp:4074
+#: src/SKIF.cpp:4204
+msgid "Toggle mini mode"
+msgstr "切换迷你模式"
+
+#: src/SKIF.cpp:4116
+msgid "This app will close to the notification area."
+msgstr "此应用将关闭到通知区域。"
+
+#: src/SKIF.cpp:4118
+#: src/utility/injection.cpp:1007
+msgid "Service continues running after this app is closed."
+msgstr "此应用程序关闭后服务继续运行。"
+
+#: src/SKIF.cpp:4183
+msgid "Restore"
+msgstr "恢复"
+
+#: src/SKIF.cpp:4187
+msgid "Maximize"
+msgstr "最大化"
+
+#: src/SKIF.cpp:4191
+msgid "Minimize"
+msgstr "最小化"
+
+#: src/SKIF.cpp:4209
+#: src/tabs/ini_editor.cpp:534
+#: src/tabs/library/library_properties.cpp:2289
+#: src/tabs/library/library_properties.cpp:2376
+#: src/tabs/local.cpp:855
+#: src/utility/updater.cpp:1571
+#: src/utility/updater.cpp:1577
+msgid "Close"
+msgstr "关闭"
+
+#: src/SKIF.cpp:5886
+msgid "Blink and you'll miss it ;)"
+msgstr "眨眼你就会错过它；）"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/SKIF.cpp:5888
+msgid "An update is being installed..."
+msgstr "正在安装更新..."
+
+#: src/SKIF.cpp:5916
+msgid "Open the app to continue."
+msgstr "打开应用程序以继续。"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/SKIF.cpp:5918
+msgid "An update to Special K is available!"
+msgstr "Special K 有可用更新！"
+
+#: src/SKIF.cpp:5930
+msgid "The update will be retried later."
+msgstr "稍后将重试更新。"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/SKIF.cpp:5932
+msgid "Update failed :("
+msgstr "更新失败:("
+
+#: src/stores/itch/itch_library.cpp:744
+msgid ""
+"The itch app runs this game in its sandbox, as a separate Windows user,\n"
+"which may affect which saves are accessible from within the game.\n"
+"Instant Play launches are not affected as they skip the sandbox."
+msgstr "itch 应用程序作为单独的 Windows 用户在其沙箱中运行此游戏，\n 这可能会影响从游戏内访问哪些保存。\n即时启动 启动不会受到影响，因为它们会跳过沙箱。"
+
+#: src/stores/SKIF/custom_library.cpp:377
+#: src/stores/SKIF/custom_library.cpp:392
+#: src/stores/SKIF/custom_library.cpp:722
+#: src/stores/SKIF/custom_library.cpp:730
+#: src/tabs/library/library_properties.cpp:1683
+#: src/tabs/library/library_properties.cpp:1698
+msgid "Browse..."
+msgstr "浏览..."
+
+#: src/stores/SKIF/custom_library.cpp:378
+#: src/stores/SKIF/custom_library.cpp:438
+#: src/stores/SKIF/custom_library.cpp:723
+#: src/stores/SKIF/custom_library.cpp:761
+#: src/tabs/library/library_properties.cpp:1739
+#: src/tabs/library/library_properties.cpp:1755
+msgid "Change..."
+msgstr "更改..."
+
+#: src/stores/SKIF/custom_library.cpp:380
+#: src/stores/SKIF/custom_library.cpp:559
+#: src/tabs/library/library_launch.cpp:305
+#: src/tabs/library/library_popups.cpp:351
+#: src/tabs/library/library_popups.cpp:435
+#: src/tabs/library/library_popups.cpp:463
+#: src/tabs/library/library_popups.cpp:503
+#: src/tabs/local.cpp:1213
+#: src/tabs/local.cpp:1238
+#: src/tabs/monitor.cpp:1983
+#: src/tabs/monitor.cpp:2001
+#: src/tabs/monitor.cpp:2088
+#: src/tabs/monitor.cpp:2121
+#: src/utility/skif_imgui.cpp:1880
+#: src/utility/updater.cpp:1744
+#: src/utility/updater.cpp:1803
+msgid "Cancel"
+msgstr "取消"
+
+#: src/stores/SKIF/custom_library.cpp:383
+#: src/stores/SKIF/custom_library.cpp:427
+msgid "Path"
+msgstr "路径"
+
+#: src/stores/SKIF/custom_library.cpp:383
+#: src/stores/SKIF/custom_library.cpp:473
+msgid "Working Directory"
+msgstr "工作目录"
+
+#: src/stores/SKIF/custom_library.cpp:384
+#: src/stores/SKIF/custom_library.cpp:491
+#: src/tabs/library/library_properties.cpp:217
+#: src/utility/env_vars.cpp:506
+msgid "Name"
+msgstr "名称"
+
+#: src/stores/SKIF/custom_library.cpp:384
+#: src/stores/SKIF/custom_library.cpp:498
+msgid "Launch Options"
+msgstr "启动选项"
+
+#: src/stores/SKIF/custom_library.cpp:396
+msgid "Executables"
+msgstr "可执行文件"
+
+#: src/stores/SKIF/custom_library.cpp:432
+#: src/stores/SKIF/custom_library.cpp:741
+msgid "Incompatible type! Please select another file."
+msgstr "不兼容类型！请选择另一个文件。"
+
+#: src/stores/SKIF/custom_library.cpp:478
+msgid "Incompatible folder! Please select another folder."
+msgstr "不兼容的文件夹！请选择另一个文件夹。"
+
+#: src/stores/SKIF/custom_library.cpp:495
+#: src/stores/SKIF/custom_library.cpp:772
+#: src/tabs/library/library_properties.cpp:1784
+msgid "Leave empty if unsure"
+msgstr "如果不确定则留空"
+
+#: src/stores/SKIF/custom_library.cpp:599
+msgid "Remove Game?"
+msgstr "删除游戏？"
+
+#: src/stores/SKIF/custom_library.cpp:599
+msgid "Are you sure you want to remove the game from the library?"
+msgstr "您确定要从库中删除该游戏吗？"
+
+#: src/stores/SKIF/custom_library.cpp:599
+msgid "No changes will be made to the game files."
+msgstr "不会对游戏文件进行任何更改。"
+
+#: src/stores/SKIF/custom_library.cpp:726
+#: src/tabs/library/library_properties.cpp:1681
+#: src/tabs/library/library_properties.cpp:1840
+msgid "Executable"
+msgstr "可执行文件"
+
+#: src/stores/SKIF/custom_library.cpp:757
+#: src/tabs/library/library_properties.cpp:1737
+#: src/tabs/library/library_properties.cpp:1843
+msgid "Working directory"
+msgstr "工作目录"
+
+#: src/stores/SKIF/custom_library.cpp:770
+#: src/tabs/library/library_properties.cpp:2218
+msgid "Launch options"
+msgstr "启动选项"
+
+#: src/stores/SKIF/custom_library.cpp:787
+msgid "Select the executable and the working directory of the game."
+msgstr "选择游戏的可执行文件和工作目录。"
+
+#: src/stores/Steam/app_record.cpp:833
+#: src/stores/Steam/steam_library.cpp:2768
+msgid "Conflicting configuration"
+msgstr "配置冲突"
+
+#: src/stores/Steam/app_record.cpp:834
+#: src/stores/Steam/steam_library.cpp:2769
+msgid "Could not launch game due to conflicting launch options in Steam:"
+msgstr "由于 Steam 中的启动选项冲突而无法启动游戏："
+
+#: src/stores/Steam/app_record.cpp:838
+#: src/stores/Steam/steam_library.cpp:2773
+msgid "Please change the launch options in Steam before trying again."
+msgstr "请在重试之前更改 Steam 中的启动选项。"
+
+#: src/stores/Steam/steam_library.cpp:2862
+msgid "Details"
+msgstr "详情"
+
+#: src/stores/Steam/steam_library.cpp:2872
+msgid "A controller must be connected."
+msgstr "必须连接手柄。"
+
+#: src/stores/Steam/steam_library.cpp:2875
+msgid "Game properties"
+msgstr "游戏属性"
+
+#: src/stores/Ubisoft/ubisoft_library.cpp:1800
+msgid ""
+"Ubisoft Connect is still installing this game.\n"
+"It can be played already if Ubisoft Connect allows it (a progressive install), but\n"
+"Instant Play may run it before all of its files are in place."
+msgstr "Ubisoft Connect 仍在安装此游戏。\n如果 Ubisoft Connect 允许（渐进式安装），它就可以玩，但 \n即时启动 可能会在所有文件就位之前运行它。"
+
+#: src/stores/Xbox/xbox_library.cpp:1039
+#: src/stores/Xbox/xbox_library.cpp:1057
+msgid "Open Terminal"
+msgstr "打开终端"
+
+#: src/stores/Xbox/xbox_library.cpp:1104
+msgid "This invokes a terminal in the context of the desktop package."
+msgstr "这会在桌面包的上下文中调用终端。"
+
+#: src/tabs/about.cpp:29
+msgid "About the Injection Frontend (SKIF):"
+msgstr "关于注入前端 (SKIF)："
+
+#: src/tabs/about.cpp:33
+msgid "You are looking at the Special K Injection Frontend app, commonly shortened as 'SKIF'. This app injects Special K into any games launched from it, or even into games that are already running!"
+msgstr "您正在查看 Special K Injection Frontend 应用程序，通常缩写为“SKIF”。这个应用程序将 Special K 注入到从它启动的任何游戏中，甚至注入到已经运行的游戏中！"
+
+#: src/tabs/about.cpp:36
+msgid "The frontend also provides convenient alternative launch options, shortcuts to useful resources, and a few other helpful things."
+msgstr "前端还提供了方便的替代启动选项、有用资源的快捷方式以及其他一些有用的东西。"
+
+#: src/tabs/about.cpp:62
+msgid "Beginner's Guide to Special K (SK):"
+msgstr "Special K (SK) 初学者指南："
+
+#: src/tabs/about.cpp:66
+msgid "Lovingly referred to as the Swiss Army Knife of PC gaming, Special K does a bit of everything. It is best known for fixing and enhancing graphics, its many detailed performance analysis and correction mods, and a constantly growing palette of tools that solve a wide variety of issues affecting PC games."
+msgstr "Special K 被亲切地称为电脑游戏界的瑞士军刀，它无所不能。它以修复和增强图形、许多详细的性能分析和校正模块以及不断增长的工具面板而闻名，这些工具可解决影响 PC 游戏的各种问题。"
+
+#: src/tabs/about.cpp:72
+msgid "Among its main features are a latency-free borderless window mode, HDR retrofit for SDR games, Nvidia Reflex in unsupported games, as well as texture modding for players and modders alike. While not all features are supported in all games, most DirectX 11 and 12 titles can make use of one or more of its features."
+msgstr "其主要功能包括无延迟无边框窗口模式、SDR 游戏的 HDR 改造、不受支持的游戏中的 Nvidia Reflex，以及为玩家和模组制作者提供的纹理模组。虽然并非所有游戏都支持所有功能，但大多数 DirectX 11 和 12 游戏都可以利用其一项或多项功能。"
+
+#. TRANSLATORS: [Library] is a link to the Library tab; keep the brackets around the name of the tab
+#: src/tabs/about.cpp:88
+msgid "Just hop over to the [Library] and launch a game!"
+msgstr "只需跳到[游戏库]并启动游戏即可！"
+
+#: src/tabs/about.cpp:103
+msgid "Getting started with a game:"
+msgstr "开始游戏："
+
+#. TRANSLATORS: [Library] is a link to the Library tab; keep the brackets around the name of the tab
+#: src/tabs/about.cpp:114
+msgid "Go to the [Library] tab."
+msgstr "转到[游戏库]选项卡。"
+
+#: src/tabs/about.cpp:123
+msgid "Select and launch the game."
+msgstr "选择并启动游戏。"
+
+#. TRANSLATORS: [Add Game] is a link that opens the Add Game prompt; keep the brackets around it
+#: src/tabs/about.cpp:132
+msgid "If the game is missing, use [Add Game] to add it."
+msgstr "如果游戏缺失，请使用[添加游戏]将其添加。"
+
+#: src/tabs/about.cpp:149
+msgid "Launch Special K for select games through Steam:"
+msgstr "通过 Steam 为精选游戏推出 Special K："
+
+#: src/tabs/about.cpp:157
+msgid "Your system is set up to quickly launch injection through Steam."
+msgstr "您的系统已设置为通过 Steam 快速启动注入。"
+
+#: src/tabs/about.cpp:168
+msgid "Right click the desired game in Steam, and select \"Properties...\"."
+msgstr "在 Steam 中右键单击所需的游戏，然后选择“属性...”。"
+
+#: src/tabs/about.cpp:178
+msgid "Copy and paste the below into the \"Launch Options\" field."
+msgstr "将以下内容复制并粘贴到“启动选项”字段中。"
+
+#: src/tabs/about.cpp:197
+msgid "Launch the game as usual through Steam."
+msgstr "像往常一样通过 Steam 启动游戏。"
+
+#: src/tabs/about.cpp:208
+msgid "Your system is not set up to use this install of Special K to launch injection through Steam."
+msgstr "您的系统未设置为使用此 Special K 安装通过 Steam 启动注入。"
+
+#: src/tabs/about.cpp:218
+msgid "Set this install as default"
+msgstr "将此安装设置为默认安装"
+
+#: src/tabs/about.cpp:238
+msgid "Tips and Tricks:"
+msgstr "提示和技巧："
+
+#: src/tabs/about.cpp:274
+msgid "More on how to inject Special K:"
+msgstr "有关如何注入 Special K 的更多信息："
+
+#: src/tabs/about.cpp:286
+msgid "Global (system-wide)"
+msgstr "全局（系统范围）"
+
+#: src/tabs/about.cpp:299
+msgid "Local (game-specific)"
+msgstr "本地（特定游戏）"
+
+#: src/tabs/about.cpp:312
+msgid "Do not use in multiplayer games!"
+msgstr "请勿在多人游戏中使用！"
+
+#: src/tabs/about.cpp:322
+msgid ""
+"In particular games where anti-cheat\n"
+"protection might be present."
+msgstr "特别是可能存在反作弊\n保护的游戏。"
+
+#: src/tabs/about.cpp:335
+msgid "Online resources:"
+msgstr "在线资源："
+
+#: src/tabs/about.cpp:347
+#: src/tabs/library/library_menus.cpp:1351
+msgid "Wiki"
+msgstr "Wiki"
+
+#: src/tabs/about.cpp:407
+msgid "Privacy Policy"
+msgstr "隐私政策"
+
+#: src/tabs/about.cpp:422
+msgid "Licenses"
+msgstr "许可证"
+
+#: src/tabs/about.cpp:448
+#: src/tabs/monitor.cpp:919
+msgid "Components:"
+msgstr "组件："
+
+#: src/tabs/common_ui.cpp:54
+msgid "Frontend (SKIF)"
+msgstr "前端（SKIF）"
+
+#: src/tabs/common_ui.cpp:84
+msgid "View release notes..."
+msgstr "查看发行说明..."
+
+#: src/tabs/common_ui.cpp:99
+#: src/utility/updater.cpp:1738
+msgid "Rollback"
+msgstr "回滚"
+
+#: src/tabs/common_ui.cpp:100
+#: src/utility/updater.cpp:1737
+msgid "Update"
+msgstr "更新"
+
+#: src/tabs/common_ui.cpp:127
+msgid "App is running as an administrator!"
+msgstr "应用程序正在以管理员身份运行！"
+
+#: src/tabs/common_ui.cpp:128
+msgid ""
+"Running elevated is not recommended as it will inject Special K into system processes.\n"
+"Please restart this app and the injection service as a regular user."
+msgstr "不建议以管理员身份运行，因为它会将 Special K 注入系统进程。\n请以普通用户身份重新启动此应用程序和注入服务。"
+
+#: src/tabs/common_ui.cpp:134
+msgid "App is running with normal privileges."
+msgstr "应用程序正在以正常权限运行。"
+
+#: src/tabs/common_ui.cpp:135
+msgid ""
+"This is the recommended option as Special K will not be injected\n"
+"into system processes nor games running as an administrator."
+msgstr "这是推荐的选项，因为 Special K 不会被注入\n到系统进程或以管理员身份运行的游戏中。"
+
+#: src/tabs/common_ui.cpp:162
+msgid "32-bit service"
+msgstr "32 位服务"
+
+#: src/tabs/common_ui.cpp:164
+msgid "64-bit service"
+msgstr "64 位服务"
+
+#. TRANSLATORS: {0} is the name of an app (e.g. Steam) or of a service ("32-bit service")
+#: src/tabs/common_ui.cpp:239
+msgid "{0} is running and may conflict with Special K!"
+msgstr "{0} 正在运行，可能与 Special K 冲突！"
+
+#: src/tabs/common_ui.cpp:241
+msgid "{0} is running as an administrator!"
+msgstr "{0} 正在以管理员身份运行！"
+
+#: src/tabs/common_ui.cpp:245
+msgid ""
+"It is not recommended to run either {0} or this app as an administrator.\n"
+"Please restart both as a normal user."
+msgstr "不建议以管理员身份运行 {0} 或此应用程序。\n请以普通用户身份重新启动。"
+
+#. TRANSLATORS: 'Use Microsoft Detours API hooking' is an option of RTSS (in English)
+#: src/tabs/common_ui.cpp:248
+#: src/utility/games.cpp:422
+msgid ""
+"RivaTuner Statistics Server (RTSS) occasionally conflicts with Special K.\n"
+"Try closing it down if Special K does not behave as expected, or enable\n"
+"the option 'Use Microsoft Detours API hooking' in the settings of RTSS.\n"
+"\n"
+"If you use MSI Afterburner, try closing it as well as otherwise it will\n"
+"automatically restart RTSS silently in the background."
+msgstr "RivaTuner Statistics Server (RTSS) 偶尔会与 Special K 发生冲突。\n如果 Special K 未按预期运行，请尝试将其关闭，或在 RTSS 设置中启用\n选项 'Use Microsoft Detours API hooking'。\n\n如果您使用 MSI Afterburner，也请尝试关闭它，否则它会在后台\n自动静默重启 RTSS。"
+
+#: src/tabs/common_ui.cpp:255
+msgid ""
+"Running elevated is not recommended as it will inject Special K into system processes.\n"
+"Please restart the frontend and the injection service as a regular user."
+msgstr "不建议以管理员身份运行，因为它会将 Special K 注入系统进程。\n请以普通用户身份重新启动前端和注入服务。"
+
+#: src/tabs/common_ui.cpp:258
+msgid ""
+"Running elevated will prevent injection into these games.\n"
+"Please restart {0} as a normal user."
+msgstr "以管理员身份运行将阻止注入这些游戏。\n请以普通用户身份重新启动 {0}。"
+
+#: src/tabs/common_ui.cpp:265
+msgid "{0} is running."
+msgstr "{0} 正在运行。"
+
+#: src/tabs/common_ui.cpp:276
+msgid "{0} is stopped."
+msgstr "{0} 已停止。"
+
+#: src/tabs/common_ui.cpp:294
+msgid "Problematic Vulkan layers:"
+msgstr "有问题的 Vulkan 层："
+
+#: src/tabs/common_ui.cpp:304
+msgid ""
+"The Vulkan layers listed below have known compatibility issues with Special K and may cause issues.\n"
+"Click on the layers to toggle them on/off. Note however that this will affects all apps/games."
+msgstr "下面列出的 Vulkan 层与 Special K 存在已知的兼容性问题，可能会导致问题。\n单击层以打开/关闭它们。但请注意，这将影响所有应用程序/游戏。"
+
+#: src/tabs/common_ui.cpp:329
+msgid "This layer is enabled and may cause issues. Click to disable it."
+msgstr "该层已启用，可能会导致问题。单击将其禁用。"
+
+#: src/tabs/common_ui.cpp:329
+msgid "This layer is disabled. Click to re-enable it."
+msgstr "该层被禁用。单击以重新启用它。"
+
+#: src/tabs/common_ui.cpp:335
+msgid "Connected XInput gamepads:"
+msgstr "连接的 XInput 游戏手柄："
+
+#: src/tabs/common_ui.cpp:340
+msgid "Disabled"
+msgstr "已禁用"
+
+#: src/tabs/common_ui.cpp:341
+msgid "Controller support can be re-enabled in the Settings tab."
+msgstr "可以在“设置”选项卡中重新启用手柄支持。"
+
+#: src/tabs/common_ui.cpp:359
+msgid "Indicates which Xbox (XInput) controller slots are currently in use/connected."
+msgstr "指示当前正在使用/连接的 Xbox (XInput) 手柄插槽。"
+
+#: src/tabs/common_ui.cpp:375
+msgid "Some games may not detect the gamepad!"
+msgstr "有些游戏可能无法检测到游戏手柄！"
+
+#: src/tabs/common_ui.cpp:379
+msgid ""
+"Some games may not be able to detect the controller if it is not connected to the first slot.\n"
+"Disconnect and reconnect the controller to the system usually takes care of the issue."
+msgstr "如果手柄未连接到第一个插槽，某些游戏可能无法检测到手柄。\n将手柄断开并重新连接到系统通常可以解决该问题。"
+
+#. TRANSLATORS: The text in [brackets] is highlighted (keep the brackets); {0} is a keyboard icon
+#: src/tabs/common_ui.cpp:460
+msgid "Start typing [{0}] the name of a game in the Library tab to quickly find it."
+msgstr "开始在“游戏库”选项卡中输入 [{0}] 游戏名称以快速找到它。"
+
+#. TRANSLATORS: The text in [brackets] is highlighted (keep the brackets); {0} is a keyboard shortcut, {1} a mouse pointer icon
+#: src/tabs/common_ui.cpp:493
+msgid "Use [{0}] to toggle HDR where the [{1}] is."
+msgstr "使用 [{0}] 在 [{1}] 所在位置切换 HDR。"
+
+#. TRANSLATORS: The text in [brackets] is highlighted (keep the brackets); {0} is a keyboard shortcut
+#: src/tabs/common_ui.cpp:523
+msgid "Use [{0}] to start the injection service."
+msgstr "使用[{0}]启动注入服务。"
+
+#. TRANSLATORS: The text in [brackets] is highlighted (keep the brackets); Ctrl and Shift are keys of the keyboard
+#: src/tabs/common_ui.cpp:536
+msgid "Hold down [Ctrl + Shift] when starting a game for compatibility options or perform a local install of the appropriate wrapper DLL for the game."
+msgstr "启动游戏时按住 [Ctrl + Shift] 以获得兼容性选项，或为游戏执行适当的包装 DLL 的本地安装。"
+
+#: src/tabs/hardware.cpp:242
+msgctxt "display"
+msgid "Unknown"
+msgstr "未知"
+
+#. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
+#: src/tabs/hardware.cpp:349
+msgid "Supports planes containing RGB data. [RGB]"
+msgstr "支持包含 RGB 数据的平面。 [RGB]"
+
+#. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
+#: src/tabs/hardware.cpp:353
+msgid "Supports planes containing YUV data. [YUV]"
+msgstr "支持包含 YUV 数据的平面。 [YUV]"
+
+#. TRANSLATORS: The text in [brackets] is the name of the capability, as reported by dxdiag; keep it as it is
+#: src/tabs/hardware.cpp:357
+msgid "Supports full rotation of the MPO plane with Independent Flip. [ROTATION]"
+msgstr "通过独立翻转支持 MPO 平面的完全旋转。 [ROTATION]"
+
+#: src/tabs/hardware.cpp:360
+msgid "Supports full rotation of the MPO plane, but without Independent Flip. [ROTATION_WITHOUT_INDEPENDENT_FLIP]"
+msgstr "支持 MPO 平面的完全旋转，但不支持独立翻转。 [ROTATION_WITHOUT_INDEPENDENT_FLIP]"
+
+#: src/tabs/hardware.cpp:363
+msgid "Supports flipping the data vertically. [VERTICAL_FLIP]"
+msgstr "支持垂直翻转数据。 [VERTICAL_FLIP]"
+
+#: src/tabs/hardware.cpp:366
+msgid "Supports flipping the data horizontally. [HORIZONTAL_FLIP]"
+msgstr "支持水平翻转数据。 [HORIZONTAL_FLIP]"
+
+#: src/tabs/hardware.cpp:369
+msgid "Supports stretching any plane containing RGB data. [STRETCH_RGB]"
+msgstr "支持拉伸任何包含 RGB 数据的平面。 [STRETCH_RGB]"
+
+#: src/tabs/hardware.cpp:372
+msgid "Supports stretching any plane containing YUV data. [STRETCH_YUV]"
+msgstr "支持拉伸任何包含YUV数据的平面。 [STRETCH_YUV]"
+
+#: src/tabs/hardware.cpp:375
+msgid "Supports bilinear filtering. [BILINEAR]"
+msgstr "支持双线性过滤。 [BILINEAR]"
+
+#: src/tabs/hardware.cpp:378
+msgid "Supports better than bilinear filtering. [HIGH_FILTER]"
+msgstr "支持比双线性过滤更好的。 [HIGH_FILTER]"
+
+#: src/tabs/hardware.cpp:381
+msgid "MPO resources are shared across video present network (VidPN) sources. [SHARED]"
+msgstr "MPO 资源在视频呈现网络 (VidPN) 源之间共享。 [SHARED]"
+
+#: src/tabs/hardware.cpp:384
+msgid "Supports immediate flips (allows tearing) of the MPO plane. [IMMEDIATE]"
+msgstr "支持 MPO 平面的立即翻转（允许撕裂）。 [IMMEDIATE]"
+
+#: src/tabs/hardware.cpp:390
+msgid "Will always apply the stretch factor of plane 0 to the hardware cursor as well as the plane. [PLANE0_FOR_VIRTUAL_MODE_ONLY]"
+msgstr "将始终将平面 0 的拉伸因子应用于硬件光标和平面。 [PLANE0_FOR_VIRTUAL_MODE_ONLY]"
+
+#: src/tabs/hardware.cpp:874
+msgid "SwapChain Presentation Monitor"
+msgstr "SwapChain 演示监视器"
+
+#: src/tabs/hardware.cpp:898
+msgid "Tell at a glance whether:"
+msgstr "一目了然地判断是否："
+
+#: src/tabs/hardware.cpp:905
+msgid "DirectFlip has engaged, bypassing desktop composition (DWM)."
+msgstr "DirectFlip 已启用，绕过桌面合成 (DWM)。"
+
+#. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
+#: src/tabs/hardware.cpp:909
+msgid "Appears as 'Hardware: Independent Flip' or 'Hardware Composed: Independent Flip'."
+msgstr "显示为 'Hardware: Independent Flip' 或 'Hardware Composed: Independent Flip'。"
+
+#. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
+#: src/tabs/hardware.cpp:912
+msgid ""
+"DirectFlip appears as 'Hardware: Independent Flip' or 'Hardware Composed: Independent Flip'.\n"
+"Lack of it appears as 'Composed: Flip'."
+msgstr "DirectFlip 显示为 'Hardware: Independent Flip' 或 'Hardware Composed: Independent Flip'。\n缺少它时显示为 'Composed: Flip'。"
+
+#: src/tabs/hardware.cpp:925
+msgid "Legacy Exclusive Fullscreen (FSE) mode is being used or if Fullscreen Optimizations (FSO) overrides it."
+msgstr "正在使用旧版独占全屏 (FSE) 模式，或者全屏优化 (FSO) 覆盖它。"
+
+#. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
+#: src/tabs/hardware.cpp:929
+msgid ""
+"FSE appears as 'Hardware: Legacy Flip' or 'Hardware: Legacy Copy to front buffer'.\n"
+"FSO appears as 'Hardware: Independent Flip' or 'Hardware Composed: Independent Flip'."
+msgstr "FSE 显示为 'Hardware: Legacy Flip' 或 'Hardware: Legacy Copy to front buffer'。\nFSO 显示为 'Hardware: Independent Flip' 或 'Hardware Composed: Independent Flip'。"
+
+#: src/tabs/hardware.cpp:942
+msgid "The game is running in a suboptimal presentation mode."
+msgstr "游戏正在次优演示模式下运行。"
+
+#. TRANSLATORS: The presentation modes in quotes ('Hardware: Independent Flip', ...) are shown like that by Special K; keep them as they are
+#: src/tabs/hardware.cpp:946
+msgid ""
+"Appears as 'Composed: Flip', 'Composed: Composition Atlas',\n"
+"'Composed: Copy with GPU GDI', or 'Composed: Copy with CPU GDI'."
+msgstr "显示为 'Composed: Flip'、'Composed: Composition Atlas'、\n'Composed: Copy with GPU GDI' 或 'Composed: Copy with CPU GDI'。"
+
+#: src/tabs/hardware.cpp:954
+#: src/tabs/hardware.cpp:1476
+msgid "Requirement:"
+msgstr "要求："
+
+#. TRANSLATORS: 'Performance Log Users' is a group in Windows; use its name in the Windows of your language
+#: src/tabs/hardware.cpp:978
+msgid "Granted 'Performance Log Users' permission?"
+msgstr "授予“性能日志用户”权限？"
+
+#: src/tabs/hardware.cpp:981
+#: src/tabs/library/library_popups.cpp:350
+#: src/tabs/library/library_popups.cpp:360
+#: src/tabs/monitor.cpp:1706
+#: src/tabs/monitor.cpp:1899
+#: src/utility/skif_imgui.cpp:1882
+msgid "Yes"
+msgstr "是的"
+
+#: src/tabs/hardware.cpp:983
+#: src/tabs/monitor.cpp:1706
+#: src/tabs/monitor.cpp:1899
+#: src/tabs/settings.cpp:1747
+#: src/utility/skif_imgui.cpp:1883
+msgid "No"
+msgstr "否"
+
+#: src/tabs/hardware.cpp:985
+msgid "Restart required"
+msgstr "需要重新启动"
+
+#: src/tabs/hardware.cpp:995
+msgid "Permissions granted!"
+msgstr "已授予权限！"
+
+#: src/tabs/hardware.cpp:996
+msgid "Grant permissions"
+msgstr "授予权限"
+
+#: src/tabs/hardware.cpp:997
+msgid "Sign out to apply"
+msgstr "注销以应用"
+
+#: src/tabs/hardware.cpp:1046
+msgid "Administrative privileges are required on the system to toggle this."
+msgstr "需要系统的管理权限才能切换此功能。"
+
+#: src/tabs/hardware.cpp:1061
+msgid "Minimal latency:"
+msgstr "最小延迟："
+
+#: src/tabs/hardware.cpp:1083
+msgid "Quite uncommon to see compared to the other models listed here."
+msgstr "与此处列出的其他型号相比，这是相当罕见的。"
+
+#: src/tabs/hardware.cpp:1091
+msgid "Undesirable latency:"
+msgstr "不良延迟："
+
+#: src/tabs/hardware.cpp:1126
+msgid "Multi-Plane Overlay (MPO) Support"
+msgstr "多平面叠加 (MPO) 支持"
+
+#: src/tabs/hardware.cpp:1140
+msgid "MPOs are additional dedicated hardware scanout planes enabling the GPU to partially take over composition from the DWM. This allows games to bypass the DWM in various mixed scenarios or window modes, eliminating the presentation latency that would otherwise be incurred."
+msgstr "MPO 是额外的专用硬件扫描输出平面，使 GPU 能够部分接管 DWM 的合成。这允许游戏在各种混合场景或窗口模式下绕过 DWM，从而消除否则会产生的呈现延迟。"
+
+#: src/tabs/hardware.cpp:1162
+msgid "Support among connected displays:"
+msgstr "连接显示器之间的支持："
+
+#: src/tabs/hardware.cpp:1169
+msgid "Display"
+msgstr "显示"
+
+#: src/tabs/hardware.cpp:1170
+msgid "Planes"
+msgstr "平面"
+
+#: src/tabs/hardware.cpp:1171
+msgid "Stretch"
+msgstr "拉伸"
+
+#: src/tabs/hardware.cpp:1172
+msgid "Capabilities"
+msgstr "能力"
+
+#: src/tabs/hardware.cpp:1173
+msgid "No support"
+msgstr "不支持"
+
+#: src/tabs/hardware.cpp:1175
+msgid "The displays were turned off to save power when this was checked."
+msgstr "检查时，显示器已关闭以节省电量。"
+
+#: src/tabs/hardware.cpp:1176
+msgid "MPOs are disabled through the registry."
+msgstr "MPO 通过注册表禁用。"
+
+#: src/tabs/hardware.cpp:1177
+msgid "The display driver does not offer MPOs on this display in the current configuration."
+msgstr "在当前配置中，显示器驱动程序不在此显示器上提供 MPO。"
+
+#: src/tabs/hardware.cpp:1248
+msgid "Disabled through the registry! Click to reset."
+msgstr "通过注册表禁用！单击以重置。"
+
+#: src/tabs/hardware.cpp:1253
+#: src/tabs/hardware.cpp:1386
+msgid ""
+"Restart the display drivers and desktop window manager (DWM) to apply the changes.\n"
+"\n"
+"Some games and applications (e.g. Steam, Discord) may close or crash when the drivers or DWM are restarted.\n"
+"\n"
+"Do you want to restart the display drivers and DWM now?"
+msgstr "重新启动显示驱动程序和桌面窗口管理器 (DWM) 以应用更改。\n\n重新启动驱动程序或 DWM 时，某些游戏和应用程序（例如 Steam、Discord）可能会关闭或崩溃。\n\n是否要立即重新启动显示驱动程序和 DWM？"
+
+#: src/tabs/hardware.cpp:1258
+#: src/tabs/hardware.cpp:1391
+msgid "Restart the display drivers and desktop window manager (DWM)?"
+msgstr "重新启动显示驱动程序和桌面窗口管理器 (DWM)？"
+
+#: src/tabs/hardware.cpp:1284
+#: src/tabs/hardware.cpp:1289
+msgid "A restart of the display drivers and DWM is required for the changes to be applied."
+msgstr "需要重新启动显示驱动程序和 DWM 才能应用更改。"
+
+#: src/tabs/hardware.cpp:1292
+msgid "Reporting MPO capabilities requires Windows 10 or newer."
+msgstr "报告 MPO 功能需要 Windows 10 或更高版本。"
+
+#: src/tabs/hardware.cpp:1312
+msgid "Minimum requirement:"
+msgstr "最低要求："
+
+#: src/tabs/hardware.cpp:1319
+msgid "AMD: Radeon RX Vega + Adrenalin Edition 22.5.2 drivers"
+msgstr "AMD：Radeon RX Vega + Adrenalin 版 22.5.2 驱动程序"
+
+#: src/tabs/hardware.cpp:1329
+msgid "Intel: HD Graphics 510-515 (Core 6th gen)"
+msgstr "英特尔：高清显卡 510-515（第六代酷睿）"
+
+#: src/tabs/hardware.cpp:1338
+msgid "Nvidia: GTX 16/RTX 20 series (Turing) + R460 drivers"
+msgstr "Nvidia：GTX 16/RTX 20 系列（图灵）+ R460 驱动程序"
+
+#: src/tabs/hardware.cpp:1345
+msgid "Support depends on the GPU and display configuration. Unusual driver or display configurations might disable MPO support, such as by using 10 bpc in SDR mode or custom GPU scaling (NIS/RSR/integer etc)."
+msgstr "支持取决于 GPU 和显示配置。不寻常的驱动程序或显示配置可能会禁用 MPO 支持，例如在 SDR 模式下使用 10 bpc 或自定义 GPU 缩放（NIS/RSR/整数等）。"
+
+#: src/tabs/hardware.cpp:1373
+#: src/tabs/library/library_menus.cpp:1560
+#: src/tabs/library/library_menus.cpp:1891
+#: src/tabs/library/library_menus.cpp:2146
+#: src/tabs/local.cpp:750
+msgid "Refresh"
+msgstr "刷新"
+
+#: src/tabs/hardware.cpp:1380
+msgid "Enable MPOs"
+msgstr "启用 MPO"
+
+#: src/tabs/hardware.cpp:1381
+msgid "Disable MPOs"
+msgstr "禁用 MPO"
+
+#: src/tabs/hardware.cpp:1420
+msgid "Restart display driver"
+msgstr "重新启动显示驱动程序"
+
+#: src/tabs/hardware.cpp:1426
+msgid "Restart DWM"
+msgstr "重新启动 DWM"
+
+#: src/tabs/hardware.cpp:1446
+msgid "Extended CPU Hardware Reporting"
+msgstr "扩展 CPU 硬件报告"
+
+#: src/tabs/hardware.cpp:1458
+msgid "Special K can make use of an optional kernel driver to provide additional metrics in the CPU widget."
+msgstr "Special K 可以利用可选的内核驱动程序在 CPU 小部件中提供附加指标。"
+
+#: src/tabs/hardware.cpp:1468
+msgid "Extends the CPU widget with thermals, energy, and precise clock rate on modern hardware."
+msgstr "在现代硬件上通过热量、能量和精确时钟频率扩展 CPU 小部件。"
+
+#: src/tabs/hardware.cpp:1483
+msgid "Kernel Driver:"
+msgstr "内核驱动程序："
+
+#: src/tabs/hardware.cpp:1493
+msgid "Please Wait..."
+msgstr "请稍等..."
+
+#: src/tabs/hardware.cpp:1494
+#: src/tabs/library/library_details.cpp:397
+msgid "Pending..."
+msgstr "等待中..."
+
+#: src/tabs/hardware.cpp:1500
+msgid "Uninstall Driver"
+msgstr "卸载驱动程序"
+
+#: src/tabs/hardware.cpp:1501
+msgid "Installed"
+msgstr "已安装"
+
+#: src/tabs/hardware.cpp:1508
+msgid "Unavailable"
+msgstr "不可用"
+
+#: src/tabs/hardware.cpp:1509
+msgid "Unsupported"
+msgstr "不支持"
+
+#: src/tabs/hardware.cpp:1514
+msgid "Conflict With:"
+msgstr "冲突："
+
+#: src/tabs/hardware.cpp:1522
+msgid "Migrate Driver"
+msgstr "迁移驱动程序"
+
+#: src/tabs/hardware.cpp:1523
+msgid "Obsolete driver installed"
+msgstr "安装了过时的驱动程序"
+
+#: src/tabs/hardware.cpp:1529
+msgid "Install Driver"
+msgstr "安装驱动程序"
+
+#: src/tabs/hardware.cpp:1530
+msgid "Not Installed"
+msgstr "未安装"
+
+#: src/tabs/hardware.cpp:1549
+msgid "Administrative privileges are required on the system to enable this."
+msgstr "需要系统的管理权限才能启用此功能。"
+
+#: src/tabs/hardware.cpp:1578
+msgid "Option is unavailable as another application have already installed a copy of the driver."
+msgstr "该选项不可用，因为另一个应用程序已经安装了该驱动程序的副本。"
+
+#: src/tabs/hardware.cpp:1589
+msgid "An older version of the driver is installed."
+msgstr "安装了旧版本的驱动程序。"
+
+#: src/tabs/hardware.cpp:1604
+msgid "Vulkan Layer Management"
+msgstr "Vulkan 层管理"
+
+#: src/tabs/hardware.cpp:1615
+msgid "The Vulkan API includes support for defining third-party layers that can be implicitly or explicitly loaded by applications. These third-party layers has been known to cause compatibility issues with other third-party injectors and tools such as Special K, and might therefor be of interest to disable. Note that any change made below will affect all apps/games on the system!"
+msgstr "Vulkan API 支持定义可由应用程序隐式或显式加载的第三方层。已知这些第三方层会导致与其他第三方注入器和工具（例如 Special K）的兼容性问题，因此可能需要禁用。请注意，以下所做的任何更改都会影响系统上的所有应用程序/游戏！"
+
+#: src/tabs/hardware.cpp:1625
+#: src/tabs/hardware.cpp:1634
+msgid "Implicit layers are automatically enabled in any running games/apps."
+msgstr "在任何正在运行的游戏/应用程序中都会自动启用隐式层。"
+
+#: src/tabs/hardware.cpp:1631
+#: src/tabs/hardware.cpp:1635
+msgid "Explicit layers are only enabled if the game/app requires it."
+msgstr "仅当游戏/应用程序需要时才会启用显式层。"
+
+#: src/tabs/hardware.cpp:1634
+msgid "Implicit Vulkan Layers"
+msgstr "隐式 Vulkan 层"
+
+#: src/tabs/hardware.cpp:1635
+msgid "Explicit Vulkan Layers"
+msgstr "显式 Vulkan 层"
+
+#: src/tabs/hardware.cpp:1676
+msgid "This layer has known compatibility issues with Special K and may cause issues."
+msgstr "该层与 Special K 存在已知的兼容性问题，可能会导致问题。"
+
+#: src/tabs/hardware.cpp:1695
+msgid "No layer of this kind was found."
+msgstr "没有发现这种类型的层。"
+
+#: src/tabs/ini_editor.cpp:59
+msgid "Untitled"
+msgstr "未命名"
+
+#. TRANSLATORS: Title of the editor of INI files of Special K; {0} is the name of the file (or of the game)
+#: src/tabs/ini_editor.cpp:61
+msgid "{0} - Editor"
+msgstr "{0} - 编辑器"
+
+#: src/tabs/ini_editor.cpp:90
+#: src/tabs/library/library_properties.cpp:2407
+msgid "Save Changes?"
+msgstr "保存更改？"
+
+#: src/tabs/ini_editor.cpp:129
+msgid "New Custom Preset"
+msgstr "新建自定义预设"
+
+#: src/tabs/ini_editor.cpp:166
+#: src/tabs/ini_editor.cpp:196
+#: src/tabs/ini_editor.cpp:343
+msgid "Configuration Files"
+msgstr "配置文件"
+
+#: src/tabs/ini_editor.cpp:166
+#: src/tabs/ini_editor.cpp:196
+#: src/tabs/ini_editor.cpp:343
+msgid "All files"
+msgstr "所有文件"
+
+#: src/tabs/ini_editor.cpp:179
+#: src/tabs/ini_editor.cpp:206
+#: src/tabs/ini_editor.cpp:350
+msgid "Unknown error attempting to retrieve file path!"
+msgstr "尝试检索文件路径时出现未知错误！"
+
+#: src/tabs/ini_editor.cpp:179
+#: src/tabs/ini_editor.cpp:206
+#: src/tabs/ini_editor.cpp:350
+msgid "Error"
+msgstr "错误"
+
+#. TRANSLATORS: Notification title, at most 63 characters
+#: src/tabs/ini_editor.cpp:367
+msgid "Custom preset saved"
+msgstr "已保存自定义预设"
+
+#: src/tabs/ini_editor.cpp:497
+msgid "File was reloaded."
+msgstr "文件已重新加载。"
+
+#: src/tabs/ini_editor.cpp:507
+#: src/tabs/local.cpp:850
+msgid "File"
+msgstr "文件"
+
+#: src/tabs/ini_editor.cpp:510
+#: src/tabs/local.cpp:852
+msgid "New"
+msgstr "新建"
+
+#: src/tabs/ini_editor.cpp:513
+msgid "New Window"
+msgstr "新建窗口"
+
+#: src/tabs/ini_editor.cpp:516
+#: src/tabs/library/library_details.cpp:366
+#: src/tabs/library/library_menus.cpp:1453
+msgid "Open"
+msgstr "打开"
+
+#: src/tabs/ini_editor.cpp:519
+#: src/utility/skif_imgui.cpp:1885
+msgid "Save"
+msgstr "保存"
+
+#: src/tabs/ini_editor.cpp:522
+msgid "Save As"
+msgstr "另存为"
+
+#: src/tabs/ini_editor.cpp:528
+msgid "Save as Custom Preset..."
+msgstr "另存为自定义预设..."
+
+#. TRANSLATORS: The Escape key of the keyboard
+#: src/tabs/ini_editor.cpp:534
+#: src/tabs/local.cpp:857
+msgctxt "key"
+msgid "Escape"
+msgstr "Esc"
+
+#: src/tabs/ini_editor.cpp:540
+#: src/utility/ini_presets.cpp:237
+msgid "Edit"
+msgstr "编辑"
+
+#: src/tabs/ini_editor.cpp:545
+msgid "Undo Changes"
+msgstr "撤消更改"
+
+#: src/tabs/ini_editor.cpp:567
+msgid "Reload File"
+msgstr "重新加载文件"
+
+#: src/tabs/ini_editor.cpp:576
+msgid "View"
+msgstr "视图"
+
+#: src/tabs/ini_editor.cpp:578
+msgid "Collapse/Expand"
+msgstr "折叠/展开"
+
+#: src/tabs/ini_editor.cpp:588
+msgid "Unused Settings"
+msgstr "未使用的设置"
+
+#: src/tabs/ini_editor.cpp:594
+msgid "Tools"
+msgstr "工具"
+
+#: src/tabs/ini_editor.cpp:599
+#: src/tabs/library/library_menus.cpp:73
+msgid "External Editor"
+msgstr "外部编辑"
+
+#: src/tabs/ini_editor.cpp:823
+msgid "Unused settings are hidden by default."
+msgstr "未使用的设置默认隐藏。"
+
+#: src/tabs/ini_editor.cpp:824
+msgid "View unused settings"
+msgstr "查看未使用的设置"
+
+#. TRANSLATORS: {0} is the name of a file (or of a game)
+#: src/tabs/ini_editor.cpp:944
+#: src/tabs/library/library_properties.cpp:2409
+msgid "Do you want to save changes to {0}?"
+msgstr "您想保存对 {0} 的更改吗？"
+
+#: src/tabs/library.cpp:551
+#: src/tabs/settings.cpp:1526
+#: src/tabs/settings.cpp:1543
+msgid "Large icons"
+msgstr "大图标"
+
+#: src/tabs/library.cpp:557
+#: src/tabs/settings.cpp:1549
+msgid "Currently enforced by touch input mode."
+msgstr "目前通过触摸输入模式强制执行。"
+
+#: src/tabs/library.cpp:589
+#: src/tabs/library/library_popups.cpp:185
+msgid "Cover view"
+msgstr "封面视图"
+
+#: src/tabs/library.cpp:592
+#: src/tabs/library/library_popups.cpp:190
+msgid "Grid view"
+msgstr "网格视图"
+
+#: src/tabs/library.cpp:601
+msgid "Show titles"
+msgstr "显示标题"
+
+#: src/tabs/library.cpp:605
+msgid "Show platform"
+msgstr "显示平台"
+
+#. TRANSLATORS: {0} is the width of the covers in the library's grid view (in pixels at 100% scale)
+#: src/tabs/library.cpp:610
+msgid "Cover size: {0}"
+msgstr "封面尺寸：{0}"
+
+#: src/tabs/library.cpp:623
+msgid "Show icons"
+msgstr "显示图标"
+
+#: src/tabs/library.cpp:1210
+msgid "Cover changed"
+msgstr "封面已更改"
+
+#: src/tabs/library.cpp:1212
+msgid "Could not change the cover"
+msgstr "无法更换封面"
+
+#: src/tabs/library.cpp:1861
+#: src/tabs/library/library_details.cpp:426
+msgid "Loading..."
+msgstr "加载中..."
+
+#: src/tabs/library.cpp:1877
+msgid "Cover"
+msgstr "封面"
+
+#: src/tabs/library.cpp:1890
+#: src/tabs/library/library_menus.cpp:1791
+#: src/tabs/library/library_menus.cpp:1949
+msgid "Open SteamGridDB"
+msgstr "打开SteamGridDB"
+
+#: src/tabs/library.cpp:2078
+msgid "New 32-bit DLL Installed"
+msgstr "已安装新的 32 位 DLL"
+
+#: src/tabs/library.cpp:2079
+msgid "New 64-bit DLL Installed"
+msgstr "已安装新的 64 位 DLL"
+
+#: src/tabs/library.cpp:2210
+#: src/tabs/library.cpp:2318
+msgid "Missing Files"
+msgstr "缺失文件"
+
+#: src/tabs/library.cpp:2211
+#: src/tabs/library.cpp:2319
+msgid "Unable to extract Special K DLL files from the provided {0} file."
+msgstr "无法从提供的 {0} 文件中提取 Special K DLL 文件。"
+
+#: src/tabs/library.cpp:2357
+msgid "Unsupported Feature"
+msgstr "不支持的功能"
+
+#: src/tabs/library.cpp:2358
+msgid "SKIF cannot perform a drag-n-drop update because Special K {0} or newer is required."
+msgstr "SKIF 无法执行拖放更新，因为需要 Special K {0} 或更高版本。"
+
+#: src/tabs/library.cpp:2369
+msgid "Nothing was changed"
+msgstr "没有任何更改"
+
+#: src/tabs/library.cpp:2370
+msgid "Drop the image on a game to change its cover: on its cover, its tile, or its row in the list."
+msgstr "将图像拖放到游戏上即可更改其封面：其封面、图块或列表中的行。"
+
+#: src/tabs/library.cpp:2387
+msgid "Unsupported file format"
+msgstr "不支持的文件格式"
+
+#: src/tabs/library.cpp:2389
+msgid "Add a game to the library:"
+msgstr "将游戏添加到库中："
+
+#: src/tabs/library.cpp:2395
+msgid "Change the cover of a game (drop the image on it):"
+msgstr "更改游戏的封面（将图像放在上面）："
+
+#: src/tabs/library/library_cover.cpp:167
+msgid ""
+"Missing cover :(\n"
+"Right-click to set one manually\n"
+"\n"
+"You can drag and drop an image file or URL here"
+msgstr "缺少封面:(\n右键单击手动设置\n\n您可以将图像文件或URL拖放到此处"
+
+#: src/tabs/library/library_cover.cpp:170
+msgid ""
+"Please sign in to GOG Galaxy to\n"
+"allow the cover to be populated :)"
+msgstr "请登录 GOG Galaxy \n 允许填充封面:)"
+
+#: src/tabs/library/library_cover.cpp:475
+msgid "Special Kudos to our Patrons:"
+msgstr "特别感谢我们的赞助人："
+
+#: src/tabs/library/library_details.cpp:115
+msgid "Platform:"
+msgstr "平台："
+
+#: src/tabs/library/library_details.cpp:202
+msgid "Update to v {0}"
+msgstr "更新到 v {0}"
+
+#: src/tabs/library/library_details.cpp:208
+msgid "Uninstall"
+msgstr "卸载"
+
+#: src/tabs/library/library_details.cpp:323
+#: src/tabs/local.cpp:1046
+msgid ""
+"The local DLL file is outdated.\n"
+"Click to update it to v {0}."
+msgstr "本地 DLL 文件已过时。\n单击将其更新为 v {0}。"
+
+#: src/tabs/library/library_details.cpp:367
+#: src/tabs/library/library_menus.cpp:1223
+#: src/tabs/library/library_properties.cpp:1878
+msgid "Play"
+msgstr "开始游戏"
+
+#: src/tabs/library/library_details.cpp:375
+msgid "Install Mod"
+msgstr "安装模组"
+
+#: src/tabs/library/library_details.cpp:384
+msgid "Installing..."
+msgstr "正在安装..."
+
+#: src/tabs/library/library_details.cpp:390
+msgid "Downloading..."
+msgstr "正在下载..."
+
+#: src/tabs/library/library_details.cpp:427
+msgid "Running..."
+msgstr "运行..."
+
+#: src/tabs/library/library_details.cpp:428
+msgid "Updating..."
+msgstr "更新中..."
+
+#: src/tabs/library/library_details.cpp:608
+msgid "Please finish the ongoing mod installation first."
+msgstr "请先完成正在进行的模组安装。"
+
+#: src/tabs/library/library_details.cpp:641
+msgid "Warning: VAC protected game; injection is not recommended!"
+msgstr "警告：VAC 保护的游戏；不建议注入！"
+
+#. TRANSLATORS: {0} is the anti-cheat detected in the game's files (e.g. EasyAntiCheat)
+#: src/tabs/library/library_details.cpp:661
+msgid ""
+"Anti-cheat detected ({0}): Special K is disabled by default for this game.\n"
+"It can be enabled in Properties > Launch options."
+msgstr "检测到反作弊 ({0})：此游戏默认禁用Special K。\n 可以在“属性”>“启动选项”中启用它。"
+
+#: src/tabs/library/library_details.cpp:663
+msgid "Warning: Anti-cheat detected ({0}); injection is not recommended!"
+msgstr "警告：检测到反作弊 ({0})；不建议注入！"
+
+#: src/tabs/library/library_details.cpp:792
+#: src/tabs/library/library_menus.cpp:638
+#: src/tabs/library/library_menus.cpp:1332
+#: src/tabs/library/library_menus.cpp:1460
+#: src/tabs/monitor.cpp:1623
+msgid "Browse"
+msgstr "浏览"
+
+#: src/tabs/library/library_details.cpp:840
+#: src/tabs/library/library_menus.cpp:669
+msgid "Properties"
+msgstr "属性"
+
+#: src/tabs/library/library_details.cpp:854
+#: src/tabs/library/library_menus.cpp:673
+msgid "Configuration"
+msgstr "配置"
+
+#: src/tabs/library/library_details.cpp:888
+#: src/tabs/library/library_properties.cpp:1274
+#: src/utility/injection.cpp:1083
+msgid "Special K is unavailable due to missing files."
+msgstr "由于文件丢失，Special K 不可用。"
+
+#: src/tabs/library/library_details.cpp:890
+#: src/utility/injection.cpp:1085
+msgid "Please reinstall Special K using the latest available installer."
+msgstr "请使用最新的可用安装程序重新安装 Special K。"
+
+#: src/tabs/library/library_details.cpp:919
+msgid "The injection service will be used (Ignore Blacklist)."
+msgstr "将使用注入服务（忽略黑名单）。"
+
+#: src/tabs/library/library_details.cpp:923
+msgid "Special K will be used as the blacklist is being ignored."
+msgstr "由于黑名单被忽略，因此将使用 Special K。"
+
+#: src/tabs/library/library_details.cpp:925
+#: src/tabs/library/library_properties.cpp:1297
+msgid "Special K is disabled through a blacklist pattern in the Settings tab."
+msgstr "Special K 通过“设置”选项卡中的黑名单模式禁用。"
+
+#: src/tabs/library/library_details.cpp:927
+msgid ""
+"Special K is disabled by default as the game uses anti-cheat.\n"
+"Click to enable it in Properties."
+msgstr "由于游戏使用反作弊功能，Special K 默认处于禁用状态。\n在“属性”中单击以启用它。"
+
+#: src/tabs/library/library_details.cpp:930
+msgid "Special K is disabled for the default launch option."
+msgstr "默认启动选项中禁用Special K。"
+
+#: src/tabs/library/library_details.cpp:942
+msgid ""
+"The injection service is started elevated for the default launch option.\n"
+"Click to change it in Properties."
+msgstr "默认启动选项会以管理员权限启动注入服务。\n单击以在“属性”中更改。"
+
+#: src/tabs/library/library_details.cpp:958
+#: src/tabs/library/library_menus.cpp:177
+msgid "Starts the game directly (Instant play)."
+msgstr "直接开始游戏（即时启动）。"
+
+#: src/tabs/library/library_details.cpp:960
+msgid ""
+"Skips the regular platform launch process for the game,\n"
+"including steps such as cloud saves synchronization."
+msgstr "跳过游戏的常规平台启动流程，\n包括云保存同步等步骤。"
+
+#: src/tabs/library/library_details.cpp:1588
+msgid "Centralized"
+msgstr "集中式"
+
+#: src/tabs/library/library_details.cpp:1590
+msgid "Localized"
+msgstr "本地化"
+
+#: src/tabs/library/library_details.cpp:1592
+msgid "Unknown"
+msgstr "未知"
+
+#: src/tabs/library/library_grid.cpp:169
+#: src/tabs/library/library_list.cpp:295
+msgid "Loading games..."
+msgstr "正在加载游戏..."
+
+#: src/tabs/library/library_launch.cpp:114
+msgid "Missing executable"
+msgstr "缺少可执行文件"
+
+#: src/tabs/library/library_launch.cpp:114
+msgid "Could not launch game due to missing executable:"
+msgstr "由于缺少可执行文件而无法启动游戏："
+
+#: src/tabs/library/library_launch.cpp:290
+msgid "Scanning game folder..."
+msgstr "正在扫描游戏文件夹..."
+
+#: src/tabs/library/library_launch.cpp:300
+msgid "Checking the game for anti-cheat before it is launched."
+msgstr "在游戏启动前检查其是否有反作弊。"
+
+#: src/tabs/library/library_launch.cpp:301
+msgid "Scanning the game's files"
+msgstr "扫描游戏文件"
+
+#: src/tabs/library/library_list.cpp:90
+msgctxt "category"
+msgid "Favorites"
+msgstr "收藏夹"
+
+#. TRANSLATORS: The default category of the library
+#: src/tabs/library/library_list.cpp:91
+#: src/tabs/library/library_properties.cpp:245
+#: src/tabs/library/library_properties.cpp:247
+msgctxt "category"
+msgid "Games"
+msgstr "游戏"
+
+#: src/tabs/library/library_list.cpp:120
+#: src/tabs/library/library_menus.cpp:790
+msgid "Rename"
+msgstr "重命名"
+
+#: src/tabs/library/library_list.cpp:128
+#: src/tabs/library/library_menus.cpp:797
+#: src/tabs/library/library_menus.cpp:916
+#: src/tabs/library/library_menus.cpp:2310
+#: src/tabs/library/library_properties.cpp:929
+#: src/tabs/monitor.cpp:2087
+#: src/tabs/monitor.cpp:2095
+msgid "Remove"
+msgstr "删除"
+
+#: src/tabs/library/library_list.cpp:140
+msgid "Expand all"
+msgstr "全部展开"
+
+#: src/tabs/library/library_list.cpp:148
+msgid "Collapse all"
+msgstr "全部折叠"
+
+#: src/tabs/library/library_list.cpp:156
+msgid "Remember collapsible state"
+msgstr "记住可折叠状态"
+
+#: src/tabs/library/library_menus.cpp:178
+msgid "Starts the game through {0}."
+msgstr "通过{0}开始游戏。"
+
+#: src/tabs/library/library_menus.cpp:181
+msgid "Launch option: {0}"
+msgstr "启动选项：{0}"
+
+#: src/tabs/library/library_menus.cpp:252
+msgid "Play with"
+msgstr "启动方式"
+
+#: src/tabs/library/library_menus.cpp:255
+msgid "Starts a specific launch option: through the platform client, or directly (Instant play)."
+msgstr "启动特定的启动选项：通过平台客户端，或直接（即时启动）。"
+
+#: src/tabs/library/library_menus.cpp:264
+msgid "This option is not available due to a local injection being used."
+msgstr "由于使用的是局部注入，因此该选项不可用。"
+
+#: src/tabs/library/library_menus.cpp:304
+#: src/tabs/library/library_menus.cpp:369
+msgid "Special K has been disabled for this launch configuration."
+msgstr "此启动配置已禁用Special K。"
+
+#: src/tabs/library/library_menus.cpp:306
+msgid "Starts the primary launch option through the platform client."
+msgstr "通过平台客户端启动主要启动选项。"
+
+#: src/tabs/library/library_menus.cpp:381
+#: src/tabs/library/library_menus.cpp:1255
+msgid "without Special K"
+msgstr "不使用 Special K"
+
+#: src/tabs/library/library_menus.cpp:388
+msgid "Skips Special K for this launch."
+msgstr "本次启动将跳过 Special K。"
+
+#: src/tabs/library/library_menus.cpp:487
+#: src/tabs/library/library_menus.cpp:513
+msgid "Switch to game"
+msgstr "切换到游戏"
+
+#: src/tabs/library/library_menus.cpp:499
+#: src/tabs/library/library_menus.cpp:525
+msgid "Terminate game"
+msgstr "终止游戏"
+
+#: src/tabs/library/library_menus.cpp:572
+msgid "Game folder"
+msgstr "游戏文件夹"
+
+#: src/tabs/library/library_menus.cpp:579
+msgid "Profile folder"
+msgstr "配置文件夹"
+
+#: src/tabs/library/library_menus.cpp:595
+#: src/tabs/library/library_menus.cpp:1438
+msgid "Screenshots"
+msgstr "截图"
+
+#: src/tabs/library/library_menus.cpp:608
+msgid "Save/config folders"
+msgstr "存档/配置文件夹"
+
+#. TRANSLATORS: {0} is the name of a store client, e.g. Steam
+#: src/tabs/library/library_menus.cpp:653
+msgid "Favorited in {0}. Changing it here only affects Special K."
+msgstr "已收藏于 {0}。此处更改仅影响 Special K。"
+
+#: src/tabs/library/library_menus.cpp:665
+msgid "Manage"
+msgstr "管理"
+
+#: src/tabs/library/library_menus.cpp:681
+#: src/tabs/library/library_menus.cpp:1400
+#: src/tabs/library/library_menus.cpp:1477
+#: src/tabs/library/library_menus.cpp:2368
+msgid "Favorite"
+msgstr "收藏"
+
+#: src/tabs/library/library_menus.cpp:682
+#: src/tabs/library/library_menus.cpp:1401
+#: src/tabs/library/library_menus.cpp:1478
+#: src/tabs/library/library_menus.cpp:2373
+msgid "Unfavorite"
+msgstr "取消收藏"
+
+#: src/tabs/library/library_menus.cpp:702
+#: src/tabs/library/library_menus.cpp:2215
+#: src/tabs/library/library_properties.cpp:237
+msgid "Category"
+msgstr "分类"
+
+#: src/tabs/library/library_menus.cpp:711
+#: src/tabs/library/library_menus.cpp:2223
+#: src/tabs/library/library_properties.cpp:237
+msgid "Favorited games are always shown under Favorites."
+msgstr "收藏的游戏始终显示在收藏夹下。"
+
+#: src/tabs/library/library_menus.cpp:830
+#: src/tabs/library/library_menus.cpp:2327
+#: src/tabs/library/library_properties.cpp:273
+msgid "New category..."
+msgstr "新建分类..."
+
+#: src/tabs/library/library_menus.cpp:873
+#: src/tabs/library/library_menus.cpp:881
+msgid "Create desktop shortcut"
+msgstr "创建桌面快捷方式"
+
+#: src/tabs/library/library_menus.cpp:882
+msgid "A desktop shortcut has been created."
+msgstr "桌面快捷方式已创建。"
+
+#: src/tabs/library/library_menus.cpp:883
+msgid "Failed to create a desktop shortcut!"
+msgstr "创建桌面快捷方式失败！"
+
+#: src/tabs/library/library_menus.cpp:900
+#: src/tabs/library/library_menus.cpp:1492
+msgid "Hide"
+msgstr "隐藏"
+
+#: src/tabs/library/library_menus.cpp:901
+#: src/tabs/library/library_menus.cpp:1493
+msgid "Unhide"
+msgstr "取消隐藏"
+
+#: src/tabs/library/library_menus.cpp:935
+msgid "Developer"
+msgstr "开发者"
+
+#: src/tabs/library/library_menus.cpp:1173
+msgid "Asset folder"
+msgstr "资源文件夹"
+
+#: src/tabs/library/library_menus.cpp:1191
+msgid "Copy ID"
+msgstr "复制 ID"
+
+#: src/tabs/library/library_menus.cpp:1240
+msgid "Starts the injection service as well."
+msgstr "也启动注入服务。"
+
+#: src/tabs/library/library_menus.cpp:1266
+msgid "Stops the injection service as well."
+msgstr "也停止注入服务。"
+
+#: src/tabs/library/library_menus.cpp:1290
+msgid "Websites"
+msgstr "网站"
+
+#: src/tabs/library/library_menus.cpp:1318
+msgid "Start service"
+msgstr "启动服务"
+
+#: src/tabs/library/library_menus.cpp:1321
+msgid "Start service (manual stop)"
+msgstr "启动服务（手动停止）"
+
+#: src/tabs/library/library_menus.cpp:1326
+msgid "Stop service"
+msgstr "停止服务"
+
+#: src/tabs/library/library_menus.cpp:1334
+#: src/tabs/library/library_menus.cpp:1430
+#: src/tabs/monitor.cpp:886
+msgid "Install folder"
+msgstr "安装文件夹"
+
+#: src/tabs/library/library_menus.cpp:1340
+msgid "Profile folders"
+msgstr "配置文件文件夹"
+
+#: src/tabs/library/library_menus.cpp:1531
+#: src/tabs/library/library_menus.cpp:1837
+msgid "Change"
+msgstr "更改"
+
+#: src/tabs/library/library_menus.cpp:1535
+msgid "Images"
+msgstr "图片"
+
+#: src/tabs/library/library_menus.cpp:1558
+#: src/tabs/library/library_properties.cpp:710
+msgid "Clear"
+msgstr "清除"
+
+#: src/tabs/library/library_menus.cpp:1559
+#: src/tabs/library/library_menus.cpp:1890
+#: src/tabs/monitor.cpp:1568
+#: src/tabs/settings.cpp:2614
+#: src/utility/ini_presets.cpp:302
+msgid "Reset"
+msgstr "重置"
+
+#: src/tabs/library/library_menus.cpp:1583
+#: src/tabs/library/library_menus.cpp:1914
+msgid "Managed by the platform client."
+msgstr "由平台客户端管理。"
+
+#: src/tabs/library/library_menus.cpp:1647
+msgid "Restore previous cover"
+msgstr "恢复之前的封面"
+
+#: src/tabs/library/library_menus.cpp:1660
+msgid "Brings back the cover this one replaced. Restoring again brings this one back."
+msgstr "把这个替换的盖子带回来。再次恢复就会恢复这个。"
+
+#: src/tabs/library/library_menus.cpp:1701
+msgid "Scaling"
+msgstr "缩放"
+
+#: src/tabs/library/library_menus.cpp:1709
+msgctxt "cover scaling"
+msgid "Default"
+msgstr "默认"
+
+#: src/tabs/library/library_menus.cpp:1722
+msgid "Scales the cover to a maximum height of 600px"
+msgstr "将封面缩放至最大高度 600px"
+
+#: src/tabs/library/library_menus.cpp:1724
+msgctxt "cover scaling"
+msgid "Fill"
+msgstr "填充"
+
+#: src/tabs/library/library_menus.cpp:1737
+msgctxt "cover scaling"
+msgid "Fit"
+msgstr "适应"
+
+#: src/tabs/library/library_menus.cpp:1750
+msgctxt "cover scaling"
+msgid "None"
+msgstr "无"
+
+#: src/tabs/library/library_menus.cpp:1841
+msgid "Icons"
+msgstr "图标"
+
+#: src/tabs/library/library_menus.cpp:1990
+msgid "Clear filter"
+msgstr "清除过滤器"
+
+#: src/tabs/library/library_menus.cpp:1996
+msgid "Add game"
+msgstr "添加游戏"
+
+#: src/tabs/library/library_menus.cpp:2003
+msgid "Sort by"
+msgstr "排序依据"
+
+#: src/tabs/library/library_menus.cpp:2009
+msgid "Alphabetical"
+msgstr "按字母顺序"
+
+#: src/tabs/library/library_menus.cpp:2021
+msgid "Most played"
+msgstr "玩得最多的"
+
+#: src/tabs/library/library_menus.cpp:2033
+msgid "Sort by the number of launches of the game through this app."
+msgstr "按通过此应用程序启动游戏的次数排序。"
+
+#: src/tabs/library/library_menus.cpp:2035
+msgid "Last played"
+msgstr "最后玩过"
+
+#: src/tabs/library/library_menus.cpp:2056
+msgid "Platforms"
+msgstr "平台"
+
+#. TRANSLATORS: Games added by the user (shown among the platforms: Steam, GOG, ...)
+#: src/tabs/library/library_menus.cpp:2114
+msgctxt "platform"
+msgid "Custom"
+msgstr "自定义"
+
+#: src/tabs/library/library_menus.cpp:2120
+msgid "Hidden games"
+msgstr "隐藏游戏"
+
+#: src/tabs/library/library_menus.cpp:2206
+msgid "{0} game selected"
+msgid_plural "{0} games selected"
+msgstr[0] "已选择 {0} 个游戏"
+
+#: src/tabs/library/library_menus.cpp:2257
+msgid "Click to remove the selected games from this category."
+msgstr "单击可将所选游戏移出此分类。"
+
+#: src/tabs/library/library_menus.cpp:2259
+msgid "Click to add the selected games to this category."
+msgstr "单击可将选定的游戏添加到此分类。"
+
+#: src/tabs/library/library_menus.cpp:2279
+msgid "Remove from category"
+msgstr "从分类中移出"
+
+#: src/tabs/library/library_menus.cpp:2296
+msgid "{0} selected game will be removed from the category it is in, and shown under Games again:"
+msgid_plural "{0} selected games will be removed from the categories they are in, and shown under Games again:"
+msgstr[0] "{0} 个所选游戏将从其所在分类移出，并重新显示在“游戏”下："
+
+#: src/tabs/library/library_menus.cpp:2306
+msgid "Favorited games stay under Favorites."
+msgstr "收藏的游戏会保留在“收藏夹”下。"
+
+#: src/tabs/library/library_menus.cpp:2387
+msgid "Clear selection"
+msgstr "清除选择"
+
+#: src/tabs/library/library_popups.cpp:163
+msgid "A large cover of the selected game beside the games list, with its details and launch options. Best for focusing on one game at a time."
+msgstr "游戏列表旁边所选游戏的大封面，包含详细信息和启动选项。最适合一次专注于一款游戏。"
+
+#: src/tabs/library/library_popups.cpp:165
+msgid "The covers of all your games as a grid beside the games list. Best for browsing a large library at a glance. The size of the covers, their titles and platform badges can be adjusted."
+msgstr "所有游戏的封面都以网格形式显示在游戏列表旁边。最适合一目了然地浏览大型游戏库。封面的大小、标题和平台徽章都可以调整。"
+
+#: src/tabs/library/library_popups.cpp:175
+msgid "Choose a library view"
+msgstr "选择库视图"
+
+#: src/tabs/library/library_popups.cpp:180
+msgid "Your games can be shown in one of two views. Which one would you like to use?"
+msgstr "您的游戏可以以两种视图之一显示。您想使用哪一个？"
+
+#. TRANSLATORS: {0} is the icon of the Filter button above the games list of the library
+#: src/tabs/library/library_popups.cpp:196
+msgid "You can switch at any time through the {0} button above the games list."
+msgstr "您可以随时通过游戏列表上方的{0}按钮进行切换。"
+
+#: src/tabs/library/library_popups.cpp:280
+msgid "Remove category"
+msgstr "删除分类"
+
+#: src/tabs/library/library_popups.cpp:281
+msgid "Merge categories"
+msgstr "合并分类"
+
+#: src/tabs/library/library_popups.cpp:282
+msgid "Rename category"
+msgstr "重命名分类"
+
+#. TRANSLATORS: {0} is the name of a category of the library
+#: src/tabs/library/library_popups.cpp:308
+msgid "Are you sure you want to remove the {0} category?"
+msgstr "您确定要删除 {0} 分类吗？"
+
+#. TRANSLATORS: {0} and {1} are the names of two categories of the library
+#: src/tabs/library/library_popups.cpp:314
+msgid "Are you sure you want to merge the {0} category with the {1} category?"
+msgstr "您确定要将 {0} 分类与 {1} 分类合并吗？"
+
+#. TRANSLATORS: {0} is the current name of a category of the library, {1} the new one
+#: src/tabs/library/library_popups.cpp:320
+msgid "Are you sure you want to rename {0} to {1}?"
+msgstr "您确定要将 {0} 重命名为 {1} 吗？"
+
+#. TRANSLATORS: {0} is the name of a category of the library
+#: src/tabs/library/library_popups.cpp:326
+msgid "What do you want to rename the {0} category to?"
+msgstr "您想将 {0} 分类重命名为什么？"
+
+#: src/tabs/library/library_popups.cpp:346
+msgid "This will affect all games that make use of the category."
+msgstr "这将影响所有使用该分类的游戏。"
+
+#. TRANSLATORS: {0} is the name of a game
+#. TRANSLATORS: {0} is the file name of a process
+#: src/tabs/library/library_popups.cpp:457
+#: src/tabs/monitor.cpp:1973
+msgid "Do you want to end {0}?"
+msgstr "您想结束 {0} 吗？"
+
+#: src/tabs/library/library_popups.cpp:458
+msgid "Any unsaved game data may be lost."
+msgstr "任何未保存的游戏数据都可能会丢失。"
+
+#: src/tabs/library/library_popups.cpp:462
+#: src/tabs/library/library_popups.cpp:486
+#: src/tabs/monitor.cpp:1982
+#: src/tabs/monitor.cpp:1987
+msgid "End Process"
+msgstr "结束进程"
+
+#: src/tabs/library/library_popups.cpp:470
+#: src/tabs/monitor.cpp:1968
+msgid "Task Manager"
+msgstr "任务管理器"
+
+#: src/tabs/library/library_properties.cpp:217
+msgid "Leave empty to use the name of the game."
+msgstr "留空以使用游戏名称。"
+
+#: src/tabs/library/library_properties.cpp:223
+#: src/tabs/settings.cpp:876
+msgid "Library"
+msgstr "游戏库"
+
+#: src/tabs/library/library_properties.cpp:224
+msgid "Favorited"
+msgstr "已收藏"
+
+#: src/tabs/library/library_properties.cpp:231
+#: src/tabs/library/library_properties.cpp:232
+msgid "Hidden"
+msgstr "隐藏"
+
+#. TRANSLATORS: {0} is the name of a category that does not exist yet
+#: src/tabs/library/library_properties.cpp:265
+msgid "{0} (new)"
+msgstr "{0}（新）"
+
+#: src/tabs/library/library_properties.cpp:411
+msgid "Auto-stop"
+msgstr "自动停止"
+
+#: src/tabs/library/library_properties.cpp:411
+msgid ""
+"This determines how long the service will remain running when launching the game.\n"
+"Move the mouse over each option to get more information."
+msgstr "这决定了启动游戏时服务将保持运行的时间。\n将鼠标移到每个选项上以获取更多信息。"
+
+#: src/tabs/library/library_properties.cpp:415
+#: src/tabs/library/library_properties.cpp:521
+msgid "Not available for this game."
+msgstr "不适用于此游戏。"
+
+#: src/tabs/library/library_properties.cpp:461
+msgid "Default (Inject, parent folder)"
+msgstr "默认（注入，上级文件夹）"
+
+#: src/tabs/library/library_properties.cpp:462
+msgid "Default (Exit, parent folder)"
+msgstr "默认（退出，上级文件夹）"
+
+#: src/tabs/library/library_properties.cpp:463
+msgid "Default (Never, parent folder)"
+msgstr "默认（从不，上级文件夹）"
+
+#: src/tabs/library/library_properties.cpp:464
+msgid "Default (Inject)"
+msgstr "默认（注入）"
+
+#: src/tabs/library/library_properties.cpp:464
+msgid "Default (Exit)"
+msgstr "默认（退出）"
+
+#: src/tabs/library/library_properties.cpp:467
+msgid "The service will use the behavior set for a parent folder of the game."
+msgstr "该服务将使用为游戏的父文件夹设置的行为。"
+
+#: src/tabs/library/library_properties.cpp:468
+msgid "The service will use the default behavior configured in the Settings tab."
+msgstr "该服务将使用“设置”选项卡中配置的默认行为。"
+
+#: src/tabs/library/library_properties.cpp:469
+#: src/tabs/library/library_properties.cpp:470
+msgid "On inject"
+msgstr "注入时"
+
+#: src/tabs/library/library_properties.cpp:471
+msgid ""
+"The service will be stopped when Special K\n"
+"successfully injects into a game."
+msgstr "当 Special K\n 成功注入游戏时，该服务将停止。"
+
+#: src/tabs/library/library_properties.cpp:472
+#: src/tabs/library/library_properties.cpp:473
+msgid "On exit"
+msgstr "退出时"
+
+#: src/tabs/library/library_properties.cpp:474
+msgid ""
+"The service will be stopped when Special K\n"
+"detects that the game is being closed."
+msgstr "当Special K\n检测到游戏正在关闭时，服务将停止。"
+
+#: src/tabs/library/library_properties.cpp:477
+#: src/tabs/settings.cpp:727
+#: src/tabs/settings.cpp:851
+#: src/tabs/settings.cpp:1307
+#: src/tabs/settings.cpp:1353
+#: src/tabs/settings.cpp:1354
+#: src/tabs/settings.cpp:1457
+msgid "Never"
+msgstr "从不"
+
+#: src/tabs/library/library_properties.cpp:481
+msgid ""
+"Warning: The service will remain even\n"
+"after the game has been closed."
+msgstr "警告：游戏关闭后，服务仍将保持\n。"
+
+#: src/tabs/library/library_properties.cpp:520
+#: src/tabs/library/library_properties.cpp:531
+#: src/tabs/library/library_properties.cpp:536
+#: src/tabs/library/library_properties.cpp:541
+#: src/tabs/library/library_properties.cpp:549
+msgid "Detected"
+msgstr "检测到"
+
+#: src/tabs/library/library_properties.cpp:532
+msgid "Scanning the game's files..."
+msgstr "正在扫描游戏文件..."
+
+#: src/tabs/library/library_properties.cpp:537
+msgid "The game's folder could not be read."
+msgstr "无法读取游戏的文件夹。"
+
+#: src/tabs/library/library_properties.cpp:542
+msgid "The detection rules could not be downloaded."
+msgstr "无法下载检测规则。"
+
+#: src/tabs/library/library_properties.cpp:550
+msgid "Nothing was detected."
+msgstr "没有检测到任何东西。"
+
+#: src/tabs/library/library_properties.cpp:574
+msgid "Deduced from the kinds of files the game has"
+msgstr "从游戏的文件类型推断"
+
+#. TRANSLATORS: {0} is a number of files and folders
+#: src/tabs/library/library_properties.cpp:586
+msgid "Only the first {0} files and folders were checked."
+msgstr "仅检查前 {0} 文件和文件夹。"
+
+#: src/tabs/library/library_properties.cpp:598
+msgid "Scan again"
+msgstr "再次扫描"
+
+#: src/tabs/library/library_properties.cpp:601
+msgid "Checks the game's files again, for instance after it was updated."
+msgstr "再次检查游戏的文件，例如在更新后。"
+
+#: src/tabs/library/library_properties.cpp:632
+#: src/tabs/library/library_properties.cpp:898
+msgid "This game has no launch options."
+msgstr "该游戏没有启动选项。"
+
+#: src/tabs/library/library_properties.cpp:650
+#: src/tabs/library/library_properties.cpp:675
+#: src/tabs/library/library_properties.cpp:1036
+#: src/tabs/library/library_properties.cpp:1102
+msgid "<no description>"
+msgstr "<无描述>"
+
+#. TRANSLATORS: {0} is the name of the platform's own launch option, which Play uses when no other is picked
+#: src/tabs/library/library_properties.cpp:679
+msgid "{0} (primary)"
+msgstr "{0}（主要）"
+
+#: src/tabs/library/library_properties.cpp:696
+msgid "This launch option is identical to another one, so it can't be the default until it is changed."
+msgstr "此启动选项与另一个启动选项相同，因此在更改之前它不能成为默认选项。"
+
+#. TRANSLATORS: {0} is the name of a launch option
+#: src/tabs/library/library_properties.cpp:708
+msgid "The default launch option ({0}) is not available, so the primary one is used."
+msgstr "默认启动选项 ({0}) 不可用，因此使用第一个启动选项。"
+
+#: src/tabs/library/library_properties.cpp:775
+msgid "This launch option has no executable that can be started directly."
+msgstr "此启动选项没有可以直接启动的可执行文件。"
+
+#: src/tabs/library/library_properties.cpp:778
+msgid "The executable of this launch option is outside of the game's install folder."
+msgstr "此启动选项的可执行文件位于游戏的安装文件夹之外。"
+
+#: src/tabs/library/library_properties.cpp:911
+msgid "Add"
+msgstr "添加"
+
+#: src/tabs/library/library_properties.cpp:914
+msgid "Adds a new launch option of your own (lc_user.json)."
+msgstr "添加您自己的新启动选项 (lc_user.json)。"
+
+#: src/tabs/library/library_properties.cpp:921
+msgid "Duplicate"
+msgstr "重复"
+
+#: src/tabs/library/library_properties.cpp:924
+msgid "Creates an editable copy of the selected launch option."
+msgstr "创建所选启动选项的可编辑副本。"
+
+#: src/tabs/library/library_properties.cpp:932
+msgid "Removes the selected launch option."
+msgstr "删除选定的启动选项。"
+
+#: src/tabs/library/library_properties.cpp:932
+msgid "Launch options of the platform and Special K can't be removed."
+msgstr "平台和Special K的启动选项无法删除。"
+
+#: src/tabs/library/library_properties.cpp:950
+msgid "Moves the launch option up among your own."
+msgstr "将启动选项向上移动到您自己的启动选项中。"
+
+#: src/tabs/library/library_properties.cpp:958
+msgid "Moves the launch option down among your own."
+msgstr "将启动选项下移到您自己的启动选项中。"
+
+#: src/tabs/library/library_properties.cpp:966
+#: src/tabs/library/library_properties.cpp:980
+msgid "Import..."
+msgstr "导入..."
+
+#: src/tabs/library/library_properties.cpp:966
+#: src/tabs/library/library_properties.cpp:988
+msgid "Export..."
+msgstr "导出..."
+
+#: src/tabs/library/library_properties.cpp:966
+#: src/tabs/library/library_properties.cpp:997
+msgid "Export All..."
+msgstr "导出全部..."
+
+#: src/tabs/library/library_properties.cpp:983
+msgid ""
+"Adds launch options from the clipboard to your own,\n"
+"as copied by Export / Export All."
+msgstr "将剪贴板中的启动选项添加到您自己的 \n（通过导出/导出全部复制）。"
+
+#: src/tabs/library/library_properties.cpp:991
+msgid "Copies the selected launch option to the clipboard."
+msgstr "将选定的启动选项复制到剪贴板。"
+
+#: src/tabs/library/library_properties.cpp:992
+msgid "Only your own launch options can be exported."
+msgstr "只能导出您自己的启动选项。"
+
+#: src/tabs/library/library_properties.cpp:1000
+msgid "Copies all of your own launch options to the clipboard."
+msgstr "将您自己的所有启动选项复制到剪贴板。"
+
+#: src/tabs/library/library_properties.cpp:1045
+msgid "Used by the Play button (General > Play)."
+msgstr "由“开始游戏”按钮使用（常规 > 开始游戏）。"
+
+#: src/tabs/library/library_properties.cpp:1083
+msgid "lc_user.json could not be read, so your own launch options can't be changed here. Fix or remove the file to edit them."
+msgstr "无法读取 lc_user.json，因此无法在此处更改您自己的启动选项。修复或删除文件以对其进行编辑。"
+
+#: src/tabs/library/library_properties.cpp:1100
+msgid "More than one launch option is called \"{0}\"."
+msgstr "多个启动选项称为“{0}”。"
+
+#: src/tabs/library/library_properties.cpp:1105
+msgid "Every launch option of your own needs a description."
+msgstr "您自己的每个启动选项都需要一个描述。"
+
+#: src/tabs/library/library_properties.cpp:1108
+msgid "\"{0}\" has no executable."
+msgstr "“{0}”没有可执行文件。"
+
+#: src/tabs/library/library_properties.cpp:1111
+msgid "The executable of \"{0}\" must be inside the install folder of the game."
+msgstr "“{0}”的可执行文件必须位于游戏的安装文件夹内。"
+
+#: src/tabs/library/library_properties.cpp:1114
+msgid "The executable of \"{0}\" was not found."
+msgstr "找不到“{0}”的可执行文件。"
+
+#: src/tabs/library/library_properties.cpp:1117
+msgid "The working directory of \"{0}\" must be inside the install folder of the game."
+msgstr "“{0}”的工作目录必须位于游戏的安装文件夹内。"
+
+#: src/tabs/library/library_properties.cpp:1121
+msgid "The environment variables of \"{0}\" need to be fixed."
+msgstr "需要修复“{0}”的环境变量。"
+
+#: src/tabs/library/library_properties.cpp:1151
+msgid "Your launch options could not be saved to lc_user.json. See the log for details."
+msgstr "您的启动选项无法保存到 lc_user.json。详细信息请参阅日志。"
+
+#: src/tabs/library/library_properties.cpp:1268
+msgid "Special K"
+msgstr "Special K"
+
+#: src/tabs/library/library_properties.cpp:1268
+msgid "Applies to the executable, so to every launch option that starts it."
+msgstr "适用于可执行文件，也适用于启动它的每个启动选项。"
+
+#: src/tabs/library/library_properties.cpp:1283
+msgid "Apply first to change these for this executable."
+msgstr "首先应用此可执行文件来更改这些。"
+
+#: src/tabs/library/library_properties.cpp:1292
+msgid "Disable Special K"
+msgstr "禁用Special K"
+
+#: src/tabs/library/library_properties.cpp:1300
+msgid ""
+"Special K is disabled by default as the game uses anti-cheat (see Technology).\n"
+"Uncheck this to use Special K with the game anyway."
+msgstr "默认情况下，Special K 处于禁用状态，因为游戏使用反作弊功能（请参阅技术）。\n取消选中此项即可在游戏中使用 Special K。"
+
+#: src/tabs/library/library_properties.cpp:1311
+msgid "Ignore blacklist"
+msgstr "忽略黑名单"
+
+#: src/tabs/library/library_properties.cpp:1314
+msgid ""
+"Starts the injection service even if Special K is disabled for this executable,\n"
+"here or through a blacklist pattern in the Settings tab.\n"
+"\n"
+"Special K remains disabled for the executable itself. This is meant for launchers:\n"
+"the game started by the launcher gets Special K.\n"
+"\n"
+"This also applies when SKIF is used as a launcher, e.g. SKIF %COMMAND%."
+msgstr "即使为此可执行文件禁用了 Special K，\n也可在此处或通过“设置”选项卡中的黑名单规则启动注入服务。\n\nSpecial K 本身仍对该可执行文件保持禁用。这适用于启动器：\n由启动器启动的游戏会获得 Special K。\n\n当 SKIF 用作启动器时同样适用，例如 SKIF %COMMAND%。"
+
+#: src/tabs/library/library_properties.cpp:1329
+msgid "Elevated service"
+msgstr "以管理员权限运行服务"
+
+#: src/tabs/library/library_properties.cpp:1334
+msgid "Special K is disabled for this executable, so the service is not used."
+msgstr "此可执行文件的Special K 被禁用，因此不使用该服务。"
+
+#: src/tabs/library/library_properties.cpp:1494
+msgid "New launch option"
+msgstr "新的启动选项"
+
+#: src/tabs/library/library_properties.cpp:1544
+msgid "Launch option"
+msgstr "启动选项"
+
+#. TRANSLATORS: {0} is the name of the launch option that was copied
+#: src/tabs/library/library_properties.cpp:1547
+msgid "{0} (copy)"
+msgstr "{0}（副本）"
+
+#: src/tabs/library/library_properties.cpp:1578
+msgid "The launch options could not be exported."
+msgstr "无法导出启动选项。"
+
+#: src/tabs/library/library_properties.cpp:1585
+msgid "Copied \"{0}\" to the clipboard."
+msgstr "将“{0}”复制到剪贴板。"
+
+#: src/tabs/library/library_properties.cpp:1586
+msgid "Copied {0} launch option to the clipboard."
+msgid_plural "Copied {0} launch options to the clipboard."
+msgstr[0] "已将 {0} 个启动选项复制到剪贴板。"
+
+#: src/tabs/library/library_properties.cpp:1598
+msgid "The clipboard does not contain any launch options."
+msgstr "剪贴板不包含任何启动选项。"
+
+#: src/tabs/library/library_properties.cpp:1609
+msgid "Imported launch option"
+msgstr "导入的启动选项"
+
+#: src/tabs/library/library_properties.cpp:1620
+msgid "Imported \"{0}\" from the clipboard. Apply to keep it."
+msgstr "从剪贴板导入“{0}”。应用保留。"
+
+#: src/tabs/library/library_properties.cpp:1621
+msgid "Imported {0} launch option from the clipboard. Apply to keep it."
+msgid_plural "Imported {0} launch options from the clipboard. Apply to keep them."
+msgstr[0] "已从剪贴板导入 {0} 个启动选项。应用后才会保留。"
+
+#. TRANSLATORS: {0} is the name of the other launch option
+#: src/tabs/library/library_properties.cpp:1672
+msgid "Identical to \"{0}\" (same executable, arguments, working directory and environment variables). It is hidden from the menus and can't be the default launch option until it is changed."
+msgstr "与“{0}”相同（相同的可执行文件、参数、工作目录和环境变量）。它在菜单中隐藏，并且在更改之前不能成为默认启动选项。"
+
+#: src/tabs/library/library_properties.cpp:1677
+#: src/tabs/library/library_properties.cpp:1837
+msgid "Description"
+msgstr "描述"
+
+#: src/tabs/library/library_properties.cpp:1678
+msgid "Shown in the menus"
+msgstr "显示在菜单中"
+
+#: src/tabs/library/library_properties.cpp:1681
+msgid "Relative to the install folder of the game."
+msgstr "相对于游戏的安装文件夹。"
+
+#: src/tabs/library/library_properties.cpp:1691
+msgid "Select an executable"
+msgstr "选择一个可执行文件"
+
+#: src/tabs/library/library_properties.cpp:1710
+msgid "Please select an executable (.exe or .bat), or a shortcut to one."
+msgstr "请选择一个可执行文件（.exe 或 .bat），或其快捷方式。"
+
+#: src/tabs/library/library_properties.cpp:1713
+msgid "The executable must be inside the install folder of the game."
+msgstr "可执行文件必须位于游戏的安装文件夹内。"
+
+#: src/tabs/library/library_properties.cpp:1737
+msgid ""
+"Relative to the install folder of the game.\n"
+"Leave it as the executable's folder if unsure."
+msgstr "相对于游戏的安装文件夹。\n如果不确定，请将其保留为可执行文件的文件夹。"
+
+#: src/tabs/library/library_properties.cpp:1746
+msgid "(install folder)"
+msgstr "（安装文件夹）"
+
+#: src/tabs/library/library_properties.cpp:1748
+#: src/tabs/library/library_properties.cpp:1844
+msgid "(executable folder)"
+msgstr "（可执行文件夹）"
+
+#: src/tabs/library/library_properties.cpp:1770
+msgid "The working directory must be inside the install folder of the game."
+msgstr "工作目录必须位于游戏的安装文件夹内。"
+
+#: src/tabs/library/library_properties.cpp:1778
+msgid "Use the folder of the executable."
+msgstr "使用可执行文件的文件夹。"
+
+#: src/tabs/library/library_properties.cpp:1783
+#: src/tabs/library/library_properties.cpp:1846
+msgid "Arguments"
+msgstr "参数"
+
+#: src/tabs/library/library_properties.cpp:1787
+#: src/tabs/library/library_properties.cpp:1857
+msgid "Environment"
+msgstr "环境"
+
+#: src/tabs/library/library_properties.cpp:1787
+msgid ""
+"Environment variables set when SKIF starts this launch option.\n"
+"A variable with an empty value is removed instead.\n"
+"\n"
+"They are not set when the game is started any other way.\n"
+"For mods and overlays, Special K's EnvironmentVars (INI editor) applies however the game is started."
+msgstr "SKIF 启动此启动选项时设置的环境变量。\n具有空值的变量将被删除。\n\n当游戏以任何其他方式启动时，它们不会被设置。\n对于模组和叠加层，无论游戏如何启动，Special K 的 EnvironmentVars（INI 编辑器）都会适用。"
+
+#: src/tabs/library/library_properties.cpp:1812
+msgid "Starts:"
+msgstr "启动方式："
+
+#. TRANSLATORS: {0} is the platform (e.g. Steam), {1} its launch options for the game
+#: src/tabs/library/library_properties.cpp:1822
+msgid "The launch options set in {0} ({1}) are not used by this launch option."
+msgstr "此启动选项不使用 {0} ({1}) 中设置的启动选项。"
+
+#: src/tabs/library/library_properties.cpp:1834
+msgid "Provided by Special K (lc.json). Duplicate it to make changes."
+msgstr "由 Special K (lc.json) 提供。复制它以进行更改。"
+
+#: src/tabs/library/library_properties.cpp:1835
+msgid "Provided by the platform. Duplicate it to make changes."
+msgstr "由平台提供。复制它以进行更改。"
+
+#: src/tabs/library/library_properties.cpp:1857
+msgid "Environment variables set when SKIF starts this launch option."
+msgstr "SKIF 启动此启动选项时设置的环境变量。"
+
+#: src/tabs/library/library_properties.cpp:1866
+msgid "Client options"
+msgstr "客户端选项"
+
+#: src/tabs/library/library_properties.cpp:1866
+msgid "Set in the platform client. SKIF does not change these."
+msgstr "在平台客户端设置。 SKIF 不会更改这些。"
+
+#: src/tabs/library/library_properties.cpp:1878
+msgid ""
+"The launch option the Play button uses.\n"
+"Any launch option can also be started through Play with in the right click menu."
+msgstr "“开始游戏”按钮使用的启动选项。\n任何启动选项也可以在右键菜单中通过“启动方式”来启动。"
+
+#. TRANSLATORS: How the game is started; {0} is the platform (e.g. Steam)
+#: src/tabs/library/library_properties.cpp:1886
+msgid "Through {0}"
+msgstr "通过{0}"
+
+#: src/tabs/library/library_properties.cpp:1887
+msgid "Directly (Instant Play)"
+msgstr "直接（即时启动）"
+
+#: src/tabs/library/library_properties.cpp:1889
+msgid "Start"
+msgstr "启动方式"
+
+#: src/tabs/library/library_properties.cpp:1889
+msgid ""
+"How the Play button starts the launch option: through the platform client, or directly.\n"
+"Only the primary launch option can be started through the platform client."
+msgstr "“开始游戏”按钮如何启动此启动选项：通过平台客户端，或直接。\n只有主启动选项可以通过平台客户端启动。"
+
+#. TRANSLATORS: How the game is started, when the platform client can't start the launch option
+#: src/tabs/library/library_properties.cpp:1896
+msgid "Directly (Instant Play, required)"
+msgstr "直接（即时启动，必填）"
+
+#: src/tabs/library/library_properties.cpp:1897
+msgid "The platform client can't start this launch option itself, so it always uses Instant Play."
+msgstr "平台客户端无法自行启动此启动选项，因此它始终使用即时启动。"
+
+#: src/tabs/library/library_properties.cpp:1901
+msgid "Default ({0})"
+msgstr "默认 ({0})"
+
+#: src/tabs/library/library_properties.cpp:1906
+msgid "The game will use the default behavior configured in the Settings tab."
+msgstr "游戏将使用“设置”选项卡中配置的默认行为。"
+
+#: src/tabs/library/library_properties.cpp:1909
+msgid "The game is started through the platform client, as usual."
+msgstr "游戏和往常一样通过平台客户端启动。"
+
+#: src/tabs/library/library_properties.cpp:1912
+msgid "The game is started directly, without the platform client."
+msgstr "游戏直接启动，无需平台客户端。"
+
+#: src/tabs/library/library_properties.cpp:1915
+#: src/tabs/settings.cpp:1074
+msgid ""
+"Warning: This skips the regular platform launch process for the game,\n"
+"including steps like the cloud saves synchronization that usually occurs."
+msgstr "警告：这会跳过游戏的常规平台启动过程，\n包括通常发生的云保存同步等步骤。"
+
+#. TRANSLATORS: Title of the Properties window; {0} is the name of the game
+#: src/tabs/library/library_properties.cpp:2126
+msgid "{0} - Properties"
+msgstr "{0} - 属性"
+
+#: src/tabs/library/library_properties.cpp:2220
+msgid "Technology"
+msgstr "技术"
+
+#: src/tabs/library/library_properties.cpp:2288
+#: src/tabs/library/library_properties.cpp:2368
+msgid "Apply"
+msgstr "应用"
+
+#: src/tabs/library/library_properties.cpp:2306
+#: src/tabs/library/library_properties.cpp:2359
+msgid "Could not save"
+msgstr "无法保存"
+
+#: src/tabs/library/library_properties.cpp:2325
+msgid "Some of the changes could not be saved."
+msgstr "某些更改无法保存。"
+
+#: src/tabs/local.cpp:31
+msgid "Direct3D 10/11/12 games (most common)."
+msgstr "Direct3D 10/11/12 游戏（最常见）。"
+
+#: src/tabs/local.cpp:32
+msgid "Direct3D 11 games where DXGI.dll does not work."
+msgstr "DXGI.dll 不起作用的 Direct3D 11 游戏。"
+
+#: src/tabs/local.cpp:33
+msgid "Direct3D 9 games."
+msgstr "Direct3D 9 游戏。"
+
+#: src/tabs/local.cpp:34
+msgid "OpenGL games."
+msgstr "OpenGL 游戏。"
+
+#: src/tabs/local.cpp:35
+msgid "Games that load DirectInput 8; can work as a fallback."
+msgstr "加载 DirectInput 8 的游戏；可以作为后备。"
+
+#: src/tabs/local.cpp:36
+msgid "Direct3D 8 games."
+msgstr "Direct3D 8 游戏。"
+
+#: src/tabs/local.cpp:37
+msgid "DirectDraw games."
+msgstr "DirectDraw 游戏。"
+
+#: src/tabs/local.cpp:257
+msgid "Special K Installed"
+msgstr "Special K安装"
+
+#: src/tabs/local.cpp:266
+msgid "Install Failed"
+msgstr "安装失败"
+
+#: src/tabs/local.cpp:267
+msgid "Could not install Special K as {0}"
+msgstr "无法将 Special K 安装为 {0}"
+
+#: src/tabs/local.cpp:594
+msgid "Local Installs"
+msgstr "本地安装"
+
+#: src/tabs/local.cpp:682
+msgid "Deselect all"
+msgstr "取消全选"
+
+#: src/tabs/local.cpp:683
+msgid "Select all"
+msgstr "选择全部"
+
+#: src/tabs/local.cpp:684
+msgid "Select outdated"
+msgstr "选择过时的"
+
+#: src/tabs/local.cpp:703
+msgid "Select Outdated"
+msgstr "选择过时的"
+
+#: src/tabs/local.cpp:711
+msgid "Select Missing"
+msgstr "选择缺失"
+
+#: src/tabs/local.cpp:718
+msgid "Select All"
+msgstr "选择全部"
+
+#: src/tabs/local.cpp:727
+msgid "Deselect All"
+msgstr "取消全选"
+
+#: src/tabs/local.cpp:739
+msgid "Update Selected"
+msgstr "更新所选内容"
+
+#: src/tabs/local.cpp:744
+msgid "Delete Selected"
+msgstr "删除所选内容"
+
+#: src/tabs/local.cpp:863
+msgid "Selection"
+msgstr "选择"
+
+#: src/tabs/local.cpp:879
+msgid "No local installs found."
+msgstr "未找到本地安装。"
+
+#: src/tabs/local.cpp:884
+msgid "To perform a local install of Special K:"
+msgstr "要执行 Special K 的本地安装："
+
+#. TRANSLATORS: The text in [brackets] is highlighted (keep the brackets); {0} is a floppy disk icon. "File -> Install Wrapper DLL" is a menu of Special K itself (in-game), which is in English.
+#: src/tabs/local.cpp:895
+msgid "While in-game, use [{0} File -> Install Wrapper DLL]."
+msgstr "在游戏中时，使用 [{0} File -> Install Wrapper DLL]。"
+
+#. TRANSLATORS: The text in [brackets] is highlighted (keep the brackets); Ctrl and Shift are keys of the keyboard
+#: src/tabs/local.cpp:906
+msgid "During launch, hold down [Ctrl + Shift] to access the compatibility options."
+msgstr "启动期间，按住 [Ctrl + Shift] 可访问兼容性选项。"
+
+#: src/tabs/local.cpp:918
+msgctxt "column"
+msgid "Path"
+msgstr "路径"
+
+#: src/tabs/local.cpp:919
+msgctxt "column"
+msgid "Version"
+msgstr "版本"
+
+#: src/tabs/local.cpp:921
+msgctxt "column"
+msgid "Status"
+msgstr "状态"
+
+#: src/tabs/local.cpp:1060
+msgid ""
+"The local DLL file could not be found.\n"
+"Click to reinstall it as v {0}."
+msgstr "找不到本地 DLL 文件。\n单击将其重新安装为 v {0}。"
+
+#: src/tabs/local.cpp:1075
+msgid "Folder no longer exists"
+msgstr "文件夹不再存在"
+
+#: src/tabs/local.cpp:1084
+msgid "Local DLL file no longer exists"
+msgstr "本地 DLL 文件不再存在"
+
+#: src/tabs/local.cpp:1093
+msgid "Outdated (latest: {0})"
+msgstr "已过时（最新：{0}）"
+
+#: src/tabs/local.cpp:1154
+#: src/tabs/local.cpp:1269
+msgid "Select the bitness to install"
+msgstr "选择要安装的位数"
+
+#. TRANSLATORS: {0} is a floppy disk icon. "File -> Install Wrapper DLL" is a menu of Special K itself (in-game), which is in English.
+#: src/tabs/local.cpp:1156
+msgid "Or while in-game, use {0} File -> Install Wrapper DLL."
+msgstr "或者在游戏中，使用 {0} File -> Install Wrapper DLL。"
+
+#: src/tabs/local.cpp:1183
+msgid "Already Up-to-Date"
+msgstr "已经是最新的"
+
+#: src/tabs/local.cpp:1184
+msgid "Special K is already installed in this folder and is fully up-to-date."
+msgstr "Special K 已安装在此文件夹中并且是完全最新的。"
+
+#: src/tabs/local.cpp:1195
+msgid "Install Special K"
+msgstr "安装 Special K"
+
+#: src/tabs/local.cpp:1197
+msgid "Which DLL filename should Special K be installed as?"
+msgstr "Special K 应安装为哪个 DLL 文件名？"
+
+#: src/tabs/local.cpp:1201
+msgid "64-bit executable"
+msgstr "64 位可执行文件"
+
+#: src/tabs/local.cpp:1203
+msgid "32-bit executable"
+msgstr "32 位可执行文件"
+
+#: src/tabs/local.cpp:1205
+msgid "Could not detect the bitness of the executable; you will be asked next."
+msgstr "无法检测可执行文件的位数；接下来将会询问您。"
+
+#: src/tabs/local.cpp:1208
+msgid "Special K is already installed in this folder; only that file can be updated."
+msgstr "Special K 已经安装在该文件夹中；只能更新该文件。"
+
+#: src/tabs/local.cpp:1231
+msgid "Special K is already installed as this file and will be updated."
+msgstr "Special K 已作为此文件安装并将更新。"
+
+#: src/tabs/local.cpp:1232
+msgid "A different file with this name already exists in the folder."
+msgstr "该文件夹中已存在同名的另一个文件。"
+
+#: src/tabs/local.cpp:1233
+msgid "Special K is already installed in this folder under another name."
+msgstr "Special K 已以其他名称安装在该文件夹中。"
+
+#: src/tabs/local.cpp:1270
+msgid ""
+"Could not detect the bitness of the executable.\n"
+"Should 64-bit or 32-bit be used?"
+msgstr "无法检测可执行文件的位数。\n应该使用 64 位还是 32 位？"
+
+#: src/tabs/local.cpp:1315
+msgid "Update Installs?"
+msgstr "更新安装？"
+
+#: src/tabs/local.cpp:1316
+msgid "Delete Installs?"
+msgstr "删除安装？"
+
+#: src/tabs/local.cpp:1317
+msgid "Are you sure you want to update all selected installs?"
+msgstr "您确定要更新所有选定的安装吗？"
+
+#: src/tabs/local.cpp:1318
+msgid "Are you sure you want to delete all selected installs?"
+msgstr "您确定要删除所有选定的安装吗？"
+
+#: src/tabs/local.cpp:1319
+msgid "Some leftover files may still be present in the game folder."
+msgstr "一些剩余的文件可能仍然存在于游戏文件夹中。"
+
+#. TRANSLATORS: {0} is a circle icon
+#: src/tabs/monitor.cpp:727
+msgid "Use the below list to identify injected processes using the {0} status indicator to the left. Note that while a lot of processes might have Special K injected in them, only those that are whitelisted and use a render API will see Special K active. Remaining processes have it inert and can be ignored."
+msgstr "使用下面的列表通过左侧的 {0} 状态指示器来识别注入的进程。请注意，虽然许多进程可能注入了 Special K，但只有那些列入白名单并使用渲染 API 的进程才会看到 Special K 处于激活状态。其余进程处于未激活状态，可以忽略。"
+
+#: src/tabs/monitor.cpp:736
+msgid "Show misc processes"
+msgstr "显示杂项进程"
+
+#. TRANSLATORS: {0} is a circle icon
+#: src/tabs/monitor.cpp:740
+msgid ""
+"If this is enabled the below list will also include uninjected processes.\n"
+"This is indicated by the lack of a {0} icon under the Status column."
+msgstr "如果启用此功能，下面的列表还将包括未注入的进程。\n这通过“状态”列下缺少 {0} 图标来指示。"
+
+#: src/tabs/monitor.cpp:745
+msgctxt "update speed"
+msgid "Paused"
+msgstr "已暂停"
+
+#: src/tabs/monitor.cpp:746
+msgctxt "update speed"
+msgid "Slow"
+msgstr "慢"
+
+#: src/tabs/monitor.cpp:747
+msgctxt "update speed"
+msgid "Normal"
+msgstr "正常"
+
+#: src/tabs/monitor.cpp:748
+msgctxt "update speed"
+msgid "High"
+msgstr "高"
+
+#: src/tabs/monitor.cpp:759
+#: src/tabs/monitor.cpp:767
+msgid "Update speed:"
+msgstr "更新速度："
+
+#: src/tabs/monitor.cpp:818
+#: src/tabs/monitor.cpp:1783
+msgid "Real-time updates are paused."
+msgstr "实时更新已暂停。"
+
+#: src/tabs/monitor.cpp:828
+msgid "Toggle Service:"
+msgstr "切换服务："
+
+#: src/tabs/monitor.cpp:832
+msgid "A forced stop of the service may sometime help in case of an issue, even if the service is not currently running."
+msgstr "即使服务当前未运行，强制停止服务有时可能会在出现问题时有所帮助。"
+
+#: src/tabs/monitor.cpp:839
+msgid "Force start"
+msgstr "强制启动"
+
+#: src/tabs/monitor.cpp:840
+msgid "Force stop"
+msgstr "强制停止"
+
+#: src/tabs/monitor.cpp:874
+#: src/utility/injection.cpp:1063
+msgid "Stop automatically"
+msgstr "自动停止"
+
+#: src/tabs/monitor.cpp:880
+#: src/utility/injection.cpp:1069
+msgid ""
+"This controls whether the configured auto-stop behavior (see Settings tab) should be used when the service is manually started.\n"
+"Note that having this unchecked does not disable the auto-stop behavior if a game is launched without the service already running."
+msgstr "这控制在手动启动服务时是否应使用配置的自动停止行为（请参阅“设置”选项卡）。\n请注意，如果在服务尚未运行的情况下启动游戏，则未选中此选项不会禁用自动停止行为。"
+
+#: src/tabs/monitor.cpp:909
+msgid "Status:"
+msgstr "状态："
+
+#: src/tabs/monitor.cpp:1551
+msgid "Actions:"
+msgstr "操作："
+
+#: src/tabs/monitor.cpp:1556
+msgid "Whitelist"
+msgstr "白名单"
+
+#: src/tabs/monitor.cpp:1562
+msgid "Blacklist"
+msgstr "黑名单"
+
+#: src/tabs/monitor.cpp:1580
+msgid "Remove the whitelist and blacklist patterns matching this process."
+msgstr "删除与此过程匹配的白名单和黑名单模式。"
+
+#: src/tabs/monitor.cpp:1632
+msgid "End task"
+msgstr "结束任务"
+
+#: src/tabs/monitor.cpp:1695
+#: src/tabs/monitor.cpp:1715
+msgid "Status"
+msgstr "状态"
+
+#: src/tabs/monitor.cpp:1695
+#: src/tabs/monitor.cpp:1723
+msgid "PID"
+msgstr "PID"
+
+#: src/tabs/monitor.cpp:1695
+#: src/tabs/monitor.cpp:1731
+msgid "Type"
+msgstr "类型"
+
+#: src/tabs/monitor.cpp:1695
+#: src/tabs/monitor.cpp:1735
+msgid "Handles"
+msgstr "句柄"
+
+#: src/tabs/monitor.cpp:1695
+#: src/tabs/monitor.cpp:1739
+msgid "Arch"
+msgstr "架构"
+
+#: src/tabs/monitor.cpp:1695
+#: src/tabs/monitor.cpp:1747
+msgid "Admin"
+msgstr "管理员"
+
+#: src/tabs/monitor.cpp:1695
+#: src/tabs/monitor.cpp:1755
+msgid "Process Name"
+msgstr "进程名称"
+
+#: src/tabs/monitor.cpp:1717
+msgid "Injection status"
+msgstr "注入状态"
+
+#: src/tabs/monitor.cpp:1725
+msgid "Process ID"
+msgstr "进程号"
+
+#: src/tabs/monitor.cpp:1740
+msgid "CPU architecture"
+msgstr "CPU架构"
+
+#: src/tabs/monitor.cpp:1748
+msgid "Elevated process"
+msgstr "已提升权限的进程"
+
+#: src/tabs/monitor.cpp:1756
+msgid "Process name"
+msgstr "进程名称"
+
+#: src/tabs/monitor.cpp:1781
+msgid "Error occurred when trying to locate type index for events!"
+msgstr "尝试查找事件的类型索引时发生错误！"
+
+#: src/tabs/monitor.cpp:1785
+msgid "Special K is currently not injected in any process."
+msgstr "目前，Special K 尚未注入任何进程。"
+
+#: src/tabs/monitor.cpp:1821
+msgid "Process is blacklisted"
+msgstr "进程被列入黑名单"
+
+#: src/tabs/monitor.cpp:1827
+msgid "Process is whitelisted"
+msgstr "进程已列入白名单"
+
+#: src/tabs/monitor.cpp:1840
+msgctxt "injection status"
+msgid "Active"
+msgstr "已激活"
+
+#: src/tabs/monitor.cpp:1844
+msgctxt "injection status"
+msgid "Local"
+msgstr "本地注入"
+
+#: src/tabs/monitor.cpp:1849
+msgctxt "injection status"
+msgid "Inert"
+msgstr "未激活"
+
+#: src/tabs/monitor.cpp:1852
+#: src/tabs/monitor.cpp:1861
+msgctxt "injection status"
+msgid "Stuck (end the process to eject Special K)"
+msgstr "卡住（结束进程以卸载 Special K）"
+
+#: src/tabs/monitor.cpp:1858
+msgctxt "injection status"
+msgid "Inert (potentially stuck)"
+msgstr "未激活（可能卡住）"
+
+#: src/tabs/monitor.cpp:1919
+msgid "Injection status cannot be determined due to a lack of permissions."
+msgstr "由于缺乏权限，无法确定注入状态。"
+
+#: src/tabs/monitor.cpp:1975
+msgid "If an open program is associated with this process, it will close and you will lose any unsaved data. If you end a system process, it might result in system instability. Are you sure you want to continue?"
+msgstr "如果打开的程序与此进程关联，它将关闭，并且您将丢失所有未保存的数据。如果结束系统进程，可能会导致系统不稳定。您确定要继续吗？"
+
+#: src/tabs/monitor.cpp:2018
+msgid "Reset Whitelist / Blacklist"
+msgstr "重置白名单/黑名单"
+
+#. TRANSLATORS: {0} is the file name of a process
+#: src/tabs/monitor.cpp:2045
+msgid "Patterns matching {0}:"
+msgstr "匹配 {0} 的模式："
+
+#: src/tabs/monitor.cpp:2049
+msgid "Whitelist:"
+msgstr "白名单："
+
+#: src/tabs/monitor.cpp:2050
+msgid "Blacklist:"
+msgstr "黑名单："
+
+#: src/tabs/monitor.cpp:2054
+msgid "No whitelist or blacklist patterns of yours match this process."
+msgstr "您的白名单或黑名单模式均不符合此过程。"
+
+#: src/tabs/monitor.cpp:2066
+msgid "The process is also whitelisted by the built-in pattern \"{0}\", which cannot be removed."
+msgstr "该进程还被内置模式“{0}”列入白名单，无法删除。"
+
+#: src/tabs/monitor.cpp:2067
+msgid "The process is also blacklisted by the built-in pattern \"{0}\", which cannot be removed."
+msgstr "该进程还被内置模式“{0}”列入黑名单，无法删除。"
+
+#: src/tabs/monitor.cpp:2074
+msgid "Removing a pattern affects every application it matches, not just this one. Do you want to remove the patterns listed above?"
+msgstr "删除模式会影响它匹配的每个应用程序，而不仅仅是这个应用程序。您想删除上面列出的模式吗？"
+
+#: src/tabs/monitor.cpp:2081
+msgid "The changes could not be saved!"
+msgstr "无法保存更改！"
+
+#: src/tabs/settings.cpp:42
+msgid "Toggle Display HDR"
+msgstr "切换显示 HDR"
+
+#: src/tabs/settings.cpp:170
+msgid "Press a button on the gamepad to assign it."
+msgstr "按游戏手柄上的按钮进行分配。"
+
+#. TRANSLATORS: ESC is a key of the keyboard (use the name printed on keyboards in your language)
+#: src/tabs/settings.cpp:173
+msgid "Press ESC to cancel."
+msgstr "按 Esc 键取消。"
+
+#: src/tabs/settings.cpp:267
+msgid "Low bandwidth mode"
+msgstr "低带宽模式"
+
+#: src/tabs/settings.cpp:273
+msgid ""
+"For new games/covers, low resolution images will be preferred over high-resolution ones.\n"
+"This only affects new downloads of covers. It does not affect already downloaded covers.\n"
+"This will also disable automatic downloads of new updates to Special K."
+msgstr "对于新游戏/封面，低分辨率图像将优先于高分辨率图像。\n这仅影响封面的新下载。它不会影响已下载的封面。\n这还将禁用自动下载 Special K 的新更新。"
+
+#: src/tabs/settings.cpp:277
+msgid "Minimize when launching a game"
+msgstr "启动游戏时最小化"
+
+#: src/tabs/settings.cpp:280
+msgid "Restore after closing a game"
+msgstr "关闭游戏后恢复"
+
+#: src/tabs/settings.cpp:285
+msgid "Requires Special K injected to work as intended."
+msgstr "需要注入Special K 才能按预期工作。"
+
+#: src/tabs/settings.cpp:293
+msgid "Close to the notification area"
+msgstr "关闭到通知区域"
+
+#: src/tabs/settings.cpp:302
+msgid "Requires 'Allow multiple instances of this app' to be disabled."
+msgstr "需要禁用“允许此应用程序的多个实例”。"
+
+#: src/tabs/settings.cpp:308
+msgid "Controller support"
+msgstr "手柄支持"
+
+#. TRANSLATORS: {0} and {1} are the Xbox and PlayStation logos
+#: src/tabs/settings.cpp:327
+msgid "Allows the UI to be controlled using {0} or {1} controllers, and adds special features while SKIF is running."
+msgstr "允许使用 {0} 或 {1} 手柄控制 UI，并在 SKIF 运行时添加特殊功能。"
+
+#: src/tabs/settings.cpp:335
+msgid "Config"
+msgstr "配置"
+
+#: src/tabs/settings.cpp:389
+msgid "General Controller Settings"
+msgstr "常规手柄设置"
+
+#. TRANSLATORS: {0} are the Xbox and PlayStation logos; the label is followed by "+ <button>", the button to press with them
+#: src/tabs/settings.cpp:394
+msgid "Activate Screen Saver Using {0}"
+msgstr "使用 {0} 激活屏幕保护程序"
+
+#. TRANSLATORS: {0} is the logo of one or more controllers (Xbox, PlayStation)
+#: src/tabs/settings.cpp:418
+#: src/tabs/settings.cpp:513
+msgid "The controller binding is configurable by clicking the text after {0}"
+msgstr "可以通过单击 {0} 之后的文本来配置手柄绑定"
+
+#: src/tabs/settings.cpp:435
+#: src/tabs/settings.cpp:446
+msgctxt "gamepad button"
+msgid "A / Cross"
+msgstr "A / ×"
+
+#: src/tabs/settings.cpp:437
+#: src/tabs/settings.cpp:532
+msgctxt "gamepad button"
+msgid "Up"
+msgstr "向上"
+
+#: src/tabs/settings.cpp:438
+#: src/tabs/settings.cpp:533
+msgctxt "gamepad button"
+msgid "Down"
+msgstr "向下"
+
+#: src/tabs/settings.cpp:439
+#: src/tabs/settings.cpp:534
+msgctxt "gamepad button"
+msgid "Left"
+msgstr "左"
+
+#: src/tabs/settings.cpp:440
+#: src/tabs/settings.cpp:535
+msgctxt "gamepad button"
+msgid "Right"
+msgstr "右"
+
+#: src/tabs/settings.cpp:442
+#: src/tabs/settings.cpp:537
+msgctxt "gamepad button"
+msgid "Start"
+msgstr "开始"
+
+#: src/tabs/settings.cpp:443
+msgctxt "gamepad button"
+msgid "Back / Select"
+msgstr "返回 / 选择"
+
+#: src/tabs/settings.cpp:445
+msgctxt "gamepad button"
+msgid "Y / Triangle"
+msgstr "Y / △"
+
+#: src/tabs/settings.cpp:447
+msgctxt "gamepad button"
+msgid "X / Square"
+msgstr "X / □"
+
+#: src/tabs/settings.cpp:448
+msgctxt "gamepad button"
+msgid "B / Circle"
+msgstr "B / ○"
+
+#: src/tabs/settings.cpp:468
+msgid "Gamepad Input Deactivates Screen Saver"
+msgstr "手柄输入可停用屏幕保护程序"
+
+#. TRANSLATORS: {0} is the Xbox logo (the Xbox button)
+#: src/tabs/settings.cpp:478
+msgid "Pressing {0} on Xbox controllers always deactivates."
+msgstr "在 Xbox 手柄上按 {0} 始终会停用。"
+
+#: src/tabs/settings.cpp:483
+msgid "PlayStation Power Management"
+msgstr "PlayStation 电源管理"
+
+#. TRANSLATORS: {0} is the PlayStation logo; the label is followed by "+ <button>", the button to press with it
+#: src/tabs/settings.cpp:489
+msgid "Power Off Controllers Using {0}"
+msgstr "使用 {0} 关闭手柄电源"
+
+#: src/tabs/settings.cpp:530
+#: src/tabs/settings.cpp:540
+msgctxt "gamepad button"
+msgid "Triangle"
+msgstr "△"
+
+#: src/tabs/settings.cpp:538
+msgctxt "gamepad button"
+msgid "Select"
+msgstr "选择"
+
+#: src/tabs/settings.cpp:541
+msgctxt "gamepad button"
+msgid "Cross"
+msgstr "×"
+
+#: src/tabs/settings.cpp:542
+msgctxt "gamepad button"
+msgid "Square"
+msgstr "□"
+
+#: src/tabs/settings.cpp:543
+msgctxt "gamepad button"
+msgid "Circle"
+msgstr "○"
+
+#: src/tabs/settings.cpp:566
+msgid "Never Power Off"
+msgstr "切勿关闭电源"
+
+#. TRANSLATORS: {0} is a number of minutes
+#: src/tabs/settings.cpp:568
+msgid "Power Off After {0} Minutes"
+msgstr "{0} 分钟后关闭电源"
+
+#: src/tabs/settings.cpp:570
+msgid "Idle Behavior"
+msgstr "空闲行为"
+
+#: src/tabs/settings.cpp:582
+msgid "This only applies when this app is running and no game is actively using Special K."
+msgstr "这仅适用于此应用程序正在运行且没有游戏主动使用 Special K 的情况。"
+
+#: src/tabs/settings.cpp:588
+msgid "Third-Party Setup\tXInput Assignment: "
+msgstr "第三方设置\tXInput 分配： "
+
+#. TRANSLATORS: {0} is the Steam logo (as in "Steam Input")
+#: src/tabs/settings.cpp:616
+msgid "Disable {0} Input (will restart Steam)"
+msgstr "禁用 {0} 输入（将重新启动 Steam）"
+
+#: src/tabs/settings.cpp:644
+msgid "Restarting Steam..."
+msgstr "正在重新启动 Steam..."
+
+#. TRANSLATORS: {0} is the Steam logo (as in "Steam Input")
+#: src/tabs/settings.cpp:653
+msgid "Install {0} Input Kill Switch"
+msgstr "安装 {0} 输入终止开关"
+
+#: src/tabs/settings.cpp:659
+msgid ""
+"Allows Steam Input to be Fully Disabled or Enabled.\n"
+"\n"
+" * Steam Input usually does stuff whether or not it is enabled per-game.\n"
+" * No registry settings need to be set if you use this config menu."
+msgstr "允许完全禁用或启用 Steam 输入。\n\n * 无论是否在每个游戏中启用，Steam 输入通常都会执行一些操作。\n * 如果您使用此配置菜单，则无需设置注册表设置。"
+
+#: src/tabs/settings.cpp:686
+msgid ""
+"This determines how long the service will remain running when launching a game.\n"
+"Move the mouse over each option to get more information."
+msgstr "这决定了启动游戏时服务将保持运行的时间。\n将鼠标移到每个选项上以获取更多信息。"
+
+#: src/tabs/settings.cpp:691
+msgid "Auto-stop behavior when launching a game:"
+msgstr "启动游戏时自动停止行为："
+
+#: src/tabs/settings.cpp:699
+msgid "Stop on injection"
+msgstr "注入时停止"
+
+#: src/tabs/settings.cpp:702
+msgid "The service will be stopped when Special K successfully injects into a game."
+msgstr "当Special K成功注入游戏时，该服务将停止。"
+
+#: src/tabs/settings.cpp:704
+#: src/tabs/settings.cpp:705
+msgid "Stop on game exit"
+msgstr "游戏退出时停止"
+
+#: src/tabs/settings.cpp:708
+msgid "The service will be stopped when Special K detects that the game is being closed."
+msgstr "当Special K检测到游戏即将关闭时，服务将会停止。"
+
+#: src/tabs/settings.cpp:715
+msgid "This setting has no effect if low bandwidth mode is enabled."
+msgstr "如果启用低带宽模式，则此设置无效。"
+
+#: src/tabs/settings.cpp:719
+msgid "Check for updates:"
+msgstr "检查更新："
+
+#: src/tabs/settings.cpp:729
+#: src/tabs/settings.cpp:730
+msgid "Weekly"
+msgstr "每周"
+
+#: src/tabs/settings.cpp:732
+#: src/tabs/settings.cpp:733
+msgid "On each launch"
+msgstr "每次启动时"
+
+#: src/tabs/settings.cpp:824
+msgid "Roll back to the previous version"
+msgstr "回滚到之前的版本"
+
+#: src/tabs/settings.cpp:834
+msgid "Automatically install new updates"
+msgstr "自动安装新更新"
+
+#: src/tabs/settings.cpp:845
+msgid "This provides contextual notifications in Windows when the service starts or stops."
+msgstr "当服务启动或停止时，这会在 Windows 中提供上下文通知。"
+
+#: src/tabs/settings.cpp:849
+msgid "Show injection service desktop notifications:"
+msgstr "显示注入服务桌面通知："
+
+#: src/tabs/settings.cpp:853
+#: src/tabs/settings.cpp:854
+#: src/tabs/settings.cpp:1309
+#: src/tabs/settings.cpp:1310
+#: src/tabs/settings.cpp:1350
+#: src/tabs/settings.cpp:1351
+#: src/tabs/settings.cpp:1459
+#: src/tabs/settings.cpp:1460
+msgid "Always"
+msgstr "始终"
+
+#: src/tabs/settings.cpp:856
+#: src/tabs/settings.cpp:857
+msgid "When unfocused"
+msgstr "窗口失去焦点时"
+
+#: src/tabs/settings.cpp:895
+msgid "Ignore articles when sorting"
+msgstr "排序时忽略冠词"
+
+#: src/tabs/settings.cpp:903
+msgid "Ignore articles like 'THE', 'A', and 'AN' when sorting games."
+msgstr "对游戏进行排序时，忽略 'THE'、'A' 和 'AN' 等冠词。"
+
+#: src/tabs/settings.cpp:905
+msgid "Remember the last selected game"
+msgstr "记住最后选择的游戏"
+
+#: src/tabs/settings.cpp:908
+msgid "Remember category collapsible state"
+msgstr "记住分类可折叠状态"
+
+#: src/tabs/settings.cpp:915
+msgid "Prefer covers from PCGamingWiki for these platforms:"
+msgstr "更喜欢 PCGamingWiki 中针对这些平台的封面："
+
+#: src/tabs/settings.cpp:943
+msgid "Prefer covers from IGDB for these platforms:"
+msgstr "更喜欢 IGDB 为这些平台提供的封面："
+
+#: src/tabs/settings.cpp:947
+msgid ""
+"Games are looked up on IGDB by their store ID where possible, otherwise by their exact name.\n"
+"A cover from PCGamingWiki takes precedence over one from IGDB, as those are typically of\n"
+"a higher resolution. EA, itch.io, Ubisoft and custom games always use IGDB covers, as those\n"
+"platforms have no suitable covers of their own."
+msgstr "游戏在 IGDB 上尽可能通过其商店 ID 进行查找，否则通过其确切名称进行查找。\nPCGamingWiki 中的封面优先于 IGDB 中的封面，因为这些封面通常具有 \n 更高的分辨率。 EA、itch.io、育碧和定制游戏始终使用 IGDB 封面，因为这些\n平台没有自己合适的封面。"
+
+#: src/tabs/settings.cpp:998
+msgid "Include games from these platforms:"
+msgstr "包括来自这些平台的游戏："
+
+#: src/tabs/settings.cpp:1061
+msgid "Custom"
+msgstr "自定义"
+
+#: src/tabs/settings.cpp:1079
+msgid "Start games directly (Instant Play) for these platforms:"
+msgstr "直接为这些平台启动游戏（即时启动）："
+
+#: src/tabs/settings.cpp:1080
+msgid "The default for the games of these platforms; each game can change it in Properties (General > Play)."
+msgstr "这些平台中游戏的默认设置；每个游戏都可以在“属性”（常规 > 开始游戏）中更改。"
+
+#: src/tabs/settings.cpp:1146
+msgid "Appearance"
+msgstr "外观"
+
+#: src/tabs/settings.cpp:1203
+msgid "Translations are contributed by the community. Text that has not been translated yet is shown in English."
+msgstr "翻译由社区贡献。尚未翻译的文本以英文显示。"
+
+#: src/tabs/settings.cpp:1207
+msgid "Language:"
+msgstr "语言："
+
+#. TRANSLATORS: {0} is the name of the language that Windows uses (or English, if there is no translation for it)
+#: src/tabs/settings.cpp:1212
+msgid "Same as Windows ({0})"
+msgstr "与 Windows 相同 ({0})"
+
+#: src/tabs/settings.cpp:1266
+msgid "Dynamic"
+msgstr "动态"
+
+#: src/tabs/settings.cpp:1267
+msgid "SKIF Dark"
+msgstr "SKIF 深色"
+
+#: src/tabs/settings.cpp:1268
+msgid "SKIF Light"
+msgstr "SKIF 浅色"
+
+#: src/tabs/settings.cpp:1269
+msgid "ImGui Classic"
+msgstr "ImGui 经典"
+
+#: src/tabs/settings.cpp:1270
+msgid "ImGui Dark"
+msgstr "ImGui 深色"
+
+#: src/tabs/settings.cpp:1278
+msgid "Color theme:"
+msgstr "颜色主题："
+
+#: src/tabs/settings.cpp:1301
+msgid "Useful if you find bright white covers an annoyance."
+msgstr "如果您发现亮白色掩盖了烦恼，这很有用。"
+
+#: src/tabs/settings.cpp:1305
+msgid "Dim game covers by 25%:"
+msgstr "游戏封面变暗 25%："
+
+#: src/tabs/settings.cpp:1312
+#: src/tabs/settings.cpp:1313
+msgid "Based on mouse cursor"
+msgstr "基于鼠标光标"
+
+#: src/tabs/settings.cpp:1321
+msgid ""
+"Determines when animated covers (APNG, GIF, WebP) will play:\n"
+"- Automatic: lets SKIF decide when to animate covers.\n"
+"- Always: as many visible covers as possible will play.\n"
+"- When hovered: only the hovered cover will play.\n"
+"- Never: only the first still frame will be shown."
+msgstr "确定何时播放动画封面（APNG、GIF、WebP）：\n- 自动：让 SKIF 决定何时对封面进行动画处理。\n- 始终：将播放尽可能多的可见封面。\n- 悬停时：仅播放悬停的封面。\n- 从不：仅显示第一个静止帧。"
+
+#: src/tabs/settings.cpp:1329
+msgid "Play animated covers:"
+msgstr "播放动画封面："
+
+#: src/tabs/settings.cpp:1336
+msgid ""
+"The UI keeps rendering frames while an animated cover is in view.\n"
+"This uses more GPU than playing them only when hovered."
+msgstr "当动画封面处于视图中时，UI 会保持渲染帧。\n这比仅在悬停时播放帧使用更多的 GPU。"
+
+#: src/tabs/settings.cpp:1345
+msgid "Automatic"
+msgstr "自动"
+
+#: src/tabs/settings.cpp:1347
+#: src/tabs/settings.cpp:1348
+msgid "When hovered"
+msgstr "悬停时"
+
+#: src/tabs/settings.cpp:1362
+msgid ""
+"The amount of video memory to use for caching animated covers in the grid view.\n"
+"Off: only one will be loaded at a time."
+msgstr "用于在网格视图中缓存动画封面的显存量。\nOff：一次仅加载一个。"
+
+#: src/tabs/settings.cpp:1367
+msgid "VRAM cache for animated covers:"
+msgstr "动画封面的 VRAM 缓存："
+
+#: src/tabs/settings.cpp:1376
+msgid "Off"
+msgstr "关闭"
+
+#. TRANSLATORS: {0} is an amount of video memory in megabytes
+#: src/tabs/settings.cpp:1378
+msgid "Up to {0} MB"
+msgstr "最多 {0} MB"
+
+#: src/tabs/settings.cpp:1380
+msgid "Video memory"
+msgstr "显存"
+
+#: src/tabs/settings.cpp:1397
+msgid "Off: only one cover will animate at a time."
+msgstr "关闭：一次只有一张封面会产生动画。"
+
+#: src/tabs/settings.cpp:1398
+msgid "Insufficient VRAM: some animated covers will only play when hovered."
+msgstr "显存不足：某些动画封面只能在悬停时播放。"
+
+#. TRANSLATORS: Each {n} is an amount of video memory in megabytes
+#: src/tabs/settings.cpp:1417
+msgid ""
+"SKIF's video memory in use: {0} MB\n"
+"Animated covers of the grid view: {1} MB\n"
+"The full-size animated cover: {2} MB\n"
+"Covers: {3} MB\n"
+"Thumbnails: {4} MB\n"
+"Icons: {5} MB\n"
+"Other (the window, fonts, the graphics driver): {6} MB"
+msgstr "SKIF 使用的显存：{0} MB\n网格视图的动画封面：{1} MB\n全尺寸动画封面：{2} MB\n封面：{3} MB\n缩略图：{4} MB\n图标：{5} MB\n其他（窗口、字体、图形驱动程序）：{6} MB"
+
+#. TRANSLATORS: {0} is a number of animated covers, {1} and {2} are amounts of video memory in megabytes
+#: src/tabs/settings.cpp:1433
+msgid "In use: {1} MB for {0} animated cover (out of {2} MB in total)."
+msgid_plural "In use: {1} MB for {0} animated covers (out of {2} MB in total)."
+msgstr[0] "已使用：{1} MB，用于 {0} 个动画封面（总计 {2} MB）。"
+
+#. TRANSLATORS: {0} is a number of animated covers, {1} is an amount of video memory in megabytes
+#: src/tabs/settings.cpp:1436
+msgid "In use: {1} MB for {0} animated cover."
+msgid_plural "In use: {1} MB for {0} animated covers."
+msgstr[0] "已使用：{1} MB，用于 {0} 个动画封面。"
+
+#: src/tabs/settings.cpp:1448
+msgid "Every time the UI renders a frame, Shelly the Ghost moves a little bit."
+msgstr "每当 UI 渲染一帧时，幽灵雪莉就会移动一点。"
+
+#: src/tabs/settings.cpp:1452
+msgid "Show Shelly the Ghost:"
+msgstr "向雪莉展示幽灵："
+
+#: src/tabs/settings.cpp:1462
+#: src/tabs/settings.cpp:1463
+msgid "While service is running"
+msgstr "当服务运行时"
+
+#: src/tabs/settings.cpp:1478
+msgid "Move the mouse over each option to get more information."
+msgstr "将鼠标移到每个选项上即可获取更多信息。"
+
+#: src/tabs/settings.cpp:1482
+msgid "UI elements:"
+msgstr "用户界面元素："
+
+#: src/tabs/settings.cpp:1487
+msgid "Borders"
+msgstr "边框"
+
+#: src/tabs/settings.cpp:1496
+msgid "Use borders around UI elements."
+msgstr "在 UI 元素周围使用边框。"
+
+#: src/tabs/settings.cpp:1498
+msgid "Tooltips"
+msgstr "工具提示"
+
+#: src/tabs/settings.cpp:1507
+#: src/utility/skif_imgui.cpp:681
+msgid "Info: "
+msgstr "信息："
+
+#: src/tabs/settings.cpp:1509
+msgid "This is instead where additional information will be displayed."
+msgstr "相反，这是显示附加信息的地方。"
+
+#: src/tabs/settings.cpp:1510
+msgid ""
+"If tooltips are disabled the status bar will be used for additional information.\n"
+"Note that some links cannot be previewed as a result."
+msgstr "如果禁用工具提示，状态栏将用于显示附加信息。\n请注意，某些链接无法预览。"
+
+#: src/tabs/settings.cpp:1513
+msgid "Status bar"
+msgstr "状态栏"
+
+#: src/tabs/settings.cpp:1521
+msgid "Disabling the status bar as well as tooltips will hide all additional information or tips."
+msgstr "禁用状态栏和工具提示将隐藏所有附加信息或提示。"
+
+#: src/tabs/settings.cpp:1527
+#: src/tabs/settings.cpp:1553
+msgid "Fade covers"
+msgstr "淡化封面"
+
+#: src/tabs/settings.cpp:1528
+#: src/tabs/settings.cpp:1564
+msgid "Win11 corners"
+msgstr "Win11 圆角"
+
+#: src/tabs/settings.cpp:1551
+msgid "Use larger game icons in the library tab."
+msgstr "在库选项卡中使用更大的游戏图标。"
+
+#: src/tabs/settings.cpp:1560
+msgid "Fade between game covers when switching games."
+msgstr "切换游戏时游戏封面之间会淡出。"
+
+#: src/tabs/settings.cpp:1572
+msgid "Use rounded window corners."
+msgstr "使用圆角窗口边角。"
+
+#: src/tabs/settings.cpp:1578
+#: src/tabs/settings.cpp:1587
+msgid "Touch input"
+msgstr "触摸输入"
+
+#: src/tabs/settings.cpp:1579
+#: src/tabs/settings.cpp:1598
+msgid "HiDPI scaling"
+msgstr "HiDPI 缩放"
+
+#: src/tabs/settings.cpp:1596
+msgid "Make the UI easier to use on touch input capable devices automatically."
+msgstr "自动使 UI 在支持触摸输入的设备上更易于使用。"
+
+#: src/tabs/settings.cpp:1605
+msgid "Disabling HiDPI scaling will make the application appear smaller on HiDPI displays."
+msgstr "禁用 HiDPI 缩放将使应用程序在 HiDPI 显示器上显得更小。"
+
+#: src/tabs/settings.cpp:1622
+msgid "Context based information and tips will not appear!"
+msgstr "基于上下文的信息和提示将不会出现！"
+
+#: src/tabs/settings.cpp:1625
+msgid "Restore context based information and tips by enabling tooltips or the status bar."
+msgstr "通过启用工具提示或状态栏来恢复基于上下文的信息和提示。"
+
+#: src/tabs/settings.cpp:1633
+msgid "Move the mouse over each option to get more information"
+msgstr "将鼠标移至每个选项上以获取更多信息"
+
+#: src/tabs/settings.cpp:1636
+msgid "UI mode:"
+msgstr "用户界面模式："
+
+#: src/tabs/settings.cpp:1642
+msgid "VRR Compatibility"
+msgstr "VRR兼容性"
+
+#: src/tabs/settings.cpp:1647
+msgid "Avoids signal loss and flickering on VRR displays."
+msgstr "避免 VRR 显示器上的信号丢失和闪烁。"
+
+#: src/tabs/settings.cpp:1648
+#: src/tabs/settings.cpp:1650
+msgid "Normal"
+msgstr "正常"
+
+#: src/tabs/settings.cpp:1655
+msgid "Improves UI response on low fixed-refresh rate displays."
+msgstr "改进了低固定刷新率显示器上的 UI 响应。"
+
+#: src/tabs/settings.cpp:1656
+#: src/tabs/settings.cpp:1657
+msgid "Safe Mode"
+msgstr "安全模式"
+
+#: src/tabs/settings.cpp:1662
+msgid "Compatibility mode for users experiencing issues with the other two modes."
+msgstr "兼容模式适用于遇到其他两种模式问题的用户。"
+
+#: src/tabs/settings.cpp:1668
+msgid "Increases the color depth of the app."
+msgstr "增加应用程序的颜色深度。"
+
+#: src/tabs/settings.cpp:1672
+msgid "Color depth:"
+msgstr "颜色深度："
+
+#: src/tabs/settings.cpp:1719
+msgid "Linear font alpha blending"
+msgstr "线性字体 Alpha 混合"
+
+#: src/tabs/settings.cpp:1722
+msgid ""
+"Disables the correction that makes text blend\n"
+"like they do in 8 bpc and 10 bpc modes."
+msgstr "禁用使文本混合\n的校正，就像在 8 bpc 和 10 bpc 模式中所做的那样。"
+
+#: src/tabs/settings.cpp:1732
+msgid "Makes the app pop more on HDR displays."
+msgstr "使应用在 HDR 显示器上更醒目。"
+
+#: src/tabs/settings.cpp:1736
+msgid "High dynamic range (HDR):"
+msgstr "高动态范围（HDR）："
+
+#: src/tabs/settings.cpp:1742
+msgid "HDR support is disabled while the UI is in Safe Mode."
+msgstr "当 UI 处于安全模式时，HDR 支持被禁用。"
+
+#. TRANSLATORS: {0} is the brightness in nits (cd/m2)
+#: src/tabs/settings.cpp:1776
+msgid "{0} nits"
+msgstr "{0} 尼特"
+
+#: src/tabs/settings.cpp:1778
+msgid "HDR brightness"
+msgstr "HDR亮度"
+
+#: src/tabs/settings.cpp:1794
+msgid "Your display(s) supports HDR, but does not use it."
+msgstr "您的显示器支持 HDR，但不使用它。"
+
+#. TRANSLATORS: {0} is the keyboard shortcut (Ctrl + Windows logo + Shift + H), {1} is a mouse cursor icon
+#: src/tabs/settings.cpp:1809
+msgid "Use {0} to toggle HDR where the {1} is."
+msgstr "使用 {0} 在 {1} 所在位置切换 HDR。"
+
+#: src/tabs/settings.cpp:1847
+msgid "Keybindings"
+msgstr "键绑定"
+
+#: src/tabs/settings.cpp:1960
+msgid "View miscellaneous keybinds"
+msgstr "查看其他按键绑定"
+
+#: src/tabs/settings.cpp:1979
+msgid "Advanced"
+msgstr "高级"
+
+#. TRANSLATORS: {0} is a mouse cursor icon
+#: src/tabs/settings.cpp:1999
+msgid "Open this app on the same monitor as the {0}"
+msgstr "在与 {0} 相同的显示器上打开此应用程序"
+
+#: src/tabs/settings.cpp:2002
+msgid "Open this app in the mini service mode view"
+msgstr "在迷你服务模式视图中打开此应用程序"
+
+#: src/tabs/settings.cpp:2021
+msgid "Do not stop the injection service on exit"
+msgstr "不要在退出时停止注入服务"
+
+#: src/tabs/settings.cpp:2025
+msgid "This allows the injection service to remain running even after this app has been closed."
+msgstr "这使得注入服务即使在该应用程序关闭后也能保持运行。"
+
+#: src/tabs/settings.cpp:2027
+msgid "Use hardware acceleration"
+msgstr "使用硬件加速"
+
+#: src/tabs/settings.cpp:2039
+msgid "The app will be less responsive if disabled on hybrid CPUs."
+msgstr "如果在混合 CPU 上禁用，应用程序的响应速度将会降低。"
+
+#: src/tabs/settings.cpp:2044
+msgid "The app may be less responsive if disabled."
+msgstr "如果禁用，该应用程序的响应速度可能会降低。"
+
+#: src/tabs/settings.cpp:2047
+msgid "Use system proxy settings"
+msgstr "使用系统代理设置"
+
+#: src/tabs/settings.cpp:2050
+msgid ""
+"Downloads go through the proxy configured in Windows.\n"
+"Automatic proxy detection and setup scripts are not used.\n"
+"If disabled, the app always connects directly."
+msgstr "下载通过 Windows 中配置的代理进行。\n不使用自动代理检测和设置脚本。\n如果禁用，应用程序始终直接连接。"
+
+#: src/tabs/settings.cpp:2061
+msgid "Allow multiple instances of this app"
+msgstr "允许此应用程序的多个实例"
+
+#: src/tabs/settings.cpp:2096
+msgid "Requires 'Close to the notification area' to be disabled."
+msgstr "需要禁用“靠近通知区域”。"
+
+#: src/tabs/settings.cpp:2119
+msgid "Troubleshooting:"
+msgstr "故障排除："
+
+#: src/tabs/settings.cpp:2123
+msgctxt "log level"
+msgid "None"
+msgstr "无"
+
+#: src/tabs/settings.cpp:2124
+msgctxt "log level"
+msgid "Fatal"
+msgstr "致命的"
+
+#: src/tabs/settings.cpp:2125
+msgctxt "log level"
+msgid "Error"
+msgstr "错误"
+
+#: src/tabs/settings.cpp:2126
+msgctxt "log level"
+msgid "Warning"
+msgstr "警告"
+
+#: src/tabs/settings.cpp:2127
+msgctxt "log level"
+msgid "Info"
+msgstr "信息"
+
+#: src/tabs/settings.cpp:2128
+msgctxt "log level"
+msgid "Debug"
+msgstr "调试"
+
+#: src/tabs/settings.cpp:2129
+msgctxt "log level"
+msgid "Verbose"
+msgstr "详细"
+
+#: src/tabs/settings.cpp:2132
+msgid "Log level"
+msgstr "日志级别"
+
+#: src/tabs/settings.cpp:2161
+msgid "Enable excessive development logging"
+msgstr "启用详细开发日志记录"
+
+#: src/tabs/settings.cpp:2171
+msgid "Only intended for SKIF developers as this enables excessive logging (e.g. window messages)."
+msgstr "仅适用于 SKIF 开发人员，因为这会导致过多的日志记录（例如窗口消息）。"
+
+#: src/tabs/settings.cpp:2175
+msgctxt "diagnostics"
+msgid "None"
+msgstr "无"
+
+#: src/tabs/settings.cpp:2176
+msgctxt "diagnostics"
+msgid "Normal"
+msgstr "正常"
+
+#: src/tabs/settings.cpp:2177
+msgctxt "diagnostics"
+msgid "Enhanced"
+msgstr "增强型"
+
+#: src/tabs/settings.cpp:2180
+msgid "Diagnostics"
+msgstr "诊断"
+
+#: src/tabs/settings.cpp:2204
+msgid ""
+"Help improve Special K by allowing anonymized diagnostics to be sent.\n"
+"The data is used to identify issues, highlight common use cases, and\n"
+"facilitates the continued development of the application."
+msgstr "通过允许发送匿名诊断来帮助改进 Special K。\n数据用于识别问题、突出显示常见用例，并且\n促进应用程序的持续开发。"
+
+#: src/tabs/settings.cpp:2216
+msgid "Developer mode"
+msgstr "开发者模式"
+
+#: src/tabs/settings.cpp:2225
+msgid "Exposes additional information and context menu items that may be of interest for developers."
+msgstr "公开开发人员可能感兴趣的附加信息和上下文菜单项。"
+
+#: src/tabs/settings.cpp:2227
+#: src/tabs/settings.cpp:2229
+msgid "Efficiency mode"
+msgstr "效率模式"
+
+#: src/tabs/settings.cpp:2232
+msgid ""
+"Engage efficiency mode for this app when idle.\n"
+"Not recommended for Windows 10 and earlier."
+msgstr "空闲时启用此应用程序的效率模式。\n不建议在 Windows 10 及更早版本中使用。"
+
+#: src/tabs/settings.cpp:2237
+msgid "Nvidia users: Use the below button to prevent GeForce Experience from mistaking this app for a game."
+msgstr "Nvidia 用户：使用下面的按钮可防止 GeForce Experience 将此应用程序误认为是游戏。"
+
+#: src/tabs/settings.cpp:2247
+msgid "Disable GFE notifications"
+msgstr "禁用 GFE 通知"
+
+#: src/tabs/settings.cpp:2297
+msgid ""
+"This only needs to be used if GeForce Experience notifications\n"
+"appear on the screen whenever this app is being used."
+msgstr "仅当使用此应用程序时屏幕上出现 GeForce Experience 通知\n 时，才需要使用此功能。"
+
+#: src/tabs/settings.cpp:2316
+msgid "Whitelist / Blacklist"
+msgstr "白名单/黑名单"
+
+#. TRANSLATORS: {0} is a double quote character
+#: src/tabs/settings.cpp:2356
+msgid "Please remove all double quotes {0} from the list."
+msgstr "请从列表中删除所有双引号 {0}。"
+
+#. TRANSLATORS: {0} is two backslashes, {1} is one backslash
+#: src/tabs/settings.cpp:2371
+msgid "Folders must be separated using two backslashes {0} instead of one {1} backslash."
+msgstr "必须使用两个反斜杠 {0} 而不是一个 {1} 反斜杠分隔文件夹。"
+
+#. TRANSLATORS: {0} is the maximum number of lines (512), {1} is the pipe character
+#: src/tabs/settings.cpp:2389
+msgid "The list can only include {0} lines, though multiple can be combined using a pipe {1} character."
+msgstr "该列表最多只能包含 {0} 行，但可以使用竖线字符 {1} 将多行合并。"
+
+#: src/tabs/settings.cpp:2393
+msgid ""
+"(e.g. \"NieRAutomataPC|Epic Games\" will match any application\n"
+"installed under a NieRAutomataPC or Epic Games folder.)"
+msgstr "（例如，“NieRAutomataPC|Epic Games”将匹配安装在 NieRAutomataPC 或 Epic Games 文件夹下的任何应用程序\n。）"
+
+#: src/tabs/settings.cpp:2402
+msgid "The following lists manage Special K in processes as patterns are matched against the full path of the injected process."
+msgstr "以下列表管理进程中的 Special K，因为模式与注入进程的完整路径进行匹配。"
+
+#: src/tabs/settings.cpp:2410
+msgid "Easiest is to use the name of the executable or folder of the game."
+msgstr "最简单的方法是使用游戏的可执行文件或文件夹的名称。"
+
+#: src/tabs/settings.cpp:2414
+msgid ""
+"e.g. a pattern like \"Assassin's Creed Valhalla\" will match an application at\n"
+"C:\\Games\\Uplay\\games\\Assassin's Creed Valhalla\\ACValhalla.exe"
+msgstr "例如像“Assassin's Creed Valhalla”这样的模式将与位于 \nC:\\Games\\Uplay\\games\\Assassin's Creed Valhalla\\ACValhalla.exe 的应用程序匹配"
+
+#: src/tabs/settings.cpp:2420
+msgid "Typing the name of a shared parent folder will match all applications below that folder."
+msgstr "键入共享父文件夹的名称将匹配该文件夹下的所有应用程序。"
+
+#: src/tabs/settings.cpp:2424
+msgid ""
+"e.g. a pattern like \"Epic Games\" will match any\n"
+"application installed under the Epic Games folder."
+msgstr "例如像“Epic Games”这样的模式将匹配安装在 Epic Games 文件夹下的任何\n应用程序。"
+
+#: src/tabs/settings.cpp:2433
+msgid "Note that these lists do not prevent Special K from being injected into processes."
+msgstr "请注意，这些列表不会阻止 Special K 被注入到进程中。"
+
+#: src/tabs/settings.cpp:2439
+msgid ""
+"These lists control whether Special K should be enabled (the whitelist) to hook APIs etc,\n"
+"or remain disabled/idle/inert (the blacklist) within the injected process."
+msgstr "这些列表控制是否应启用 Special K（白名单）来挂钩 API 等，\n 或在注入的进程中保持禁用/空闲/未激活（黑名单）。"
+
+#: src/tabs/settings.cpp:2446
+msgid ""
+"The injection service injects Special K into any process that deals\n"
+"with system input or some sort of window or kb/mouse input activity.\n"
+"\n"
+"These lists control whether Special K should be enabled (the whitelist),\n"
+"or remain idle/inert (the blacklist) within the injected process."
+msgstr "注入服务将 Special K 注入任何处理\n系统输入或某种窗口或 kb/鼠标输入活动的进程。\n\n这些列表控制是否应在注入的进程中启用 Special K（白名单）、\n或保持空闲/未激活（黑名单）。"
+
+#: src/tabs/settings.cpp:2465
+msgid "Whitelist Patterns:"
+msgstr "白名单规则："
+
+#: src/tabs/settings.cpp:2479
+msgid ""
+"These are the patterns used internally to enable Special K for these specific platforms.\n"
+"They are presented here solely as examples of how a potential pattern might look like."
+msgstr "这些是内部使用的模式，用于为这些特定平台启用 Special K。\n它们在此仅作为潜在模式的示例。"
+
+#: src/tabs/settings.cpp:2558
+msgid "Blacklist Patterns:"
+msgstr "黑名单规则："
+
+#: src/tabs/settings.cpp:2560
+msgid "(Does not prevent injection! Use this to exclude stuff from being whitelisted)"
+msgstr "（不能防止注入！使用此功能可以将内容排除在白名单之外）"
+
+#: src/tabs/settings.cpp:2589
+msgid "Save Changes"
+msgstr "保存更改"
+
+#: src/tabs/settings.cpp:2640
+msgid "The whitelist could not be saved! Please remove any non-Latin characters and try again."
+msgstr "白名单无法保存！请删除所有非拉丁字符，然后重试。"
+
+#: src/tabs/settings.cpp:2646
+msgid "The blacklist could not be saved! Please remove any non-Latin characters and try again."
+msgstr "黑名单无法保存！请删除所有非拉丁字符，然后重试。"
+
+#: src/utility/env_vars.cpp:93
+msgid "Special K ignores variables without a name."
+msgstr "Special K 忽略没有名称的变量。"
+
+#: src/utility/env_vars.cpp:94
+msgid "A name is required."
+msgstr "必须填写名称。"
+
+#: src/utility/env_vars.cpp:97
+msgid "The name can't contain an equals sign (=)."
+msgstr "该名称不能包含等号 (=)。"
+
+#: src/utility/env_vars.cpp:100
+msgid "Line breaks are not supported."
+msgstr "不支持换行符。"
+
+#: src/utility/env_vars.cpp:105
+msgid "{0} is also set above. The last one is used."
+msgstr "{0} 也在上面设置。使用的是最后一种。"
+
+#: src/utility/env_vars.cpp:106
+msgid "{0} is already set above."
+msgstr "{0} 已在上面设置。"
+
+#: src/utility/env_vars.cpp:112
+msgid "Special K removes spaces at the start and end of the name and the value."
+msgstr "Special K 删除名称和值开头和结尾的空格。"
+
+#: src/utility/env_vars.cpp:118
+msgid "The name starts or ends with a space."
+msgstr "名称以空格开头或结尾。"
+
+#: src/utility/env_vars.cpp:126
+msgid "SKIF sets this itself for Steam games. This value is used instead."
+msgstr "SKIF 为 Steam 游戏设置了这一点。而是使用该值。"
+
+#: src/utility/env_vars.cpp:440
+msgid "Special K: leaves Steam Input as it is, without working around it."
+msgstr "Special K：将 Steam 输入保持原样，不进行任何处理。"
+
+#: src/utility/env_vars.cpp:441
+msgid "DXVK: shows an overlay (e.g. fps, frametimes, gpuload)."
+msgstr "DXVK：显示叠加（例如 fps、帧时间、gpuload）。"
+
+#: src/utility/env_vars.cpp:442
+msgid "DXVK: limits the frame rate."
+msgstr "DXVK：限制帧速率。"
+
+#: src/utility/env_vars.cpp:443
+msgid "DXVK: how much is logged (none, error, warn, info, debug)."
+msgstr "DXVK：记录了多少内容（无、错误、警告、信息、调试）。"
+
+#: src/utility/env_vars.cpp:444
+msgid "Steam: disables the Steam overlay."
+msgstr "Steam：禁用 Steam 叠加层。"
+
+#: src/utility/env_vars.cpp:477
+msgid "(removes the variable)"
+msgstr "（删除变量）"
+
+#: src/utility/env_vars.cpp:477
+msgid "(empty)"
+msgstr "（空）"
+
+#: src/utility/env_vars.cpp:516
+msgid "Removes the variable."
+msgstr "删除变量。"
+
+#: src/utility/env_vars.cpp:530
+msgid "Add variable"
+msgstr "添加变量"
+
+#: src/utility/env_vars.cpp:542
+msgid "Adds a common variable."
+msgstr "添加公共变量。"
+
+#: src/utility/env_vars.cpp:561
+msgid "Already listed."
+msgstr "已列出。"
+
+#: src/utility/env_vars.cpp:569
+msgid "Paste"
+msgstr "粘贴"
+
+#: src/utility/env_vars.cpp:590
+msgid ""
+"Adds any variables in the clipboard: one NAME=value per line,\n"
+"or Special K's format on a single line (A=1|B=2).\n"
+"Variables that are already listed get the new value."
+msgstr "添加剪贴板中的任何变量：每行一个 NAME=值，\n 或单行上的Special K 格式 (A=1|B=2)。\n 已列出的变量将获取新值。"
+
+#: src/utility/env_vars.cpp:599
+msgid "Copy"
+msgstr "复制"
+
+#: src/utility/env_vars.cpp:602
+msgid "Copies the variables to the clipboard, one NAME=value per line."
+msgstr "将变量复制到剪贴板，每行一个 NAME=value。"
+
+#. TRANSLATORS: The game engine detected from a game's files (e.g. Unity)
+#: src/utility/file_detection.cpp:46
+msgid "Engine"
+msgstr "引擎"
+
+#: src/utility/file_detection.cpp:47
+msgid "Evidence"
+msgstr "依据"
+
+#. TRANSLATORS: Software that wraps a game (e.g. Electron)
+#: src/utility/file_detection.cpp:49
+msgid "Container"
+msgstr "容器"
+
+#: src/utility/file_detection.cpp:50
+msgid "Emulator"
+msgstr "模拟器"
+
+#: src/utility/file_detection.cpp:51
+msgid "Anti-cheat"
+msgstr "反作弊"
+
+#. TRANSLATORS: Libraries and SDKs detected from a game's files (e.g. FMOD, NVIDIA DLSS)
+#: src/utility/file_detection.cpp:53
+msgid "SDKs"
+msgstr "SDK"
+
+#: src/utility/file_detection.cpp:54
+msgid "Launcher"
+msgstr "启动器"
+
+#: src/utility/file_detection.cpp:58
+msgid "Other"
+msgstr "其他"
+
+#: src/utility/games.cpp:419
+msgid "One-time warning about RTSS.exe"
+msgstr "关于 RTSS.exe 的一次性警告"
+
+#: src/utility/games.cpp:428
+msgid "This warning will not appear again."
+msgstr "该警告不会再次出现。"
+
+#: src/utility/ini_presets.cpp:246
+msgid "Apply Preset"
+msgstr "应用预设"
+
+#: src/utility/ini_presets.cpp:262
+msgid "Create New"
+msgstr "新建"
+
+#: src/utility/ini_presets.cpp:265
+msgid "Custom Preset..."
+msgstr "自定义预设..."
+
+#: src/utility/ini_presets.cpp:292
+msgid "Apply Compatibility Config"
+msgstr "应用兼容性配置"
+
+#: src/utility/ini_presets.cpp:297
+msgid ""
+"Known as the \"sledgehammer\" config within the community as it disables\n"
+"various features of Special K in an attempt to improve compatibility."
+msgstr "在社区中被称为“sledgehammer”配置，因为它禁用\nSpecial K 的各种功能以尝试提高兼容性。"
+
+#: src/utility/ini_reader.cpp:474
+msgid "Special K does not remove braces around the variables, so {A=1} sets \"{A\" to \"1}\"."
+msgstr "Special K 不会删除变量周围的大括号，因此 {A=1} 设置“{A\" to \"1}”。"
+
+#: src/utility/ini_reader.cpp:476
+msgid "Remove the braces"
+msgstr "去除花括号"
+
+#. TRANSLATORS: {0} is a list of the ignored parts of the value
+#: src/utility/ini_reader.cpp:493
+msgid "Special K ignores parts without a name or an equals sign (=): {0}"
+msgstr "Special K 忽略没有名称或等号 (=) 的部分：{0}"
+
+#: src/utility/ini_reader.cpp:500
+msgid ""
+"The value as it is written to the file: NAME=value, separated by |.\n"
+"Use || for a | in a name or value."
+msgstr "写入文件的值：NAME=值，用 |.\nUse || 分隔对于一个|以名称或值的形式。"
+
+#: src/utility/ini_reader.cpp:504
+msgid "Set by Special K once it is loaded into the game, however the game is started. This is in time for mods and overlays such as ReShade, but usually too late for the game itself. For the game, add the variables to a launch option of your own instead (Properties > Launch)."
+msgstr "一旦加载到游戏中，就由 Special K 设置，但是游戏开始了。这对于 ReShade 等模组和叠加层来说是及时的，但对于游戏本身来说通常为时已晚。对于游戏，请将变量添加到您自己的启动选项中（属性 > 启动）。"
+
+#: src/utility/ini_reader.cpp:790
+msgid "INI Reader"
+msgstr "INI 读取器"
+
+#: src/utility/ini_reader.cpp:790
+msgid "Could not parse the INI file:"
+msgstr "无法解析 INI 文件："
+
+#. TRANSLATORS: {0} is the file name of a program (e.g. Game.exe)
+#: src/utility/injection.cpp:256
+#: src/utility/injection.cpp:2482
+msgid "{0} was added to the whitelist."
+msgstr "{0} 已添加到白名单中。"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/utility/injection.cpp:258
+#: src/utility/injection.cpp:263
+#: src/utility/injection.cpp:2484
+msgid "Special K is ready to be injected into your game!"
+msgstr "Special K 已准备好注入您的游戏中！"
+
+#: src/utility/injection.cpp:261
+msgid "Please launch a game to continue."
+msgstr "请启动游戏以继续。"
+
+#: src/utility/injection.cpp:266
+msgid "The injection service was started."
+msgstr "注入服务已启动。"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/utility/injection.cpp:268
+msgid "Special K is now being injected into games!"
+msgstr "Special K现已注入游戏中！"
+
+#. TRANSLATORS: {0} is the keybinding of Special K's control panel (e.g. Ctrl+Shift+Backspace; set in Special K)
+#: src/utility/injection.cpp:289
+#: src/utility/injection.cpp:2399
+msgid "Press {0} while in-game."
+msgstr "在游戏中按 {0}。"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/utility/injection.cpp:291
+msgid "Special K has been injected into your game!"
+msgstr "Special K已注入您的游戏中！"
+
+#: src/utility/injection.cpp:294
+msgid "The injection service was stopped."
+msgstr "注入服务已停止。"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/utility/injection.cpp:296
+msgid "Special K will no longer be injected into games."
+msgstr "Special K 将不再注入游戏中。"
+
+#: src/utility/injection.cpp:859
+msgid "Service:"
+msgstr "服务："
+
+#: src/utility/injection.cpp:888
+msgid "Inconsistent status!"
+msgstr "状态不一致！"
+
+#: src/utility/injection.cpp:918
+msgid "32-bit missing!"
+msgstr "32 位缺失！"
+
+#: src/utility/injection.cpp:921
+msgid "64-bit missing!"
+msgstr "64 位缺失！"
+
+#: src/utility/injection.cpp:960
+#: src/utility/injection.cpp:961
+msgid "Service"
+msgstr "服务"
+
+#: src/utility/injection.cpp:1074
+msgid "Auto-stop is currently unavailable."
+msgstr "自动停止当前不可用。"
+
+#: src/utility/injection.cpp:1075
+msgid "The feature requires Special K v21.08.12 or newer."
+msgstr "该功能需要 Special K v21.08.12 或更高版本。"
+
+#: src/utility/injection.cpp:1166
+msgid "Start with Windows"
+msgstr "随 Windows 启动"
+
+#: src/utility/injection.cpp:1174
+msgid "Start minimized in the notification area"
+msgstr "在通知区域中最小化启动"
+
+#: src/utility/injection.cpp:1175
+msgid "Start minimized"
+msgstr "最小化启动"
+
+#: src/utility/injection.cpp:1178
+msgid "Start the injection service as well"
+msgstr "同时启动注入服务"
+
+#: src/utility/injection.cpp:1224
+msgid ""
+"The current autostart method needs to be disabled to migrate over to this method.\n"
+"The difference is that this method autostarts SKIF, and not just the GI service."
+msgstr "需要禁用当前的自动启动方法才能迁移到此方法。\n区别在于此方法自动启动 SKIF，而不仅仅是 GI 服务。"
+
+#: src/utility/injection.cpp:1237
+msgid "Start Injection Service At Logon (obsolete)"
+msgstr "登录时启动注入服务（已过时）"
+
+#: src/utility/injection.cpp:1254
+msgid "This method is obsolete, and can only be disabled."
+msgstr "此方法已过时，只能禁用。"
+
+#: src/utility/injection.cpp:1266
+msgid "Start the injection service with Windows"
+msgstr "随 Windows 启动注入服务"
+
+#: src/utility/injection.cpp:1270
+msgid ""
+"This will start the injection service hidden in the background with Windows.\n"
+"\n"
+"Special K Injection Frontend (SKIF) will not autostart.\n"
+"\n"
+"Are you sure you want to proceed?"
+msgstr "这将启动隐藏在 Windows 后台的注入服务。\n\nSpecial K 注入前端 (SKIF) 将不会自动启动。\n\n您确定要继续吗？"
+
+#: src/utility/injection.cpp:1275
+msgid "Confirm autostart"
+msgstr "确认自动启动"
+
+#: src/utility/injection.cpp:1313
+msgid "Note that this frontend app will not start with Windows."
+msgstr "请注意，此前端应用程序不会随 Windows 启动。"
+
+#: src/utility/injection.cpp:1321
+msgid ""
+"The regular autostart method needs to be disabled to migrate over to this method.\n"
+"The difference is that the current method autostarts SKIF, and not just the injection service."
+msgstr "需要禁用常规自动启动方法才能迁移到此方法。\n区别在于当前方法自动启动 SKIF，而不仅仅是注入服务。"
+
+#: src/utility/injection.cpp:1324
+msgid ""
+"The old legacy method needs to be disabled to migrate over to this new method.\n"
+"The difference is that this method does not require elevated privileges."
+msgstr "需要禁用旧的遗留方法才能迁移到此新方法。\n区别在于此方法不需要提升的权限。"
+
+#: src/utility/injection.cpp:1364
+msgid "Injection service is running."
+msgstr "注入服务正在运行。"
+
+#. TRANSLATORS: Title of a notification (at most 63 characters)
+#: src/utility/injection.cpp:2401
+msgid "Special K is already injected into your game!"
+msgstr "Special K 已注入您的游戏中！"
+
+#. TRANSLATORS: Name of the category of the jump list that lists recently launched games (the same as Windows uses)
+#: src/utility/jumplist.cpp:286
+msgid "Recent"
+msgstr "最近"
+
+#: src/utility/skif_imgui.cpp:481
+#: src/utility/skif_imgui.cpp:485
+#: src/utility/skif_imgui.cpp:1891
+msgid "OK"
+msgstr "确定"
+
+#: src/utility/skif_imgui.cpp:1879
+msgid "None"
+msgstr "无"
+
+#: src/utility/skif_imgui.cpp:1886
+msgid "Don't Save"
+msgstr "不保存"
+
+#: src/utility/skif_imgui.cpp:1945
+msgid "Are you sure you want to continue?"
+msgstr "您确定要继续吗？"
+
+#: src/utility/skif_imgui.cpp:1961
+msgid "Do you want to save the changes made?"
+msgstr "您想保存所做的更改吗？"
+
+#: src/utility/skif_imgui.cpp:1962
+msgid "Your changes will be lost if you don't save them."
+msgstr "如果您不保存，您的更改将会丢失。"
+
+#: src/utility/skif_imgui.cpp:1990
+msgid "Should 64-bit or 32-bit be used?"
+msgstr "应该使用 64 位还是 32 位？"
+
+#: src/utility/skif_imgui.cpp:1991
+msgid "Processes can only load DLL files of the same bitness."
+msgstr "进程只能加载相同位数的DLL文件。"
+
+#: src/utility/skif_imgui.cpp:2097
+msgid "Force start service"
+msgstr "强制启动服务"
+
+#: src/utility/skif_imgui.cpp:2104
+msgid "Elevated"
+msgstr "已提升权限"
+
+#: src/utility/skif_imgui.cpp:2109
+msgid "Force stop service"
+msgstr "强制停止服务"
+
+#. TRANSLATORS: An April Fools' Day joke (a fake activation of Special K, with technobabble), shown on April 1st
+#: src/utility/skif_imgui.cpp:3372
+msgid "Special K Activation"
+msgstr "Special K 激活"
+
+#: src/utility/skif_imgui.cpp:3380
+msgid "Special K  //  Nominal Flow Activation"
+msgstr "Special K  //   标称流量激活"
+
+#: src/utility/skif_imgui.cpp:3384
+msgid "Client fingerprint:"
+msgstr "客户端指纹："
+
+#: src/utility/skif_imgui.cpp:3423
+msgid "This title is missing its nominal constant (0x00000000)."
+msgstr "该标题缺少其标称常量 (0x00000000)。"
+
+#: src/utility/skif_imgui.cpp:3428
+msgid "Contacting activation server  sk-activation.local ..."
+msgstr "正在联系激活服务器  sk-activation.local ..."
+
+#: src/utility/skif_imgui.cpp:3433
+msgid "Transforming constant against client fingerprint ..."
+msgstr "针对客户端指纹转换常量..."
+
+#: src/utility/skif_imgui.cpp:3438
+msgid "Nominal flow restored."
+msgstr "正常流程已恢复。"
+
+#: src/utility/skif_imgui.cpp:3454
+msgid "Just kidding -- Special K needs no such thing. Happy April Fools' Day!"
+msgstr "开玩笑——Special K 不需要这样的东西。愚人节快乐！"
+
+#: src/utility/skif_imgui.cpp:3457
+#: src/utility/skif_imgui.cpp:3459
+msgid "Phew, OK"
+msgstr "呼，好的"
+
+#: src/utility/skif_imgui.cpp:3466
+msgid "Please wait, this will only take a moment ..."
+msgstr "请稍等，这只需要一点时间......"
+
+#: src/utility/sk_utility.cpp:893
+msgid "Keybinding:"
+msgstr "按键绑定："
+
+#. TRANSLATORS: RETURN, ESC, BACKSPACE and DELETE are keys of the keyboard (use the names printed on keyboards in your language)
+#: src/utility/sk_utility.cpp:899
+msgid "Press RETURN to confirm, ESC to cancel, BACKSPACE to clear, DELETE to reset."
+msgstr "按 RETURN 确认，按 ESC 取消，按 BACKSPACE 清除，按 DELETE 重置。"
+
+#. TRANSLATORS: RETURN, ESC and DELETE are keys of the keyboard (use the names printed on keyboards in your language)
+#: src/utility/sk_utility.cpp:902
+msgid "Press RETURN to confirm, ESC to cancel, DELETE to reset."
+msgstr "按 RETURN 确认，按 ESC 取消，按 DELETE 重置。"
+
+#: src/utility/updater.cpp:846
+msgid "This is the version currently installed!"
+msgstr "这是当前安装的版本！"
+
+#: src/utility/updater.cpp:848
+msgid "Update available!"
+msgstr "有可用更新！"
+
+#: src/utility/updater.cpp:856
+#: src/utility/updater.cpp:875
+#: src/utility/updater.cpp:915
+#: src/utility/updater.cpp:1078
+msgid "No listed changes."
+msgstr "没有列出的更改。"
+
+#: src/utility/updater.cpp:867
+msgid "Newest update available!"
+msgstr "有最新更新可用！"
+
+#: src/utility/updater.cpp:1389
+msgid "Changelog"
+msgstr "变更日志"
+
+#: src/utility/updater.cpp:1394
+msgid "An update was installed automatically"
+msgstr "已自动安装更新"
+
+#: src/utility/updater.cpp:1401
+msgid "Version Available"
+msgstr "可用版本"
+
+#: src/utility/updater.cpp:1401
+msgid "Rollback Available"
+msgstr "可用回滚"
+
+#: src/utility/updater.cpp:1420
+msgid "No historical changes detected..."
+msgstr "未检测到历史变化..."
+
+#: src/utility/updater.cpp:1421
+msgid "No changes detected..."
+msgstr "未检测到任何变化..."
+
+#: src/utility/updater.cpp:1422
+msgid "The update does not contain any release notes..."
+msgstr "该更新不包含任何发行说明..."
+
+#. TRANSLATORS: {0} is "Special K v" followed by a version number
+#: src/utility/updater.cpp:1538
+msgid "You are currently using {0}"
+msgstr "您当前正在使用 {0}"
+
+#: src/utility/updater.cpp:1664
+msgid "This is a different build of the currently installed version."
+msgstr "这是当前已安装版本的另一个构建版本。"
+
+#: src/utility/updater.cpp:1669
+msgid "This version is newer than the currently installed."
+msgstr "此版本比当前安装的版本新。"
+
+#: src/utility/updater.cpp:1674
+msgid "WARNING: You are about to roll back Special K as this version is older than the currently installed!"
+msgstr "警告：您即将回滚 Special K，因为此版本比当前安装的版本旧！"
+
+#. TRANSLATORS: {0} is the name of a version of Special K (e.g. "Special K v 26.10.6")
+#: src/utility/updater.cpp:1682
+msgid "{0} is available for download."
+msgstr "{0} 可供下载。"
+
+#: src/utility/updater.cpp:1683
+msgid "{0} is ready to be installed."
+msgstr "{0} 已准备好安装。"
+
+#: src/utility/updater.cpp:1696
+msgid "A failed download was detected! Click Download below to try again."
+msgstr "检测到下载失败！单击下面的“下载”重试。"
+
+#: src/utility/updater.cpp:1697
+msgid "In case of continued errors, consult SKIF.log for more details."
+msgstr "如果错误持续存在，请查阅 SKIF.log 了解更多详细信息。"
+
+#: src/utility/updater.cpp:1703
+msgid "Target Folder:"
+msgstr "目标文件夹："
+
+#: src/utility/updater.cpp:1715
+msgid "Changes:"
+msgstr "变化："
+
+#. TRANSLATORS: {0} is the name of the installed version of Special K (e.g. "Special K v 26.10.6")
+#: src/utility/updater.cpp:1719
+msgid "Changes from {0}:"
+msgstr "自 {0} 以来的更改："
+
+#: src/utility/updater.cpp:1736
+msgid "Download"
+msgstr "下载"
+
+#: src/utility/updater.cpp:1743
+#: src/utility/updater.cpp:1786
+msgid "Ignore"
+msgstr "忽略"
+
+#: src/utility/updater.cpp:1794
+msgid "SKIF will not prompt about this version again."
+msgstr "SKIF 不会再次提示此版本。"
