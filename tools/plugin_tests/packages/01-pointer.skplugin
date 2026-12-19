@@ -1,0 +1,21 @@
+{
+    "name":  "SKIF_Test_Game",
+    "title":  "SKIF Test: Game",
+    "publisher":  "SKIF tests",
+    "scope":  "game",
+    "games":  [
+                  {
+                      "platform":  "steam",
+                      "id":  "524220"
+                  },
+                  {
+                      "platform":  "xbox",
+                      "id":  "39EA002F.NieRAutomataPC"
+                  }
+              ],
+    "version":  "0.9.0",
+    "update":  {
+                   "manifest":  "https://example.invalid/skif-tests/version.ini",
+                   "signing_key":  "6NuDe0Gb6M58ojPvB3LXIjjQF7HDix578aX6ARgESpgPnp8GlE7lEz4rcy0mO2azGzHctZ3EhFw3CgtGimv45g=="
+               }
+}
