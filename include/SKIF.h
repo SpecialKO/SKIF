@@ -91,6 +91,7 @@ constexpr  int           SKIF_HotKey_SVC        = 1338; // Win + Shift + Insert
 
 //constexpr const  char*   SKIF_LOG_SEPARATOR     = "----------------------------";
 constexpr const wchar_t* SKIF_NotifyIcoClass    = L"SKIF_NotificationIcon";
+constexpr const wchar_t* SKIF_NotifyIcoTitlePlugIn = L"Special K Plug-In Notification Icon"; // The title of an instance installing a plug-in
 constexpr const wchar_t* SKIF_AppUserModelID    = L"SpecialK.Injection.Frontend";
 
 // Enums

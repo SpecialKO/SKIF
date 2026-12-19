@@ -70,8 +70,8 @@ namespace
   };
 
   ///////////////////////////////////////////////////////////////////////////
-  // Asking and telling the user, in SKIF's window: the installer's threads post a prompt and wait for the answer,
-  //   which the main thread draws (in the mini mode window of an instance started for the plug-in, else as a popup)
+  // Asking and telling the user, in the plug-in's window: the installer's threads post a prompt and wait for the
+  //   answer, which the main thread draws
   ///////////////////////////////////////////////////////////////////////////
 
   struct prompt_s
@@ -97,6 +97,52 @@ namespace
 
     if (hWnd != NULL)
       PostMessage (hWnd, WM_NULL, 0x0, 0x0);
+  }
+
+  ///////////////////////////////////////////////////////////////////////////
+  // The details: each step of the installer, which the window shows when switched to them, also written to SKIF.log.
+  //   In English, as SKIF's log is
+  ///////////////////////////////////////////////////////////////////////////
+
+  struct detail_s
+  {
+    SYSTEMTIME     time  = { };
+    plog::Severity level = plog::info;
+    std::string    text;              // UTF-8
+    int            mono  = -1;        // Whether Consolas has all of its characters (-1: not checked yet; main thread)
+  };
+
+  std::mutex              details_mutex;
+  std::vector <detail_s>  details;
+
+  bool                    details_shown  = false; // Main thread
+  bool                    details_scroll = false; // Main thread: to the last one, once they are shown
+
+  void detail (plog::Severity level, const std::wstring& text)
+  {
+    PLOG (level) << text;
+
+    detail_s d;
+    GetLocalTime (&d.time);
+    d.level = level;
+    d.text  = SK_WideCharToUTF8 (text);
+
+    {
+      std::scoped_lock lock (details_mutex);
+      details.push_back (std::move (d));
+    }
+
+    wake_ui ( );
+  }
+
+  void detail (const std::wstring& text)
+  {
+    detail (plog::info, text);
+  }
+
+  std::wstring bytes (uintmax_t size)
+  {
+    return SK_FormatStringW (L"%llu bytes", static_cast <unsigned long long> (size));
   }
 
   // Shows the prompt, and waits for the user (the installer's threads); true if answered yes. Closing SKIF answers no
@@ -367,8 +413,8 @@ namespace
     return data.size ( ) > 6 && memcmp (data.data ( ), sevenzip, 6) == 0;
   }
 
-  // Unpacks a 7z into a new folder; refuses names that would land outside it
-  bool unpack (const fs::path& archive, const fs::path& to, std::wstring& why)
+  // Unpacks a 7z into a new folder; refuses names that would land outside it. verbose: each file goes to the details
+  bool unpack (const fs::path& archive, const fs::path& to, std::wstring& why, bool verbose = false)
   {
     static std::once_flag crc_table;
     std::call_once (crc_table, [] { CrcGenerateTable ( ); });
@@ -398,6 +444,9 @@ namespace
     if (! ok)
       why = L"It is not a valid 7z archive.";
 
+    else if (verbose)
+      detail (SK_FormatStringW (L"The package holds %u entries:", arc.NumFiles));
+
     UInt32 block_index = 0xFFFFFFFF; // Kept between extractions, as the SDK wants
     Byte*  out_buffer  = nullptr;
     size_t out_size    = 0;
@@ -411,7 +460,9 @@ namespace
 
       const fs::path name = fs::path (reinterpret_cast <const wchar_t*> (name_buf.data ( ))).lexically_normal ( );
 
-      if (name.empty ( ) || name.is_absolute ( ) || name.has_root_name ( ) || *name.begin ( ) == L"..")
+      // Any root counts, not only a drive: to / "\x" (or "/x", as an archive made on Linux holds it) is x at the root
+      //   of the drive the folder is on
+      if (name.empty ( ) || name.has_root_path ( ) || *name.begin ( ) == L"..")
       {
         why = L"The package holds a file outside its own folder: " + name.wstring ( );
         ok  = false;
@@ -445,6 +496,9 @@ namespace
         why = L"Cannot write " + path.wstring ( );
         ok  = false;
       }
+
+      else if (verbose)
+        detail (L"  " + name.wstring ( ) + L" (" + bytes (size) + L")");
     }
 
     IAlloc_Free (&alloc, out_buffer);
@@ -507,6 +561,37 @@ namespace
     return true;
   }
 
+  // What plugin.json says, to the details
+  void detail_manifest (const manifest_s& m)
+  {
+    detail (L"plugin.json: " + m.title + L" (" + m.name + L"), " + (m.publisher.empty ( ) ? L"no publisher given"
+                                                                                          : L"published by " + m.publisher));
+
+    if (! m.game_scope)
+      detail (L"It is made for every game.");
+
+    else
+    {
+      detail (m.games.empty ( ) ? L"It is made for a game, but names none." : L"It is made for:");
+
+      for (const auto& game : m.games)
+      {
+        std::wstring what;
+
+        if (! game.platform.empty ( )) what += L"store "      + SK_UTF8ToWideChar (game.platform);
+        if (! game.id      .empty ( )) what += (what.empty ( ) ? L"" : L", ") + std::wstring (L"ID ")         + SK_UTF8ToWideChar (game.id);
+        if (! game.exe     .empty ( )) what += (what.empty ( ) ? L"" : L", ") + std::wstring (L"executable ") + SK_UTF8ToWideChar (game.exe);
+
+        detail (L"  " + (what.empty ( ) ? std::wstring (L"(an entry that names nothing)") : what));
+      }
+    }
+
+    if (m.signing_key.empty ( ))
+      detail (plog::warning, L"It is unsigned: nothing ties it to its publisher, and its files are not checked.");
+    else
+      detail (L"Its signing key: " + SK_UTF8ToWideChar (m.signing_key));
+  }
+
   // files.sha256 lists every file of the package, and files.sig signs that list
   bool verify_package (const fs::path& dir, const std::string& key, std::wstring& why)
   {
@@ -526,6 +611,8 @@ namespace
       why = L"The package's signature does not match its signing key.";
       return false;
     }
+
+    detail (L"files.sig: the signature of files.sha256 matches the signing key.");
 
     std::istringstream lines (list);
     std::string        line;
@@ -558,6 +645,8 @@ namespace
         return false;
       }
 
+      detail (L"  " + SK_UTF8ToWideChar (file) + L": matches files.sha256");
+
       ++listed;
     }
 
@@ -576,6 +665,8 @@ namespace
       why = L"The package holds files that files.sha256 does not list.";
       return false;
     }
+
+    detail (SK_FormatStringW (L"All %zu files of the package are listed in files.sha256, and match it.", listed));
 
     return true;
   }
@@ -663,7 +754,10 @@ namespace
       const fs::path root = local ? fs::path (state.config.root_dir) : profile;
 
       if (root.empty ( ))
+      {
+        detail (plog::warning, L"No profile folder of Special K for " + name + L" (" + store + L"), so it cannot be installed for it.");
         return;
+      }
 
       const fs::path folder = root / L"PlugIns" / m.name;
 
@@ -723,6 +817,8 @@ namespace
         why = L"Cannot write " + (to / rel).wstring ( ) + L": " + SK_UTF8ToWideChar (ec.message ( ));
         return false;
       }
+
+      detail (L"  Copied " + rel.wstring ( ));
     }
 
     return true;
@@ -762,7 +858,7 @@ namespace
 
       if (same)
       {
-        PLOG_INFO << "Removing the queued copy " << e.path ( );
+        detail (L"Removing the copy that waited in the inbox for Special K: " + e.path ( ).wstring ( ));
         fs::remove (e.path ( ), ec);
       }
     }
@@ -781,15 +877,17 @@ namespace
     const fs::path target =
       inbox / ((m != nullptr) ? m->name + L".skplugin" : file.filename ( ).wstring ( ));
 
-    PLOG_INFO << "Queueing the Special K plug-in " << file << " as " << target;
+    detail (L"Leaving it for Special K: copying it into its plug-in inbox, as " + target.wstring ( ));
 
     if (! fs::copy_file (file, target, fs::copy_options::overwrite_existing, ec))
     {
-      PLOG_ERROR << "Could not copy it: " << ec.message ( );
+      detail (plog::error, L"Could not copy it: " + SK_UTF8ToWideChar (ec.message ( )));
 
       tell (prompt_s::Kind::Error, SK_FormatStringW (W_("%ws could not be copied to\n%ws"), title.c_str ( ), inbox.c_str ( )));
       return 1;
     }
+
+    detail (L"Done: Special K asks whether to install it the next time a game it is made for starts.");
 
     std::wstring message =
       SK_FormatStringW (W_("%ws is ready to install.\n\n"
@@ -817,6 +915,7 @@ namespace
                              games;              // Copies of the library's records of the games it is for
     std::set <std::string>   apptickets;
     std::atomic <int>        state = 0;          // 0 queued, 1 checking, 2 checked (a package), 3 installing; done: removed
+    bool                     waiting = false;    // For the library (main thread)
 
    ~request_s (void) { std::error_code ec; if (! unpacked.empty ( )) fs::remove_all (unpacked, ec); }
   };
@@ -836,13 +935,25 @@ namespace
 
     if (! read_bytes (r.file, data) || data.empty ( ))
     {
+      detail (plog::error, L"The file cannot be read, or is empty.");
+
       tell (prompt_s::Kind::Error, W_("The Special K plug-in file could not be found."));
       return false;
     }
 
+    detail (L"Read the file: " + bytes (data.size ( )));
+
     if (! is_7z (data))
     {
+      detail (L"It is not a 7z package, so it is a pointer: a plugin.json that names where the plug-in downloads from.");
+
       const bool known = read_manifest (data, r.m);
+
+      if (known)
+        detail_manifest (r.m);
+      else
+        detail (plog::warning, L"It is not a valid plugin.json.");
+
       queue (r.file, inbox_folder ( ), known ? &r.m : nullptr, L"");
       return false;
     }
@@ -853,18 +964,22 @@ namespace
 
     r.unpacked = fs::temp_directory_path (ec) / SK_FormatStringW (L"SKIF-PlugIn-%u-%llu", GetCurrentProcessId ( ), GetTickCount64 ( ));
 
-    if (! unpack (r.file, r.unpacked, why) || ! read_bytes (r.unpacked / L"plugin.json", text) || ! read_manifest (text, r.m))
+    detail (L"It is a 7z package. Unpacking it into " + r.unpacked.wstring ( ));
+
+    if (! unpack (r.file, r.unpacked, why, true) || ! read_bytes (r.unpacked / L"plugin.json", text) || ! read_manifest (text, r.m))
     {
-      PLOG_ERROR << "Cannot install " << r.file << ": " << (why.empty ( ) ? L"no valid plugin.json" : why);
+      detail (plog::error, L"Cannot install it: " + (why.empty ( ) ? std::wstring (L"it has no valid plugin.json.") : why));
 
       tell (prompt_s::Kind::Error, SK_FormatStringW (W_("This plug-in package cannot be installed.\n\n%ws\n\n%ws"),
                                                      r.file.c_str ( ), why.empty ( ) ? W_("It has no valid plugin.json.") : why.c_str ( )));
       return false;
     }
 
+    detail_manifest (r.m);
+
     if (! r.m.signing_key.empty ( ) && ! verify_package (r.unpacked, r.m.signing_key, why))
     {
-      PLOG_ERROR << "Not installing " << r.m.name << ": " << why;
+      detail (plog::error, L"Not installing it: " + why);
 
       tell (prompt_s::Kind::Error, SK_FormatStringW (W_("%ws was not installed.\n\n%ws"), r.m.title.c_str ( ), why.c_str ( )));
       return false;
@@ -883,10 +998,14 @@ namespace
     if (! r.m.game_scope)
       return;
 
+    detail (SK_FormatStringW (L"The library is in, with %zu entries. Looking for the games it is made for:", _games.GetApps ( ).size ( )));
+
     for (const auto& [_, app] : _games.GetApps ( ))
     {
       if (app == nullptr || ! made_for (r.m, *app, false))
         continue;
+
+      const std::wstring game = SK_UTF8ToWideChar (app->names.normal + " (" + app->store_utf8 + ", " + app->GetPersistentKey ( ) + ")");
 
       // Its launch configs, which the library tab reads for a game once it is shown (Steam: from appinfo.vdf): the
       //   executables, and where Special K is installed locally
@@ -897,10 +1016,16 @@ namespace
       }
 
       if (made_for (r.m, *app))
+      {
+        detail (L"  Found " + game);
         r.games.push_back (std::shared_ptr <app_record_s> (app->Clone ( )));
+      }
+
+      else
+        detail (L"  Not " + game + L": it has none of the executables the plug-in is made for");
     }
 
-    PLOG_INFO << r.m.name << " is for " << r.games.size ( ) << " game(s) of the library";
+    detail (SK_FormatStringW (L"Found %zu of its games in the library.", r.games.size ( )));
   }
 
   // Step 3 (any thread): where it goes, asking once, and installing
@@ -923,26 +1048,42 @@ namespace
       // Not in the library: Special K installs it when a game it is made for starts
       if (targets.empty ( ))
       {
+        detail (plog::warning, L"It cannot be installed for any game of the library.");
+
         queue (r.file, inbox_folder ( ), &r.m, r.m.games.empty ( ) ? L""
                  : SK_FormatStringW (W_("SKIF found none of the games %ws is made for in its library."), r.m.title.c_str ( )));
         return;
       }
     }
 
+    detail (L"Where it goes:");
+
+    for (const auto& target : targets)
+      detail (L"  " + target.game + L": " + target.folder.wstring ( ));
+
     // A different signing key than the copy already installed: Special K would no longer trust its updates
     for (const auto& target : targets)
     {
+      std::error_code ec;
+
+      if (! fs::exists (target.folder / L"plugin.json", ec))
+        continue;
+
       const std::string old_key = installed_key (target.folder);
 
       if (! old_key.empty ( ) && old_key != r.m.signing_key)
       {
-        PLOG_ERROR << "Not installing " << r.m.name << " into " << target.folder << ": its signing key differs from the installed copy's";
+        detail (plog::error, L"Not installing it: the copy installed in " + target.folder.wstring ( ) +
+                             L" is signed with another key (" + SK_UTF8ToWideChar (old_key) + L").");
 
         tell (prompt_s::Kind::Error, SK_FormatStringW (W_("%ws was not installed.\n\n"
                                                           "The copy installed in\n%ws\nis signed with another key, so this one might not come from the same publisher."),
                                                        r.m.title.c_str ( ), target.folder.c_str ( )));
         return;
       }
+
+      detail (L"Already installed in " + target.folder.wstring ( ) + (old_key.empty ( ) ? L" (unsigned): replacing it."
+                                                                                       : L", signed with the same key: replacing it."));
     }
 
     // Ask once
@@ -955,29 +1096,35 @@ namespace
     for (const auto& target : targets)
       confirm.targets.emplace_back (SK_WideCharToUTF8 (target.game), SK_WideCharToUTF8 (target.folder.wstring ( )));
 
+    detail (L"Asking whether to install it...");
+
     if (! ask (std::move (confirm)))
     {
-      PLOG_INFO << "Not installing " << r.m.name << ": declined";
+      detail (L"Not installing it: the answer was no (or the window was closed).");
       return;
     }
+
+    detail (L"The answer was yes.");
 
     std::wstring why;
 
     for (const auto& target : targets)
     {
+      detail (L"Installing it into " + target.folder.wstring ( ));
+
       if (! install_files (r.unpacked, target.folder, why))
       {
-        PLOG_ERROR << "Could not install " << r.m.name << " into " << target.folder << ": " << why;
+        detail (plog::error, L"Could not install it: " + why);
 
         tell (prompt_s::Kind::Error, SK_FormatStringW (W_("%ws was not installed.\n\n%ws\n\nIf the game is running, close it and open the file again."),
                                                        r.m.title.c_str ( ), why.c_str ( )));
         return;
       }
-
-      PLOG_INFO << "Installed " << r.m.name << " from " << r.file << " into " << target.folder;
     }
 
     remove_queued (inbox_folder ( ), r.m.name);
+
+    detail (SK_FormatStringW (L"Installed %ws from %ws.", r.m.title.c_str ( ), r.file.c_str ( )));
 
     tell (prompt_s::Kind::Info, r.m.game_scope
                                   ? SK_FormatStringW (W_("%ws is installed. It loads the next time you start the game."), r.m.title.c_str ( ))
@@ -985,7 +1132,7 @@ namespace
                                                          "Turn it on for a game in Special K's control panel, under Plug-Ins."), r.m.title.c_str ( )));
   }
 
-  // Plug-ins handed to the running SKIF; main thread
+  // The plug-ins opened; main thread
   std::deque <std::shared_ptr <request_s>> pending;
 
   // The library is in (the full one, not only the stores scanned first): start it, and swap it in, if nothing has
@@ -1016,7 +1163,7 @@ namespace
 void
 SKIF_PlugIn_Queue (const fs::path& file)
 {
-  PLOG_INFO << "Opening the Special K plug-in " << file;
+  detail (L"Opening the Special K plug-in " + file.wstring ( ));
 
   auto r  = std::make_shared <request_s> ( );
   r->file = file;
@@ -1051,7 +1198,13 @@ SKIF_PlugIn_ProcessPending (void)
 
     case 2: // Checked: its games, once the library is in, then installing on a thread of its own (it asks)
       if (! library_ready ( ))
+      {
+        if (! r->waiting && r->m.game_scope)
+          detail (L"Waiting for the library to load, to find its games in...");
+
+        r->waiting = true;
         break;
+      }
 
       find_games (*r);
       r->state = 3;
@@ -1082,13 +1235,183 @@ SKIF_PlugIn_IsPending (void)
 }
 
 void
+SKIF_PlugIn_Shutdown (void)
+{
+  if (pending.empty ( ))
+    return;
+
+  PLOG_INFO << "Exiting while a plug-in is handled: waiting for its threads to let go of it, so what was unpacked is removed...";
+
+  // What is asked is answered no once SKIF_Shutdown is set (see ask); an install that was answered yes finishes copying
+  prompt_answered.notify_all ( );
+
+  const auto deadline = std::chrono::steady_clock::now ( ) + std::chrono::seconds (5);
+
+  while (! pending.empty ( ))
+  {
+    // A thread of its own still holds it: wait for it (letting go of it there could leave the process ended first)
+    if (pending.front ( ).use_count ( ) > 1)
+    {
+      if (std::chrono::steady_clock::now ( ) > deadline)
+      {
+        PLOG_WARNING << "A plug-in's threads did not finish in time; what it unpacked may be left in the temporary folder.";
+        break;
+      }
+
+      Sleep (25);
+      continue;
+    }
+
+    pending.pop_front ( ); // Its destructor removes what it unpacked
+  }
+}
+
+namespace
+{
+  // The details of each step, as a list that follows the last one (while scrolled to the end), with what the installer
+  //   asks (or tells) one click away, and a button that copies them all. Main thread
+  // Whether Consolas has every character of text (UTF-8); if not (e.g. a Japanese name), SKIF's own font draws it
+  bool in_consolas (const std::string& text)
+  {
+    if (fontConsolas == nullptr)
+      return false;
+
+    const char* s   = text.c_str ( );
+    const char* end = s + text.size ( );
+
+    while (s < end)
+    {
+      unsigned int c = 0;
+      s += ImTextCharFromUtf8 (&c, s, end);
+
+      if (c >= 0x80 && (c > IM_UNICODE_CODEPOINT_MAX || ! fontConsolas->IsGlyphInFont (static_cast <ImWchar> (c))))
+        return false;
+    }
+
+    return true;
+  }
+
+  void draw_details (void)
+  {
+    const ImGuiStyle& style = ImGui::GetStyle ( );
+
+    // Consolas, as the changelog: at its own size, rounded down to whole pixels at the current DPI scale
+    const float fontScale        = style.FontScaleMain * style.FontScaleDpi;
+    const float fontConsolasSize = (fontConsolas != nullptr && fontScale > 0.0f) ? ImFloor (fontConsolas->LegacySize * fontScale) / fontScale : 0.0f;
+
+    bool waiting = false;
+
+    {
+      std::scoped_lock lock (prompt_mutex);
+      waiting = (prompt.kind != prompt_s::Kind::None && prompt.answer < 0);
+    }
+
+    std::scoped_lock lock (details_mutex);
+
+    static size_t
+        shown = 0;   // How many there were last frame
+
+    // Always with its scrollbar: else the lines are wrapped wider until the list outgrows the view, and re-wrapped (taller)
+    //   once the scrollbar appears, which leaves scrolling to the end a few lines short of it
+    ImGui::BeginChild ("###PlugInDetails", ImVec2 (0.0f, -ImGui::GetFrameHeightWithSpacing ( )),
+                       ImGuiChildFlags_FrameStyle, ImGuiWindowFlags_AlwaysVerticalScrollbar);
+
+    const bool at_end = (ImGui::GetScrollY ( ) >= ImGui::GetScrollMaxY ( ) - 1.0f);
+
+    for (auto& d : details)
+    {
+      const ImGuiCol color = (d.level <= plog::error)   ? ImGuiCol_SKIF_Failure :
+                             (d.level == plog::warning) ? ImGuiCol_SKIF_Warning :
+                                                          ImGuiCol_SKIF_TextBase;
+
+      // The whole line in one font, so the time and the text share a baseline
+      if (d.mono < 0)
+          d.mono = in_consolas (d.text) ? 1 : 0;
+
+      if (d.mono)
+        ImGui::PushFont (fontConsolas, fontConsolasSize);
+
+      ImGui::TextColored (ImGui::GetStyleColorVec4 (ImGuiCol_TextDisabled), "%02u:%02u:%02u.%03u",
+                          d.time.wHour, d.time.wMinute, d.time.wSecond, d.time.wMilliseconds);
+      ImGui::SameLine    ( );
+
+      // Wrapped lines start below the first one, not below the time
+      ImGui::PushStyleColor (ImGuiCol_Text, ImGui::GetStyleColorVec4 (color));
+      ImGui::TextWrapped    ("%s", d.text.c_str ( ));
+      ImGui::PopStyleColor  ( );
+
+      if (d.mono)
+        ImGui::PopFont ( );
+    }
+
+    if (details.size ( ) != shown || details_scroll)
+    {
+      if (at_end || details_scroll)
+        ImGui::SetScrollHereY (1.0f);
+
+      shown          = details.size ( );
+      details_scroll = false;
+    }
+
+    ImGui::EndChild ( );
+
+    // What the installer asks (or tells) waits for an answer: back to it
+    if (waiting)
+    {
+      ImGui::PushStyleColor (ImGuiCol_Text, ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_Warning));
+
+      if (ImGui::Button (LI_(ICON_FA_CIRCLE_QUESTION, "Waiting for your answer###PlugInAnswer")))
+        details_shown = false;
+
+      ImGui::PopStyleColor  ( );
+
+      SKIF_ImGui_SetHoverTip (_("Back to the question"));
+
+      ImGui::SameLine ( );
+    }
+
+    // Copies them all, as text (e.g. for a report)
+    const char* copy = LI_(ICON_FA_COPY, "Copy###PlugInCopyDetails");
+
+    ImGui::SetCursorPosX (ImGui::GetCursorPosX ( ) + ImMax (0.0f, ImGui::GetContentRegionAvail ( ).x -
+                          (ImGui::CalcTextSize (copy, nullptr, true).x + style.FramePadding.x * 2.0f)));
+
+    if (ImGui::Button (copy))
+    {
+      std::string text;
+
+      for (const auto& d : details)
+        text += SK_FormatString ("%02u:%02u:%02u.%03u %-7s %s\n", d.time.wHour, d.time.wMinute, d.time.wSecond,
+                                 d.time.wMilliseconds, plog::severityToString (d.level), d.text.c_str ( ));
+
+      ImGui::SetClipboardText (text.c_str ( ));
+    }
+
+    SKIF_ImGui_SetHoverTip (_("Copies the details to the clipboard"));
+  }
+}
+
+bool
+SKIF_PlugIn_IsShowingDetails (void)
+{
+  return details_shown;
+}
+
+void
+SKIF_PlugIn_ShowDetails (bool show)
+{
+  details_shown  = show;
+  details_scroll = show;
+}
+
+void
 SKIF_PlugIn_DrawStatus (void)
 {
-  ImGui::NewLine ( );
-
-  ImGui::PushStyleColor (ImGuiCol_Text, ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_TextCaption));
-  ImGui::TextUnformatted (_("Special K Plug-In"));
-  ImGui::PopStyleColor ( );
+  if (details_shown)
+  {
+    draw_details ( );
+    return;
+  }
 
   SKIF_ImGui_Spacing ( );
 
@@ -1129,30 +1452,4 @@ SKIF_PlugIn_DrawStatus (void)
   ImGui::PushStyleColor (ImGuiCol_Text, ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_TextBase));
   ImGui::TextUnformatted (status);
   ImGui::PopStyleColor ( );
-}
-
-void
-SKIF_PlugIn_DrawPopup (void)
-{
-  std::scoped_lock lock (prompt_mutex);
-
-  if (prompt.kind == prompt_s::Kind::None || prompt.answer >= 0)
-    return;
-
-  // Fits the window, also in mini mode
-  const float width =
-    std::min (460.0f * SKIF_ImGui_GlobalDPIScale, ImGui::GetWindowViewport ( )->Size.x - 80.0f * SKIF_ImGui_GlobalDPIScale);
-
-  if (SKIF_ImGui_BeginPopup ((std::string (_("Special K Plug-In")) + "###PopupPlugIn").c_str ( ), nullptr, ImVec2 (width, 0.0f)))
-  {
-    ImGui::TreePush    ("PopupPlugInTreePush");
-    SKIF_ImGui_Spacing ( );
-
-    draw_prompt (width - ImGui::GetStyle ( ).IndentSpacing * 2.0f - ImGui::GetStyle ( ).WindowPadding.x * 2.0f);
-
-    SKIF_ImGui_Spacing ( );
-    ImGui::TreePop     ( );
-  }
-
-  SKIF_ImGui_EndPopup  ( );
 }

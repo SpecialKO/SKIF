@@ -90,6 +90,7 @@
 #include <utility/updater.h>
 
 #include <utility/drvreset.h>
+#include <utility/skplugin.h>
 #include <tabs/common_ui.h>
 #include <Dbt.h>
 
@@ -685,7 +686,8 @@ void
 SKIF_Startup_ProcessCmdLineArgs (LPWSTR lpCmdLine)
 {
   // A Special K plug-in opened from Explorer: its path sets none of the signals
-  //   below (a folder named Temp would otherwise read as "Start Temp")
+  //   below (a folder named Temp would otherwise read as "Start Temp"). It is installed in a window of its own,
+  //     also while SKIF is running, so no running instance is looked for
   if (StrStrIW (lpCmdLine, L".skplugin") != NULL)
   {
     _Signal.PlugInPackage = TRUE;
@@ -735,19 +737,27 @@ SKIF_Startup_ProcessCmdLineArgs (LPWSTR lpCmdLine)
         _Signal.Launcher    =
         _Signal.LauncherBAT = true;
 
-  _Signal._RunningInstance =
-    FindWindowExW (0, 0, SKIF_NotifyIcoClass, nullptr);
+  // The running SKIF to hand the command line over to: not an instance installing a plug-in, which is a window of its
+  //   own (its notification window has a title of its own) that quits once done
+  HWND hWndInstance = NULL;
+
+  while ((hWndInstance = FindWindowExW (NULL, hWndInstance, SKIF_NotifyIcoClass, nullptr)) != NULL)
+  {
+    wchar_t                                 wszTitle [64] = { };
+    InternalGetWindowText (hWndInstance,    wszTitle, 64);
+
+    if (wcscmp (wszTitle, SKIF_NotifyIcoTitlePlugIn) != 0)
+      break;
+  }
+
+  _Signal._RunningInstance = hWndInstance;
 }
 
-// Special K plug-ins (.skplugin): a 7z package, or a pointer (the plug-in's plugin.json, which
-//   names where its updates come from). SKIF only puts the file into Special K's plug-in inbox;
-//   Special K asks the user to install it, and checks its signature, the next time a game starts
-//   that the plug-in is for
-UINT
-SKIF_Startup_QueuePlugIn (LPWSTR lpCmdLine)
+// Special K plug-ins (.skplugin), opened from Explorer (see utility/skplugin.h): installed by this instance, in a window
+//   of its own (also while SKIF is running), which quits once done
+void
+SKIF_Startup_OpenPlugIn (LPWSTR lpCmdLine)
 {
-  static SKIF_CommonPathsCache& _path_cache = SKIF_CommonPathsCache::GetInstance ( );
-
   std::filesystem::path file;
 
   int     argc = 0;
@@ -762,55 +772,13 @@ SKIF_Startup_QueuePlugIn (LPWSTR lpCmdLine)
   if (argv != nullptr)
     LocalFree (argv);
 
+  // A file that is not there is reported by the installer, in SKIF's window
   std::error_code ec;
 
-  if (file.empty ( ) || ! std::filesystem::is_regular_file (file, ec))
-  {
-    MessageBox (NULL, W_("The Special K plug-in file could not be found."), W_("Special K Plug-In"), MB_ICONERROR | MB_OK);
-    return 1;
-  }
+  file = std::filesystem::absolute (file, ec);
 
-  std::filesystem::path inbox =
-    std::filesystem::path (_path_cache.specialk_userdata) / LR"(PlugIns\Inbox)";
-
-  std::filesystem::create_directories (inbox, ec);
-
-  std::filesystem::path target = inbox / file.filename ( );
-
-  // Name the plug-in if the file says it (a pointer is plain JSON)
-  std::wstring title = file.filename ( ).wstring ( );
-
-  try {
-    std::ifstream f (file);
-
-    if (f.peek ( ) != '7')
-    {
-      nlohmann::json j = nlohmann::json::parse (f, nullptr, false);
-
-      if (j.is_object ( ) && j.contains ("title") && j ["title"].is_string ( ))
-        title = SK_UTF8ToWideChar (j ["title"].get <std::string> ( ));
-    }
-  }
-
-  catch (...) { }
-
-  PLOG_INFO << "Queueing the Special K plug-in " << file << " in " << inbox;
-
-  if (! std::filesystem::copy_file (file, target, std::filesystem::copy_options::overwrite_existing, ec))
-  {
-    PLOG_ERROR << "Could not copy it: " << ec.message ( );
-
-    MessageBox (NULL, SK_FormatStringW (W_("%ws could not be copied to\n%ws"), title.c_str ( ), inbox.c_str ( )).c_str ( ),
-                      W_("Special K Plug-In"), MB_ICONERROR | MB_OK);
-    return 1;
-  }
-
-  MessageBox (NULL, SK_FormatStringW (W_("%ws is ready to install.\n\n"
-                                         "Special K asks whether to install it the next time you start a game it is made for."),
-                                      title.c_str ( )).c_str ( ),
-                    W_("Special K Plug-In"), MB_ICONINFORMATION | MB_OK);
-
-  return 0;
+  // The main loop installs it once the library is in (SKIF_PlugIn_ProcessPending)
+  SKIF_PlugIn_Queue (file);
 }
 
 // Opens .skplugin files with SKIF, for the current user
@@ -2095,13 +2063,13 @@ void SKIF_Initialize (LPWSTR lpCmdLine)
   }
 
   // Now we can proceed with initializing the logging
-  // If SKIF is used as a launcher, use a separate log file
+  // If SKIF is used as a launcher, or to install a plug-in (also while SKIF is running), use a separate log file
+  const wchar_t* logName = (_Signal.Launcher || _Signal.LauncherURI) ? L"SKIF_launcher"
+                         : (_Signal.PlugInPackage)                   ? L"SKIF_plugin"
+                                                                     : L"SKIF";
+
   std::wstring logPath =
-    SK_FormatStringW ((_Signal.Launcher || _Signal.LauncherURI)
-                ? LR"(%ws\SKIF_launcher.log)"
-                : LR"(%ws\SKIF.log)",
-          _path_cache.specialk_userdata
-    );
+    SK_FormatStringW (LR"(%ws\%ws.log)", _path_cache.specialk_userdata, logName);
 
   std::wstring logPath_old = logPath + L".bak";
 
@@ -2114,10 +2082,7 @@ void SKIF_Initialize (LPWSTR lpCmdLine)
   plog::init (plog::debug, &fileAppender);
 
   // From here on, a crash is logged with its cause, and a minidump is written next to the log
-  SKIF_CrashHandler_Install (SK_FormatStringW ((_Signal.Launcher || _Signal.LauncherURI)
-                                                 ? LR"(%ws\SKIF_launcher.dmp)"
-                                                 : LR"(%ws\SKIF.dmp)",
-                                               _path_cache.specialk_userdata));
+  SKIF_CrashHandler_Install (SK_FormatStringW (LR"(%ws\%ws.dmp)", _path_cache.specialk_userdata, logName));
 
   // Let us do a one-time check if a debugger is attached,
   //   and if so set up PLOG to push logs there as well
@@ -2472,9 +2437,13 @@ wWinMain ( _In_     HINSTANCE hInstance,
   SKIF_L10n::GetInstance ( ).Initialize (std::wstring (_path_cache.specialk_install) + LR"(\Languages)", SK_WideCharToUTF8 (_registry.wsLanguage));
   _StartupStep ("localization");
 
-  // A plug-in file opened from Explorer: hand it to Special K, and quit
+  // A plug-in file opened from Explorer: installed by this instance, in a window of its own (also while SKIF is running),
+  //   which quits once done. It leaves the last selected game to SKIF (as if already written), as it does not select any
   if (_Signal.PlugInPackage)
-    ExitProcess (SKIF_Startup_QueuePlugIn (lpCmdLine));
+  {
+    SKIF_Startup_OpenPlugIn (lpCmdLine);
+    _registry._LastSelectedWritten = true;
+  }
 
   // Detect if the system is running on a hybrid CPU (e.g. Intel Alder Lake). It moves a thread across every logical
   //   processor, which can take tens of ms (e.g. right after a restart), and nothing needs the result until SKIF has
@@ -2535,6 +2504,10 @@ wWinMain ( _In_     HINSTANCE hInstance,
 
   //SKIF_Util_Debug_LogUserNames ( );
 
+  // A plug-in is installed in a small window of its own, which is always shown as is (it asks, and has no notification icon)
+  if (_Signal.PlugInPackage)
+    nCmdShow = SW_SHOWNORMAL;
+
   // First round
   if (_Signal.Minimize)
     nCmdShow = SW_MINIMIZE;
@@ -2557,7 +2530,7 @@ wWinMain ( _In_     HINSTANCE hInstance,
   SKIF_nCmdShow = nCmdShow;
 
   // Check if Controlled Folder Access is enabled
-  if (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode)
+  if (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode && ! _Signal.PlugInPackage)
   {
     if (_registry.bDisableCFAWarning == false && SKIF_Util_GetControlledFolderAccess())
     {
@@ -2615,9 +2588,12 @@ wWinMain ( _In_     HINSTANCE hInstance,
     return 0;
   }
 
+  // An instance installing a plug-in has a title of its own, so that SKIF started meanwhile does not take it for the
+  //   running SKIF (SKIF_Startup_ProcessCmdLineArgs), while it still gets what is sent to every instance (e.g. Quit)
   SKIF_Notify_hWnd      =
     CreateWindowExW (                                            WS_EX_NOACTIVATE,
-      wcNotify.lpszClassName, _T("Special K Notification Icon"), WS_ICONIC,
+      wcNotify.lpszClassName, (_Signal.PlugInPackage) ? SKIF_NotifyIcoTitlePlugIn
+                                                      : L"Special K Notification Icon", WS_ICONIC,
                          0, 0,
                          0, 0,
                    nullptr, nullptr,
@@ -2638,7 +2614,11 @@ wWinMain ( _In_     HINSTANCE hInstance,
   // Now we have a parent window to which a notification tray icon can be associated.
   //   It is created once SKIF has started (SKIF_OnStartupFinished), so that it doesn't delay the first frame, unless
   //   SKIF starts minimized or to the tray, or runs without its window: then it is needed right away.
-  if (startedMinimized || SKIF_isTrayed || _Signal.Launcher || _Signal.LauncherURI || _Signal.Quit || _Signal.ServiceMode)
+  //     Not for a plug-in: its window is a small one of its own, which quits once done (and SKIF may be running)
+  if (_Signal.PlugInPackage)
+    PLOG_INFO << "No notification icon, as this instance installs a plug-in.";
+
+  else if (startedMinimized || SKIF_isTrayed || _Signal.Launcher || _Signal.LauncherURI || _Signal.Quit || _Signal.ServiceMode)
   {
     SKIF_Shell_CreateNotifyIcon       ();
     SKIF_Shell_CreateUpdateNotifyMenu ();
@@ -2685,6 +2665,10 @@ wWinMain ( _In_     HINSTANCE hInstance,
       //  _registry.bMiniMode = true;
 
       if (_Signal.ServiceMode)
+        _registry.bMiniMode = true;
+
+      // Installing a plug-in: in mini mode, which shows how far it got, until it is done
+      if (_Signal.PlugInPackage)
         _registry.bMiniMode = true;
 
       // If we are intending to quit, let us
@@ -2801,7 +2785,7 @@ wWinMain ( _In_     HINSTANCE hInstance,
   // Initialize ImGui fonts
   PLOG_INFO << "Initializing ImGui fonts...";
   SKIF_ImGui_SetUILanguage (SKIF_L10n::GetInstance ( ).GetLanguage ( )); // Font order and regional font of the UI language
-  SKIF_ImGui_InitFonts (SKIF_ImGui_FontSizeDefault, (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode) );
+  SKIF_ImGui_InitFonts (SKIF_ImGui_FontSizeDefault, (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode && ! _Signal.PlugInPackage) );
 
   // Since ImGui 1.92 there is no font atlas to build up front: glyphs are rasterized when they are first drawn,
   //   and the renderer backend creates the atlas texture on the first frame.
@@ -2841,7 +2825,7 @@ wWinMain ( _In_     HINSTANCE hInstance,
   bool showImGuiDebugDemo = false;
 
   // Do final checks and actions if we are expected to live longer than a few seconds
-  if (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode)
+  if (! _Signal.Launcher && ! _Signal.LauncherURI && ! _Signal.Quit && ! _Signal.ServiceMode && ! _Signal.PlugInPackage)
   {
     // Register HDR toggle hotkey (if applicable)
     SKIF_Util_RegisterHotKeyHDRToggle (_registry.kbToggleHDRDisplay.getKeybind());
@@ -2931,6 +2915,11 @@ wWinMain ( _In_     HINSTANCE hInstance,
          hotkeyCtrlShiftM = s_hotkeysPressed.CtrlShiftM, // Local Manager
          hotkeyCtrlShiftD = s_hotkeysPressed.CtrlShiftD; // ImGui Debug + Demo
     s_hotkeysPressed = { };
+
+    // The window of a plug-in is only that: it does not switch to SKIF's other modes, or open its other windows
+    if (_Signal.PlugInPackage)
+      hotkeyF11 = hotkeyCtrlT = hotkeyCtrlA = hotkeyCtrlShiftN = hotkeyCtrlShiftM = false;
+
     bool minimizeWindow = false; // Replaced old Ctrl+N boolean
     bool toggleMaximize = false; // Maximize the window, or restore it if it is already maximized
 
@@ -2983,6 +2972,19 @@ wWinMain ( _In_     HINSTANCE hInstance,
 
       return ! SKIF_Shutdown.load(); // return false on exit or system shutdown
     };
+
+    // A .skplugin opened (by this instance, or handed over by another): its next step (once the library is in, it installs)
+    SKIF_PlugIn_ProcessPending ( );
+
+    // Started to install a plug-in: done with it (installed, declined or failed), so quit, as the launcher does once
+    //   the game has started; not if the user expanded the window (which clears the signal)
+    static bool
+        plugInQuitPosted = false;
+    if (_Signal.PlugInPackage && ! plugInQuitPosted && ! SKIF_PlugIn_IsPending ( ))
+    {   plugInQuitPosted = true;
+      PLOG_INFO << "Terminating as the plug-in file has been handled...";
+      PostQuitMessage (0);
+    }
 
     static bool restoreOnInjExitAck = false;
 
@@ -3262,8 +3264,8 @@ wWinMain ( _In_     HINSTANCE hInstance,
           AddGamePopup = PopupState_Open;
 
         // If SKIF was used as a launcher, initialize stuff that we did not set up while in the small mode
-        if (_Signal.Launcher || _Signal.LauncherURI || _Signal.Quit || _Signal.ServiceMode)
-        {   _Signal.Launcher =  _Signal.LauncherURI =  _Signal.Quit =  _Signal.ServiceMode = false;
+        if (_Signal.Launcher || _Signal.LauncherURI || _Signal.Quit || _Signal.ServiceMode || _Signal.PlugInPackage)
+        {   _Signal.Launcher =  _Signal.LauncherURI =  _Signal.Quit =  _Signal.ServiceMode =  _Signal.PlugInPackage = false;
 
           // Register HDR toggle hotkey (if applicable)
           SKIF_Util_RegisterHotKeyHDRToggle (_registry.kbToggleHDRDisplay.getKeybind());
@@ -3459,8 +3461,43 @@ wWinMain ( _In_     HINSTANCE hInstance,
       if (applyPositionOnLaunch)
       {   applyPositionOnLaunch = false;
 
-        if (_registry.iUIPositionX != -1 &&
-            _registry.iUIPositionY != -1)
+        POINT cursor = { };
+
+        // A plug-in: below and to the right of the mouse cursor (where its file was opened), within the work area of the
+        //   display the cursor is on (to the left of it, or above it, where it does not fit). Not where SKIF was last
+        if (_Signal.PlugInPackage && ::GetCursorPos (&cursor))
+        {
+          const HMONITOR hMonitor = ::MonitorFromPoint (cursor, MONITOR_DEFAULTTONEAREST);
+          MONITORINFO    monitor  = { };
+          monitor.cbSize          = sizeof (MONITORINFO);
+
+          ::GetMonitorInfo (hMonitor, &monitor);
+
+          // The size the window gets on that display (see SKIF_vecCurrentModeNext, once its DPI is known)
+          const float  scale  = (_registry.bDPIScaling) ? ImGui_ImplWin32_GetDpiScaleForMonitor (hMonitor) : 1.0f;
+          const ImVec2 size   = ImFloor (SKIF_vecServiceModeDefault * scale);
+          const float  offset = 12.0f * scale; // Clear of the pointer
+          const ImRect work   = ImRect (static_cast <float> (monitor.rcWork.left),  static_cast <float> (monitor.rcWork.top),
+                                        static_cast <float> (monitor.rcWork.right), static_cast <float> (monitor.rcWork.bottom));
+
+          ImVec2 pos = ImVec2 (cursor.x + offset, cursor.y + offset);
+
+          if (pos.x + size.x > work.Max.x)
+            pos.x = cursor.x - offset - size.x;
+          if (pos.y + size.y > work.Max.y)
+            pos.y = cursor.y - offset - size.y;
+
+          pos.x = ImClamp (pos.x, work.Min.x, ImMax (work.Min.x, work.Max.x - size.x));
+          pos.y = ImClamp (pos.y, work.Min.y, ImMax (work.Min.y, work.Max.y - size.y));
+
+          ImGui::SetNextWindowPos (ImFloor (pos));
+        }
+
+        else if (_Signal.PlugInPackage)
+          RepositionSKIF = true;
+
+        else if (_registry.iUIPositionX != -1 &&
+                 _registry.iUIPositionY != -1)
           ImGui::SetNextWindowPos (ImVec2 (static_cast<float> (_registry.iUIPositionX),
                                            static_cast<float> (_registry.iUIPositionY)));
         else
@@ -3504,10 +3541,15 @@ wWinMain ( _In_     HINSTANCE hInstance,
         ImGui::SetNextWindowPos  (monitor_extent.GetCenter(), ImGuiCond_Always, ImVec2 (0.5f, 0.5f));
       }
 
-      ImGui::Begin ( SKIF_WINDOW_TITLE_SHORT_A SKIF_WINDOW_HASH,
+      // The window of a plug-in is named after it (on the taskbar), and keeps its size (as it has no other mode to go to)
+      static const std::string
+        plugInWindowName = std::string (_("Special K Plug-In")) + SKIF_WINDOW_HASH;
+
+      ImGui::Begin ( (_Signal.PlugInPackage) ? plugInWindowName.c_str ( ) : SKIF_WINDOW_TITLE_SHORT_A SKIF_WINDOW_HASH,
                        nullptr,
                          ImGuiWindowFlags_NoDocking         | // The main window should never be dockable
                        //ImGuiWindowFlags_NoResize          |
+                        (_Signal.PlugInPackage ? ImGuiWindowFlags_NoResize : ImGuiWindowFlags_None) |
                          ImGuiWindowFlags_NoCollapse        |
                          ImGuiWindowFlags_NoTitleBar        |
                          ImGuiWindowFlags_NoScrollbar       | // Hide the scrollbar for the main window
@@ -3736,7 +3778,11 @@ wWinMain ( _In_     HINSTANCE hInstance,
             ImGuiWindowFlags_NoBackground
         );
 
-        _inject._GlobalInjectionCtl ( );
+        // Installing a plug-in (SKIF was started to open a .skplugin): how far it got, instead of the service
+        if (_Signal.PlugInPackage)
+          SKIF_PlugIn_DrawStatus      ( );
+        else
+          _inject._GlobalInjectionCtl ( );
 
         ImGui::EndChild             ( );
       } // End Mini Mode
@@ -4207,10 +4253,30 @@ wWinMain ( _In_     HINSTANCE hInstance,
           ImGui::SameLine ();
         }
 
-        if (ImGui::Button ((_registry.bMiniMode) ? ICON_FA_EXPAND : ICON_FA_COMPRESS, ImVec2 ( 40.0f * SKIF_ImGui_GlobalDPIScale, 0.0f ))) // ICON_FA_MAXIMIZE : ICON_FA_MINIMIZE
-          hotkeyCtrlT = true;
+        // A plug-in: switches between how far it got and the details of each step (its window has no other mode)
+        if (_Signal.PlugInPackage)
+        {
+          const bool details = SKIF_PlugIn_IsShowingDetails ( );
 
-        SKIF_ImGui_SetHoverTip (_("Toggle mini mode"));
+          if (details)
+            ImGui::PushStyleColor (ImGuiCol_Button, ImGui::GetStyleColorVec4 (ImGuiCol_ButtonActive));
+
+          if (ImGui::Button (ICON_FA_FILE_LINES "###PlugInDetails", ImVec2 ( 40.0f * SKIF_ImGui_GlobalDPIScale, 0.0f )))
+            SKIF_PlugIn_ShowDetails (! details);
+
+          if (details)
+            ImGui::PopStyleColor ( );
+
+          SKIF_ImGui_SetHoverTip ((details) ? _("Hide the details") : _("Show the details"));
+        }
+
+        else
+        {
+          if (ImGui::Button ((_registry.bMiniMode) ? ICON_FA_EXPAND : ICON_FA_COMPRESS, ImVec2 ( 40.0f * SKIF_ImGui_GlobalDPIScale, 0.0f ))) // ICON_FA_MAXIMIZE : ICON_FA_MINIMIZE
+            hotkeyCtrlT = true;
+
+          SKIF_ImGui_SetHoverTip (_("Toggle mini mode"));
+        }
 
         ImGui::SameLine ();
 
@@ -4250,14 +4316,34 @@ wWinMain ( _In_     HINSTANCE hInstance,
 
         ImGui::PopStyleVar ();
 
-        // Tooltip for close button
-        if (_registry.bCloseToTray)
-          SKIF_ImGui_SetHoverTip (_("This app will close to the notification area."));
-        else if (_inject.bCurrentState && _registry.bAllowBackgroundService)
-          SKIF_ImGui_SetHoverTip (_("Service continues running after this app is closed."));
+        // Tooltip for close button (the window of a plug-in always closes)
+        if (! _Signal.PlugInPackage)
+        {
+          if (_registry.bCloseToTray)
+            SKIF_ImGui_SetHoverTip (_("This app will close to the notification area."));
+          else if (_inject.bCurrentState && _registry.bAllowBackgroundService)
+            SKIF_ImGui_SetHoverTip (_("Service continues running after this app is closed."));
+        }
       }
 
       ImGui::EndChild ( );
+
+      // A plug-in: the title of its window, in line with the window buttons (where SKIF has its tabs)
+      float fPlugInTitleRightEdge = 0.0f; // In window-local coordinates, used to keep Shelly the Ghost off the title
+
+      if (_Signal.PlugInPackage)
+      {
+        ImGui::SetCursorPos (ImVec2 (ImGui::GetStyle ( ).WindowPadding.x + ImGui::GetStyle ( ).FramePadding.x, window_btn_pos.y));
+
+        ImGui::AlignTextToFramePadding ( );
+        ImGui::TextColored             (ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_Info), ICON_FA_PUZZLE_PIECE);
+        ImGui::SameLine                ( );
+        ImGui::PushStyleColor          (ImGuiCol_Text, ImGui::GetStyleColorVec4 (ImGuiCol_SKIF_TextCaption));
+        ImGui::TextUnformatted         (_("Special K Plug-In"));
+        ImGui::PopStyleColor           ( );
+
+        fPlugInTitleRightEdge = ImGui::GetItemRectMax ( ).x - ImGui::GetWindowPos ( ).x;
+      }
 
       ImGui::SetCursorPos (prevCursorPos);
 
@@ -4303,7 +4389,8 @@ wWinMain ( _In_     HINSTANCE hInstance,
           ImGui::OpenPopup ("###CaptionMenu");
       }
 
-      if (captionDoubleClicked && SKIF_ImGui_CaptionArea.GetWidth ( ) > 0.0f)
+      // (The window of a plug-in has no other mode to switch to, and cannot be maximized)
+      if (captionDoubleClicked && SKIF_ImGui_CaptionArea.GetWidth ( ) > 0.0f && ! _Signal.PlugInPackage)
       {
         if (_registry.bMiniMode)
           hotkeyCtrlT    = true;
@@ -4340,7 +4427,8 @@ wWinMain ( _In_     HINSTANCE hInstance,
           SKIF_vecCurrentModeNext = (newHorizonMode) ? SKIF_vecHorizonMode : SKIF_vecRegularMode;
         }
 
-        if (ImGui::Selectable (LI_(((_registry.bMiniMode) ? ICON_FA_EXPAND : ICON_FA_COMPRESS), "Toggle mini mode###CaptionMenuMiniMode")))
+        // (The window of a plug-in has no other mode to switch to)
+        if (! _Signal.PlugInPackage && ImGui::Selectable (LI_(((_registry.bMiniMode) ? ICON_FA_EXPAND : ICON_FA_COMPRESS), "Toggle mini mode###CaptionMenuMiniMode")))
           hotkeyCtrlT = true;
 
         ImGui::Separator ( );
@@ -4364,7 +4452,8 @@ wWinMain ( _In_     HINSTANCE hInstance,
 
         // Shelly may only move in the space between the right side of the last tab (About)
         //   and the left side of the first window button (Horizon or Mini mode toggle)
-        float fShellyMinX = fTabBarRightEdge + fSpacing;
+        //   (the window of a plug-in: from the right side of its title)
+        float fShellyMinX = ImMax (fTabBarRightEdge, fPlugInTitleRightEdge) + fSpacing;
         float fShellyMaxX = window_btn_pos.x - fSpacing;
 
         ImVec2 shelly_movable_area = ImVec2 (
@@ -4423,7 +4512,8 @@ wWinMain ( _In_     HINSTANCE hInstance,
 
       if (hotkeyCtrlQ || hotkeyCtrlW || bKeepWindowAlive == false)
       {
-        if (_registry.bCloseToTray && bKeepWindowAlive && ! SKIF_isTrayed)
+        // Not the window of a plug-in: it has no notification icon to come back from, so it closes (declining)
+        if (_registry.bCloseToTray && bKeepWindowAlive && ! SKIF_isTrayed && ! _Signal.PlugInPackage)
         {
           bKeepWindowAlive = true;
           ShowWindow       (SKIF_ImGui_hWnd, SW_MINIMIZE);
@@ -5138,68 +5228,79 @@ wWinMain ( _In_     HINSTANCE hInstance,
     PLOG_INFO << "Wrote the last selected game to registry: " << _registry.uiLastSelectedGame << " (" << _registry.uiLastSelectedStore << ")";
   }
 
-  // Update the registry
-  std::vector<std::wstring> _inNames, _inBools;
-  _inNames.reserve (_registry.vecCategories.size ( ));
-  _inBools.reserve (_registry.vecCategories.size ( ));
-  for (auto& category : _registry.vecCategories)
+  // The window of a plug-in has nothing of SKIF's own to keep, and must not overwrite what SKIF (perhaps running
+  //   meanwhile) keeps: its categories, and the size and position of its window
+  if (_Signal.PlugInPackage)
+    PLOG_INFO << "Not writing the window and library state to the registry, as this instance installed a plug-in.";
+
+  else
   {
-    _inNames.push_back (SK_UTF8ToWideChar (category.name));
-    _inBools.push_back (std::to_wstring   (category.expanded));
-  }
-
-  _registry.regKVCategories.     putDataMultiSZ (_inNames);
-  _registry.regKVCategoriesState.putDataMultiSZ (_inBools);
-  PLOG_INFO << "Wrote the collapsible category state to the registry.";
-
-  // Remember whether the window was maximized (also if it was minimized, or closed to the notification area, while maximized)
-  //   so it can be shown maximized on the next launch. Mini mode is never restored as maximized.
-  WINDOWPLACEMENT wndPlacement = { };
-  wndPlacement.length = sizeof (WINDOWPLACEMENT);
-
-  _registry.bUIMaximized = (! _registry.bMiniMode && SKIF_ImGui_hWnd != NULL &&
-                             (IsZoomed (SKIF_ImGui_hWnd) ||
-                             (IsIconic (SKIF_ImGui_hWnd) && GetWindowPlacement (SKIF_ImGui_hWnd, &wndPlacement) &&
-                                                            (wndPlacement.flags & WPF_RESTORETOMAXIMIZED))));
-  _registry.regKVUIMaximized.putData (_registry.bUIMaximized);
-
-  PLOG_INFO << "Wrote the maximized state to the registry: " << _registry.bUIMaximized;
-
-  // Store the size and position the window had when it was last neither maximized nor minimized
-  {
-    // Only store the window size if we are not in service mode
-    if (! _registry.bMiniMode  &&
-        SKIF_vecRestoredModeDPIUnaware.x > 0 &&
-        SKIF_vecRestoredModeDPIUnaware.y > 0)
+    // Update the registry
+    std::vector<std::wstring> _inNames, _inBools;
+    _inNames.reserve (_registry.vecCategories.size ( ));
+    _inBools.reserve (_registry.vecCategories.size ( ));
+    for (auto& category : _registry.vecCategories)
     {
-      // Store a DPI-unaware size, so SKIF can automatically adjust it to the proper DPI on launch
-      _registry.iUIWidth  = static_cast<int> (SKIF_vecRestoredModeDPIUnaware.x);
-      _registry.iUIHeight = static_cast<int> (SKIF_vecRestoredModeDPIUnaware.y);
-
-      _registry.regKVUIWidth .putData (_registry.iUIWidth);
-      _registry.regKVUIHeight.putData (_registry.iUIHeight);
-
-      PLOG_INFO << "Wrote the window size to the registry: " << _registry.iUIWidth << "x" << _registry.iUIHeight;
+      _inNames.push_back (SK_UTF8ToWideChar (category.name));
+      _inBools.push_back (std::to_wstring   (category.expanded));
     }
 
-    // Note that negative window positions are valid!
-    if (SKIF_vecRestoredPosition.x != -1.0f &&
-        SKIF_vecRestoredPosition.y != -1.0f)
+    _registry.regKVCategories.     putDataMultiSZ (_inNames);
+    _registry.regKVCategoriesState.putDataMultiSZ (_inBools);
+    PLOG_INFO << "Wrote the collapsible category state to the registry.";
+
+    // Remember whether the window was maximized (also if it was minimized, or closed to the notification area, while maximized)
+    //   so it can be shown maximized on the next launch. Mini mode is never restored as maximized.
+    WINDOWPLACEMENT wndPlacement = { };
+    wndPlacement.length = sizeof (WINDOWPLACEMENT);
+
+    _registry.bUIMaximized = (! _registry.bMiniMode && SKIF_ImGui_hWnd != NULL &&
+                               (IsZoomed (SKIF_ImGui_hWnd) ||
+                               (IsIconic (SKIF_ImGui_hWnd) && GetWindowPlacement (SKIF_ImGui_hWnd, &wndPlacement) &&
+                                                              (wndPlacement.flags & WPF_RESTORETOMAXIMIZED))));
+    _registry.regKVUIMaximized.putData (_registry.bUIMaximized);
+
+    PLOG_INFO << "Wrote the maximized state to the registry: " << _registry.bUIMaximized;
+
+    // Store the size and position the window had when it was last neither maximized nor minimized
     {
-      // Doesn't seem to be needed
-      //RECT dwmBorder = { };
-      //if (S_OK == DwmGetWindowAttribute (SKIF_ImGui_hWnd, DWMWA_EXTENDED_FRAME_BOUNDS, &dwmBorder, sizeof(dwmBorder)))
-      //{ }
+      // Only store the window size if we are not in service mode
+      if (! _registry.bMiniMode  &&
+          SKIF_vecRestoredModeDPIUnaware.x > 0 &&
+          SKIF_vecRestoredModeDPIUnaware.y > 0)
+      {
+        // Store a DPI-unaware size, so SKIF can automatically adjust it to the proper DPI on launch
+        _registry.iUIWidth  = static_cast<int> (SKIF_vecRestoredModeDPIUnaware.x);
+        _registry.iUIHeight = static_cast<int> (SKIF_vecRestoredModeDPIUnaware.y);
 
-      _registry.iUIPositionX = static_cast<int> (SKIF_vecRestoredPosition.x);
-      _registry.iUIPositionY = static_cast<int> (SKIF_vecRestoredPosition.y);
+        _registry.regKVUIWidth .putData (_registry.iUIWidth);
+        _registry.regKVUIHeight.putData (_registry.iUIHeight);
 
-      _registry.regKVUIPositionX.putData (_registry.iUIPositionX);
-      _registry.regKVUIPositionY.putData (_registry.iUIPositionY);
+        PLOG_INFO << "Wrote the window size to the registry: " << _registry.iUIWidth << "x" << _registry.iUIHeight;
+      }
 
-      PLOG_INFO << "Wrote the window position to the registry: " << _registry.iUIPositionX << ", " << _registry.iUIPositionY;
+      // Note that negative window positions are valid!
+      if (SKIF_vecRestoredPosition.x != -1.0f &&
+          SKIF_vecRestoredPosition.y != -1.0f)
+      {
+        // Doesn't seem to be needed
+        //RECT dwmBorder = { };
+        //if (S_OK == DwmGetWindowAttribute (SKIF_ImGui_hWnd, DWMWA_EXTENDED_FRAME_BOUNDS, &dwmBorder, sizeof(dwmBorder)))
+        //{ }
+
+        _registry.iUIPositionX = static_cast<int> (SKIF_vecRestoredPosition.x);
+        _registry.iUIPositionY = static_cast<int> (SKIF_vecRestoredPosition.y);
+
+        _registry.regKVUIPositionX.putData (_registry.iUIPositionX);
+        _registry.regKVUIPositionY.putData (_registry.iUIPositionY);
+
+        PLOG_INFO << "Wrote the window position to the registry: " << _registry.iUIPositionX << ", " << _registry.iUIPositionY;
+      }
     }
   }
+
+  // Closing the window while a plug-in is handled answers no to what it asks; let its threads finish
+  SKIF_PlugIn_Shutdown ( );
 
   SKIF_Util_UnregisterNetworkEvents   ( );
   SKIF_Util_UnregisterHotKeySVCTemp   ( );
@@ -5904,7 +6005,8 @@ SKIF_WndProc (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
     case WM_SKIF_MINIMIZE:
       if (SKIF_ImGui_hWnd != NULL)
       {
-        if (_registry.bCloseToTray && ! SKIF_isTrayed)
+        // The window of a plug-in has no notification icon to come back from, so it is only minimized
+        if (_registry.bCloseToTray && ! SKIF_isTrayed && ! _Signal.PlugInPackage)
         {
           ShowWindow       (SKIF_ImGui_hWnd, SW_MINIMIZE);
           ShowWindow       (SKIF_ImGui_hWnd, SW_HIDE);
@@ -5912,7 +6014,7 @@ SKIF_WndProc (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
           SKIF_isTrayed    = true;
         }
 
-        else if (! _registry.bCloseToTray) {
+        else if (! _registry.bCloseToTray || _Signal.PlugInPackage) {
           ShowWindowAsync (SKIF_ImGui_hWnd, SW_MINIMIZE);
         }
       }
@@ -6296,7 +6398,7 @@ SKIF_Notify_WndProc (HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
     default:
       // Taskbar was recreated (explorer.exe restarted),
       //   so we need to recreate the notification icon
-      if (msg == SHELL_TASKBAR_RESTART)
+      if (msg == SHELL_TASKBAR_RESTART && ! _Signal.PlugInPackage)
       {
         SKIF_Shell_DeleteNotifyIcon ( );
         SKIF_Shell_CreateNotifyIcon ( );

@@ -13,20 +13,20 @@
 //   A pointer, or a plug-in for games that are not in the library, goes to <Special K>\PlugIns\Inbox instead, for
 //     Special K to install the next time a game it is made for starts.
 //
-//   If SKIF is running, the file is handed over to it (WM_COPYDATA, SKIF_CopyData_OpenPlugIn), and it installs the
-//     plug-in once its library is in. Otherwise the opening instance does that itself, as a short-lived mini mode
-//     window that shows how far it got (as the launcher does), and quits once it is done.
-
-// WM_COPYDATA: an instance opening a .skplugin hands its path (UTF-16) over to the running instance
-constexpr ULONG_PTR SKIF_CopyData_OpenPlugIn = 0x534B5049; // 'SKPI'
+//   The instance that opens the file installs it, also while SKIF is running: as a small window of its own, next to
+//     the mouse cursor, that shows how far it got (or, switched to, the details of each step), and quits once done.
 
 // A .skplugin to install (main thread); its next step, run every frame (main thread); whether any is left
 void SKIF_PlugIn_Queue          (const std::filesystem::path& file);
 void SKIF_PlugIn_ProcessPending (void);
 bool SKIF_PlugIn_IsPending      (void);
 
-// Mini mode, while SKIF was started to install a plug-in: which one, how far it got, and what it asks (main thread)
+// On exit (main thread): what is asked is answered no, an install under way finishes, and what was unpacked is removed
+void SKIF_PlugIn_Shutdown       (void);
+
+// The window's contents: which plug-in, how far it got, and what it asks; or the details of each step (main thread)
 void SKIF_PlugIn_DrawStatus     (void);
 
-// Otherwise (a plug-in handed over to the running SKIF): what it asks or tells, as a popup (main thread)
-void SKIF_PlugIn_DrawPopup      (void);
+// Whether the window shows the details of each step, instead of how far it got (main thread)
+bool SKIF_PlugIn_IsShowingDetails (void);
+void SKIF_PlugIn_ShowDetails      (bool show);
